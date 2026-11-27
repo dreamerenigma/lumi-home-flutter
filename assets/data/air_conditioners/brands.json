@@ -1,0 +1,107 @@
+[
+  {
+    "id": "brand_1",
+    "image": "assets/images/brands/air_conditioner/air-grean.png",
+    "name": "AirGrean",
+    "type": "airConditioner"
+  },
+  {
+    "id": "brand_2",
+    "image": "assets/images/brands/air_conditioner/blue-star.png",
+    "name": "Blue Star",
+    "type": "airConditioner"
+  },
+  {
+    "id": "brand_3",
+    "image": "assets/images/brands/air_conditioner/chunlan.png",
+    "name": "Chunlan",
+    "type": "airConditioner"
+  },
+  {
+    "id": "brand_4",
+    "image": "assets/images/brands/air_conditioner/daikin.png",
+    "name": "Daikin",
+    "type": "airConditioner"
+  },
+  {
+    "id": "brand_5",
+    "image": "assets/images/brands/air_conditioner/de-longhi.png",
+    "name": "DeLonghi",
+    "type": "airConditioner",
+    "isPopular": true
+  },
+  {
+    "id": "brand_6",
+    "image": "assets/images/brands/air_conditioner/eco-flow.png",
+    "name": "EcoFlow",
+    "type": "airConditioner"
+  },
+  {
+    "id": "brand_7",
+    "image": "assets/images/brands/air_conditioner/friedrich.png",
+    "name": "Friedrich",
+    "type": "airConditioner"
+  },
+  {
+    "id": "brand_8",
+    "image": "assets/images/brands/air_conditioner/hitachi.png",
+    "name": "Hitachi",
+    "type": "airConditioner"
+  },
+  {
+    "id": "brand_9",
+    "image": "assets/images/brands/air_conditioner/korona.png",
+    "name": "Korona",
+    "type": "airConditioner"
+  },
+  {
+    "id": "brand_10",
+    "image": "assets/images/brands/air_conditioner/lg-electronics.png",
+    "name": "LG Electronics",
+    "type": "airConditioner",
+    "isPopular": true
+  },
+  {
+    "id": "brand_11",
+    "image": "assets/images/brands/air_conditioner/meaco.png",
+    "name": "Meaco",
+    "type": "airConditioner"
+  },
+  {
+    "id": "brand_12",
+    "image": "assets/images/brands/air_conditioner/midea.png",
+    "name": "Midea",
+    "type": "airConditioner"
+  },
+  {
+    "id": "brand_13",
+    "image": "assets/images/brands/air_conditioner/mitsubishi-electric.png",
+    "name": "Mitsubishi Electric",
+    "type": "airConditioner"
+  },
+  {
+    "id": "brand_14",
+    "image": "assets/images/brands/air_conditioner/panasonic.png",
+    "name": "Panasonic",
+    "type": "airConditioner"
+  },
+  {
+    "id": "brand_15",
+    "image": "assets/images/brands/air_conditioner/samsung.png",
+    "name": "Samsung",
+    "type": "airConditioner",
+    "isPopular": true
+  },
+  {
+    "id": "brand_16",
+    "image": "assets/images/brands/air_conditioner/voltas.png",
+    "name": "Voltas",
+    "type": "airConditioner"
+  },
+  {
+    "id": "brand_17",
+    "image": "assets/images/brands/air_conditioner/whirlpool.png",
+    "name": "Whirlpool",
+    "type": "airConditioner"
+  }
+]

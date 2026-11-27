@@ -1,0 +1,106 @@
+[
+  {
+    "id": "brand_1",
+    "image": "assets/images/brands/growboxs/ac-infinity.png",
+    "name": "AC Infinity",
+    "type": "growbox"
+  },
+  {
+    "id": "brand_2",
+    "image": "assets/images/brands/growboxs/bloom-grow.png",
+    "name": "BloomGrow",
+    "type": "growbox"
+  },
+  {
+    "id": "brand_3",
+    "image": "assets/images/brands/growboxs/bonsanto.png",
+    "name": "Bonsanto",
+    "type": "growbox",
+    "isPopular": true
+  },
+  {
+    "id": "brand_4",
+    "image": "assets/images/brands/growboxs/g-tools.png",
+    "name": "G-Tools",
+    "type": "growbox",
+    "isPopular": true
+  },
+  {
+    "id": "brand_5",
+    "image": "assets/images/brands/growboxs/garden-highpro.png",
+    "name": "Garden Highpro"
+  },
+  {
+    "id": "brand_6",
+    "image": "assets/images/brands/growboxs/gorilla-grow-tent.png",
+    "name": "Gorilla Grow Tent",
+    "type": "growbox"
+  },
+  {
+    "id": "brand_7",
+    "image": "assets/images/brands/growboxs/hazelbox.png",
+    "name": "Hazelbox",
+    "type": "growbox",
+    "isPopular": true
+  },
+  {
+    "id": "brand_8",
+    "image": "assets/images/brands/growboxs/hey-abby.png",
+    "name": "Hey abby",
+    "type": "growbox"
+  },
+  {
+    "id": "brand_9",
+    "image": "assets/images/brands/growboxs/linfa.png",
+    "name": "Linfa",
+    "type": "growbox"
+  },
+  {
+    "id": "brand_10",
+    "image": "assets/images/brands/growboxs/mars-hydro.png",
+    "name": "Mars Hydro",
+    "type": "growbox"
+  },
+  {
+    "id": "brand_11",
+    "image": "assets/images/brands/growboxs/minigrow.png",
+    "name": "Minigrow",
+    "type": "growbox"
+  },
+  {
+    "id": "brand_12",
+    "image": "assets/images/brands/growboxs/plantalytix-fridge-grow.png",
+    "name": "Plantalytix Fridge Grow",
+    "type": "growbox"
+  },
+  {
+    "id": "brand_13",
+    "image": "assets/images/brands/growboxs/secret-jardin.png",
+    "name": "Secret Jardin",
+    "type": "growbox"
+  },
+  {
+    "id": "brand_14",
+    "image": "assets/images/brands/growboxs/silo-gro.png",
+    "name": "SiloGro",
+    "type": "growbox"
+  },
+  {
+    "id": "brand_15",
+    "image": "assets/images/brands/growboxs/spider-farmer.png",
+    "name": "Spider Farmer",
+    "type": "growbox"
+  },
+  {
+    "id": "brand_16",
+    "image": "assets/images/brands/growboxs/topo-lite.png",
+    "name": "TopoLite",
+    "type": "growbox"
+  },
+  {
+    "id": "brand_17",
+    "image": "assets/images/brands/growboxs/vivosun.png",
+    "name": "Vivosun",
+    "type": "growbox"
+  }
+]

@@ -1,0 +1,143 @@
+[
+  {
+    "id": "brand_1",
+    "image": "assets/images/brands/fans/ac-infinity.png",
+    "name": "AC Infinity",
+    "type": "fan",
+    "isPopular": true
+  },
+  {
+    "id": "brand_2",
+    "image": "assets/images/brands/fans/airflow.png",
+    "name": "Airflow",
+    "type": "fan"
+  },
+  {
+    "id": "brand_3",
+    "image": "assets/images/brands/fans/black-orchid.png",
+    "name": "Black Orchid",
+    "type": "fan"
+  },
+  {
+    "id": "brand_4",
+    "image": "assets/images/brands/fans/caluma.png",
+    "name": "Caluma",
+    "type": "fan"
+  },
+  {
+    "id": "brand_5",
+    "image": "assets/images/brands/fans/can-filter.png",
+    "name": "Can-Filter",
+    "type": "fan"
+  },
+  {
+    "id": "brand_6",
+    "image": "assets/images/brands/fans/continental-fan.png",
+    "name": "Continental Fan",
+    "type": "fan"
+  },
+  {
+    "id": "brand_7",
+    "image": "assets/images/brands/fans/enviro-vent.png",
+    "name": "EnviroVent",
+    "type": "fan"
+  },
+  {
+    "id": "brand_8",
+    "image": "assets/images/brands/fans/fantech.png",
+    "name": "Fantech",
+    "type": "fan"
+  },
+  {
+    "id": "brand_9",
+    "image": "assets/images/brands/fans/garden-highpro.png",
+    "name": "GardenHighpro",
+    "type": "fan"
+  },
+  {
+    "id": "brand_10",
+    "image": "assets/images/brands/fans/global-air-supplies.png",
+    "name": "Global Air Supplies",
+    "type": "fan"
+  },
+  {
+    "id": "brand_11",
+    "image": "assets/images/brands/fans/hon-guan.png",
+    "name": "Hon&Guan",
+    "type": "fan"
+  },
+  {
+    "id": "brand_12",
+    "image": "assets/images/brands/fans/hurricane.png",
+    "name": "Hurricane",
+    "type": "fan"
+  },
+  {
+    "id": "brand_13",
+    "image": "assets/images/brands/fans/manrose.png",
+    "name": "Manrose",
+    "type": "fan"
+  },
+  {
+    "id": "brand_14",
+    "image": "assets/images/brands/fans/mars-hydro.png",
+    "name": "Mars Hydro",
+    "type": "fan",
+    "isPopular": true
+  },
+  {
+    "id": "brand_15",
+    "image": "assets/images/brands/fans/phresh-fans.png",
+    "name": "Phresh Fans",
+    "type": "fan"
+  },
+  {
+    "id": "brand_16",
+    "image": "assets/images/brands/fans/plantalytix.png",
+    "name": "Plantalytix",
+    "type": "fan"
+  },
+  {
+    "id": "brand_17",
+    "image": "assets/images/brands/fans/rhino-fans.png",
+    "name": "Rhino Fans",
+    "type": "fan"
+  },
+  {
+    "id": "brand_18",
+    "image": "assets/images/brands/fans/soler-palau.png",
+    "name": "Soler & Palau",
+    "type": "fan"
+  },
+  {
+    "id": "brand_19",
+    "image": "assets/images/brands/fans/terra-bloom.png",
+    "name": "TerraBloom",
+    "type": "fan"
+  },
+  {
+    "id": "brand_20",
+    "image": "assets/images/brands/fans/vevor.png",
+    "name": "VEVOR",
+    "type": "fan"
+  },
+  {
+    "id": "brand_20",
+    "image": "assets/images/brands/fans/vents-us.png",
+    "name": "Vents-US",
+    "type": "fan"
+  },
+  {
+    "id": "brand_20",
+    "image": "assets/images/brands/fans/ventur.png",
+    "name": "Ventur",
+    "type": "fan"
+  },
+  {
+    "id": "brand_20",
+    "image": "assets/images/brands/fans/vivosun.png",
+    "name": "Vivosun",
+    "type": "fan",
+    "isPopular": true
+  }
+]

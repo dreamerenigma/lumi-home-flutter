@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="800px"
+   height="800px"
+   viewBox="0 0 24 24"
+   fill="none"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="virus.svg"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.504375"
+     inkscape:cx="472.86245"
+     inkscape:cy="349.93804"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1" />
+  <path
+     d="m 8.49994,5.93777 -1.25,-2.16506 M 5.93783,8.5 3.77277,7.25 M 5,12 H 2.5 M 5,12 c 0,3.866 3.13401,7 7,7 M 5,12 C 5,8.13401 8.13401,5 12,5 M 5.93777,15.5 3.77271,16.75 m 4.72723,1.3123 -1.25,2.165 M 12,21.5 V 19 m 0,0 c 3.866,0 7,-3.134 7,-7 m -2.2499,8.2273 -1.25,-2.165 M 20.2273,16.75 18.0622,15.5 M 21.5,12 H 19 m 0,0 C 19,8.13401 15.866,5 12,5 m 8.2273,2.25 -2.1651,1.25 m -1.3121,-4.72729 -1.25,2.16506 M 12,5 V 2.5"
+     stroke="#000000"
+     stroke-width="1.5"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="path1"
+     style="stroke:#f7df93;stroke-opacity:1"
+     sodipodi:nodetypes="cccccccccccccccccccccccccccccccc" />
+  <path
+     d="m 15.232342,14.803086 v 0.01 m -7,-4.01 v 0.01 m 3,3.99 c 0,0.5523 -0.4477,1 -1,1 -0.55228,0 -1,-0.4477 -1,-1 0,-0.5523 0.44772,-1 1,-1 0.5523,0 1,0.4477 1,1 z m 4,-5.0000005 c 0,1.1046005 -0.8954,2.0000005 -2,2.0000005 -1.1046,0 -2,-0.8954 -2,-2.0000005 0,-1.10457 0.8954,-2 2,-2 1.1046,0 2,0.89543 2,2 z"
+     style="stroke:#e4b271;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+     id="path1-8" />
+  <rect
+     style="fill:#fdd079;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1.67602;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:146.2;stroke-opacity:1;paint-order:stroke fill markers"
+     id="rect1"
+     width="3.8260224"
+     height="1.5128428"
+     x="10.031226"
+     y="0.85484797"
+     ry="0.74303633" />
+  <rect
+     style="fill:#fdd079;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1.67602;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:146.2;stroke-opacity:1;paint-order:stroke fill markers"
+     id="rect1-5"
+     width="3.8260224"
+     height="1.5128428"
+     x="10.05"
+     y="21.529221"
+     ry="0.74303633" />
+  <rect
+     style="fill:#fdd079;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1.67602;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:146.2;stroke-opacity:1;paint-order:stroke fill markers"
+     id="rect1-1"
+     width="3.8260224"
+     height="1.5128428"
+     x="-13.988348"
+     y="0.91517609"
+     ry="0.74303633"
+     transform="rotate(-90)" />
+  <rect
+     style="fill:#fdd079;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1.67602;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:146.2;stroke-opacity:1;paint-order:stroke fill markers"
+     id="rect1-5-1"
+     width="3.8260224"
+     height="1.5128428"
+     x="-13.969576"
+     y="21.559811"
+     ry="0.74303633"
+     transform="rotate(-90)" />
+  <rect
+     style="fill:#fdd079;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1.67602;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:146.2;stroke-opacity:1;paint-order:stroke fill markers"
+     id="rect1-1-4"
+     width="3.8260224"
+     height="1.5128428"
+     x="-6.1593184"
+     y="5.3931084"
+     ry="0.74303633"
+     transform="rotate(-58.279023)" />
+  <rect
+     style="fill:#fdd079;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1.67602;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:146.2;stroke-opacity:1;paint-order:stroke fill markers"
+     id="rect1-5-1-3"
+     width="3.8260224"
+     height="1.5128428"
+     x="-5.4814572"
+     y="26.043125"
+     ry="0.74303633"
+     transform="rotate(-58.279023)" />
+  <rect
+     style="fill:#fdd079;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1.67602;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:146.2;stroke-opacity:1;paint-order:stroke fill markers"
+     id="rect1-1-2"
+     width="3.8260224"
+     height="1.5128428"
+     x="1.8059939"
+     y="5.5854301"
+     ry="0.74303633"
+     transform="rotate(-34.976944)" />
+  <rect
+     style="fill:#fdd079;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1.67602;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:146.2;stroke-opacity:1;paint-order:stroke fill markers"
+     id="rect1-5-1-2"
+     width="3.8260224"
+     height="1.5128428"
+     x="0.33492866"
+     y="26.258474"
+     ry="0.74303633"
+     transform="rotate(-34.976944)" />
+  <rect
+     style="fill:#fdd079;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1.67602;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:146.2;stroke-opacity:1;paint-order:stroke fill markers"
+     id="rect1-1-2-9"
+     width="3.8260224"
+     height="1.5128428"
+     x="14.436043"
+     y="-6.8770819"
+     ry="0.74303633"
+     transform="rotate(30.577391)" />
+  <rect
+     style="fill:#fdd079;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1.67602;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:146.2;stroke-opacity:1;paint-order:stroke fill markers"
+     id="rect1-5-1-2-2"
+     width="3.8260224"
+     height="1.5128428"
+     x="14.686985"
+     y="13.713542"
+     ry="0.74303633"
+     transform="rotate(30.90786)" />
+  <rect
+     style="fill:#fdd079;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1.67602;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:146.2;stroke-opacity:1;paint-order:stroke fill markers"
+     id="rect1-1-2-9-3"
+     width="3.8260224"
+     height="1.5128428"
+     x="14.355903"
+     y="-15.658674"
+     ry="0.74303633"
+     transform="rotate(60.577391)" />
+  <rect
+     style="fill:#fdd079;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:1.67602;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:146.2;stroke-opacity:1;paint-order:stroke fill markers"
+     id="rect1-5-1-2-2-4"
+     width="3.8260224"
+     height="1.5128428"
+     x="14.564161"
+     y="4.9029555"
+     ry="0.74303633"
+     transform="rotate(60.90786)" />
+</svg>

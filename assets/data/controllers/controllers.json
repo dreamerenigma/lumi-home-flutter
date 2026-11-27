@@ -1,0 +1,221 @@
+[
+  {
+    "brandId": "brand_1",
+    "image": "assets/images/brands/controllers/ac-infinity.png",
+    "brandName": "AC Infinity",
+    "items": [
+      { "id": "controller_1", "name": "Controller 67"},
+      { "id": "controller_2", "name": "Controller 69 PRO"},
+      { "id": "controller_3", "name": "Controller 69 PRO Plus"}
+    ]
+  },
+  {
+    "brandId": "brand_2",
+    "image": "assets/images/brands/controllers/ageon.png",
+    "brandName": "Ageon",
+    "items": [
+      { "id": "controller_1", "name": "G101"}
+    ]
+  },
+  {
+    "brandId": "brand_3",
+    "image": "assets/images/brands/controllers/autogrow.png",
+    "brandName": "Autogrow",
+    "items": [
+      { "id": "controller_1", "name": "MultiGrow"}
+    ]
+  },
+  {
+    "brandId": "brand_4",
+    "image": "assets/images/brands/controllers/autopilot.png",
+    "brandName": "Autopilot",
+    "items": [
+      { "id": "controller_1", "name": "Cumulus S50 Digital CO2 Controller"},
+      { "id": "controller_2", "name": "Eclipse F90 Master Environmental Controller"},
+      { "id": "controller_3", "name": "PX2 Digital Lighting Controller"}
+    ]
+  },
+  {
+    "brandId": "brand_5",
+    "image": "assets/images/brands/controllers/california-light-works.png",
+    "brandName": "California LightWorks",
+    "items": [
+      { "id": "controller_1", "name": "SolarSystem Controller"}
+    ]
+  },
+  {
+    "brandId": "brand_6",
+    "image": "assets/images/brands/controllers/cli-mate",
+    "brandName": "Cli-Mate",
+    "items": [
+      { "id": "controller_1", "name": "Humi Controller"},
+      { "id": "controller_2", "name": "Multi-Controller"}
+    ]
+  },
+  {
+    "brandId": "brand_7",
+    "image": "assets/images/brands/controllers/e-mode.png",
+    "brandName": "E-Mode",
+    "items": [
+      { "id": "controller_1", "name": "Microclimate Controller"},
+      { "id": "controller_2", "name": "SensiRoom CO2 Controller"},
+      { "id": "controller_3", "name": "pH Lite Controller"}
+    ]
+  },
+  {
+    "brandId": "brand_8",
+    "image": "assets/images/brands/controllers/elitech.png",
+    "brandName": "Elitech",
+    "items": [
+      { "id": "controller_1", "name": "MTC-6040 Temperature and Humidity Controller"},
+      { "id": "controller_2", "name": "STC-1000WiFi Digital Temperature & Humidity Controller"}
+    ]
+  },
+  {
+    "brandId": "brand_9",
+    "image": "assets/images/brands/controllers/global-air-supplies.png",
+    "brandName": "Global Air Supplies",
+    "items": [
+      { "id": "controller_1", "name": "AC-EC Digital Controller"},
+      { "id": "controller_2", "name": "ENVIRO4 Fan Controller"},
+      { "id": "controller_3", "name": "GAS AC1 Controller"},
+      { "id": "controller_4", "name": "GAS Day + Night Controllers"},
+      { "id": "controller_5", "name": "GAS EC Speed Controller"},
+      { "id": "controller_6", "name": "GAS EC1 Controller"},
+      { "id": "controller_7", "name": "GAS EC2 Controller"},
+      { "id": "controller_8", "name": "GAS EC5 Controller"},
+      { "id": "controller_9", "name": "GAS Enviro2 Controller"},
+      { "id": "controller_10", "name": "IHC Dual"},
+      { "id": "controller_11", "name": "IHC Dual - SonicAir Pro"}
+    ]
+  },
+  {
+    "brandId": "brand_10",
+    "image": "assets/images/brands/controllers/grow-control.png",
+    "brandName": "GrowControl",
+    "items": [
+      { "id": "controller_1", "name": "GrowBase"},
+      { "id": "controller_2", "name": "GrowBase Lite"},
+      { "id": "controller_3", "name": "GrowBase Pro"}
+    ]
+  },
+  {
+    "brandId": "brand_11",
+    "image": "assets/images/brands/controllers/iluminar.png",
+    "brandName": "Iluminar",
+    "items": [
+      { "id": "controller_1", "name": "Touch+ Controller"}
+    ]
+  },
+  {
+    "brandId": "brand_12",
+    "image": "assets/images/brands/controllers/inkbird.png",
+    "brandName": "Inkbird",
+    "items": [
+      { "id": "controller_1", "name": "ICC-500T CO2 Controller"},
+      { "id": "controller_2", "name": "IHC-200 Digital Humidity Controller"},
+      { "id": "controller_3", "name": "ITC-308 Temperature Controller"}
+    ]
+  },
+  {
+    "brandId": "brand_13",
+    "image": "assets/images/brands/controllers/ketotek.png",
+    "brandName": "Ketotek",
+    "items": [
+      { "id": "controller_1", "name": "Air Quality Monitor Indoor CO2 Detector"},
+      { "id": "controller_2", "name": "KT3200 Temperature and Humidity Controller"}
+    ]
+  },
+  {
+    "brandId": "brand_14",
+    "image": "assets/images/brands/controllers/mars-hydro.png",
+    "brandName": "Mars Hydro",
+    "items": [
+      { "id": "controller_1", "name": "Controller 43 Intelligent Climate Management System"},
+      { "id": "controller_2", "name": "Par Sensor and CO2 Sensor Combo"},
+      { "id": "controller_3", "name": "iHub-4AC"}
+    ]
+  },
+  {
+    "brandId": "brand_15",
+    "image": "assets/images/brands/controllers/nokotech.png",
+    "brandName": "Nokotech",
+    "items": [
+      { "id": "controller_1", "name": "MASTER controller (PWM)"},
+      { "id": "controller_2", "name": "SMART controller"}
+    ]
+  },
+  {
+    "brandId": "brand_16",
+    "image": "assets/images/brands/controllers/plantalytix-light.png",
+    "brandName": "Plantalytix LIGHT",
+    "items": [
+      { "id": "controller_1", "name": "Plantalytix LIGHT Hortione"},
+      { "id": "controller_2", "name": "Plantalytix LIGHT SANlight"}
+    ]
+  },
+  {
+    "brandId": "brand_17",
+    "image": "assets/images/brands/controllers/pulse-grow.png",
+    "brandName": "Pulse Grow",
+    "items": [
+      { "id": "controller_1", "name": "Pulse One Growroom Monitor"},
+      { "id": "controller_2", "name": "Pulse Pro Growroom Monitor"}
+    ]
+  },
+  {
+    "brandId": "brand_18",
+    "image": "assets/images/brands/controllers/rhino-controllers.png",
+    "brandName": "Rhino Controllers",
+    "items": [
+      { "id": "controller_1", "name": "Rhino 1EC Fan Controller"},
+      { "id": "controller_2", "name": "Rhino 2EC Fan Controller"},
+      { "id": "controller_3", "name": "Rhino 2EC+RH Fan Controller"},
+      { "id": "controller_4", "name": "Rhino EC Fan Controller"}
+    ]
+  },
+  {
+    "brandId": "brand_19",
+    "image": "assets/images/brands/controllers/tech-grow.png",
+    "brandName": "TechGrow",
+    "items": [
+      { "id": "controller_1", "name": "Clima Control (14A)"},
+      { "id": "controller_2", "name": "Clima Eco 5A"},
+      { "id": "controller_3", "name": "Clima Micro Plus 5A (Temp-RH)"}
+    ]
+  },
+  {
+    "brandId": "brand_20",
+    "image": "assets/images/brands/controllers/telos.png",
+    "brandName": "Telos",
+    "items": [
+      { "id": "controller_1", "name": "Growcast"}
+    ]
+  },
+  {
+    "brandId": "brand_21",
+    "image": "assets/images/brands/controllers/titan-controls.png",
+    "brandName": "Titan Controls",
+    "items": [
+      { "id": "controller_1", "name": "Eos Complete Humidity Controller"},
+      { "id": "controller_2", "name": "Titan Controls Atlas 3"},
+      { "id": "controller_3", "name": "Titan Controls Atlas 9"}
+    ]
+  },
+  {
+    "brandId": "brand_22",
+    "image": "assets/images/brands/controllers/trol_master.png",
+    "brandName": "TrolMaster",
+    "items": [
+      { "id": "controller_1", "name": "Hydro-X Environment Control System"}
+    ]
+  },
+  {
+    "brandId": "brand_23",
+    "image": "assets/images/brands/controllers/vivosun.png",
+    "brandName": "Vivosun",
+    "items": [
+      { "id": "controller_1", "name": "GrowHub E42A Controller"}
+    ]
+  }
+]

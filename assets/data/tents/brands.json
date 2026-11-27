@@ -1,0 +1,177 @@
+[
+  {
+    "id": "brand_1",
+    "image": "assets/images/brands/tents/ac-infinity.png",
+    "name": "AC Infinity",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_2",
+    "image": "assets/images/brands/tents/aero-chronics.png",
+    "name": "Aero Chronics",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_3",
+    "image": "assets/images/brands/tents/agromax.png",
+    "name": "Agromax",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_4",
+    "image": "assets/images/brands/tents/amagabeli.png",
+    "name": "Amagabeli",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_5",
+    "image": "assets/images/brands/tents/apollo-horticulture.png",
+    "name": "Apollo Horticulture",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_6",
+    "image": "assets/images/brands/tents/bay6.png",
+    "name": "BAY6",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_7",
+    "image": "assets/images/brands/tents/best-choice-products.png",
+    "name": "Best Choice Products",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_8",
+    "image": "assets/images/brands/tents/black-orchid.png",
+    "name": "Black Orchid",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_9",
+    "image": "assets/images/brands/tents/bloom-grow.png",
+    "name": "BloomGrow",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_10",
+    "image": "assets/images/brands/tents/bud-box.png",
+    "name": "BudBox",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_11",
+    "image": "assets/images/brands/tents/cabigrow.png",
+    "name": "Cabigrow",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_12",
+    "image": "assets/images/brands/tents/cool-grows.png",
+    "name": "CoolGrows",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_13",
+    "image": "assets/images/brands/tents/culti-box.png",
+    "name": "CultiBox",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_14",
+    "image": "assets/images/brands/tents/dobermann-by-airontek.png",
+    "name": "Dobermann by Airontek",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_15",
+    "image": "assets/images/brands/tents/finether.png",
+    "name": "Finether",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_16",
+    "image": "assets/images/brands/tents/finnhomy.png",
+    "name": "Finnhomy",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_17",
+    "image": "assets/images/brands/tents/fusion-hut.png",
+    "name": "Fusion Hut",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_18",
+    "image": "assets/images/brands/tents/ga-grow-tent.png",
+    "name": "GA Grow Tent",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_19",
+    "image": "assets/images/brands/tents/garden-highpro.png",
+    "name": "Garden Highpro",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_20",
+    "image": "assets/images/brands/tents/giantex.png",
+    "name": "Giantex",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_21",
+    "image": "assets/images/brands/tents/gorilla-grow-tent.png",
+    "name": "Gorilla Grow Tent",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_22",
+    "image": "assets/images/brands/tents/green-box.png",
+    "name": "Green Box",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_23",
+    "image": "assets/images/brands/tents/green-qube.png",
+    "name": "Green Qube",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_24",
+    "image": "assets/images/brands/tents/greenfingers.png",
+    "name": "Greenfingers",
+    "type": "tent",
+    "isPopular": true
+  },
+  {
+    "id": "brand_25",
+    "image": "assets/images/brands/tents/growneer.png",
+    "name": "Growneer",
+    "type": "tent",
+    "isPopular": true
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "brandId": "brand_1",
+    "image": "assets/images/brands/co2/autopilot.png",
+    "brandName": "Autopilot",
+    "items": [
+      { "id": "co2_1", "name": "4-Burner CO2 Generator"},
+      { "id": "co2_2", "name": "8-Burner CO2 Generator"},
+      { "id": "co2_3", "name": "10-Burner CO2 Generator"}
+    ]
+  },
+  {
+    "brandId": "brand_2",
+    "image": "assets/images/brands/co2/green-air-products.png",
+    "brandName": "Green Air Products",
+    "items": [
+      { "id": "co2_1", "name": "IR-28-MF CO2 Generator"}
+    ]
+  },
+  {
+    "brandId": "brand_3",
+    "image": "assets/images/brands/co2/hot-box.png",
+    "brandName": "HotBox",
+    "items": [
+      { "id": "co2_1", "name": "CO2 Generator 2 kW"},
+      { "id": "co2_2", "name": "CO2 Generator 4 kW"},
+      { "id": "co2_3", "name": "CO2 Generator 11 kW"}
+    ]
+  },
+  {
+    "brandId": "brand_4",
+    "image": "assets/images/brands/co2/johnson.png",
+    "brandName": "Johnson",
+    "items": [
+      { "id": "co2_1", "name": "Natural Gas CO2 Generator Classic"},
+      { "id": "co2_2", "name": "Small Stainless Steel nat. Gas CO2 Generator 420"}
+    ]
+  },
+  {
+    "brandId": "brand_5",
+    "image": "assets/images/brands/co2/pro-leaf.png",
+    "brandName": "Pro-Leaf",
+    "items": [
+      { "id": "co2_1", "name": "LP/NG-4 CO2 Generator"},
+      { "id": "co2_2", "name": "LP/NG-8 CO2 Generator"},
+      { "id": "co2_3", "name": "LP/NG-10 CO2 Generator"}
+    ]
+  },
+  {
+    "brandId": "brand_5",
+    "image": "assets/images/brands/co2/tech-grow.png",
+    "brandName": "TechGrow",
+    "items": [
+      { "id": "co2_1", "name": "4KW (LPG)"},
+      { "id": "co2_2", "name": "4KW (Natural gas)"},
+      { "id": "co2_3", "name": "10KW (LPG)"}
+    ]
+  }
+]

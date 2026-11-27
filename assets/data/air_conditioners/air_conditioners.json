@@ -1,0 +1,168 @@
+[
+  {
+    "brandId": "brand_1",
+    "image": "assets/images/brands/air_conditioner/air-grean.png",
+    "brandName": "AirGrean",
+    "items": [
+      { "id": "air_conditioner_1", "name": "Commercial Ceiling Cassette 3 TON or 36000 BTU SEER 22"},
+      { "id": "air_conditioner_2", "name": "Commercial Concealed Duct 3 TON or 36000 BTU SEER 22"},
+      { "id": "air_conditioner_3", "name": "Mini Split 2 TON or 24000 BTU SEER 20 ENERGY STAR"}
+    ]
+  },
+  {
+    "brandId": "brand_2",
+    "image": "assets/images/brands/air_conditioner/blue-star.png",
+    "brandName": "Blue Star",
+    "items": [
+      { "id": "air_conditioner_1", "name": "IA318SKU Split Air Conditioner"},
+      { "id": "air_conditioner_2", "name": "IC512PNU Inverter Split Air Conditioner"},
+      { "id": "air_conditioner_3", "name": "VC124GBTUR1 Verticool Tower Air Conditioner"}
+    ]
+  },
+  {
+    "brandId": "brand_3",
+    "image": "assets/images/brands/air_conditioner/chunlan.png",
+    "brandName": "Chunlan",
+    "items": [
+      { "id": "air_conditioner_1", "name": "Floor-standing Air Conditioner CF-18R/VF4BPdWa-2"},
+      { "id": "air_conditioner_2", "name": "Residential Air Conditioner Cs-09R/AZ3BPWa-2"},
+      { "id": "air_conditioner_3", "name": "Residential Air Conditioner CS07(R)/VJ1Wa-5"}
+    ]
+  },
+  {
+    "brandId": "brand_4",
+    "image": "assets/images/brands/air_conditioner/daikin.png",
+    "brandName": "Daikin",
+    "items": [
+      { "id": "air_conditioner_1", "name": "Air Conditioner Perfera CTXM15A5V1B"},
+      { "id": "air_conditioner_2", "name": "Air Conditioner Perfera FTXTM30A2V1B"},
+      { "id": "air_conditioner_3", "name": "Air Conditioner Stylish FTXTA30C2V1BW"}
+    ]
+  },
+  {
+    "brandId": "brand_5",
+    "image": "assets/images/brands/air_conditioner/de-longhi.png",
+    "brandName": "DeLonghi",
+    "items": [
+      { "id": "air_conditioner_1", "name": "Portable Air Conditioner Pinguino PACAN112SILENT"},
+      { "id": "air_conditioner_2", "name": "Portable Air Conditioner Pinguino PACN82ECO"},
+      { "id": "air_conditioner_3", "name": "Portable Air Conditioner Pinguino PACN90ECOSILENT"}
+    ]
+  },
+  {
+    "brandId": "brand_6",
+    "image": "assets/images/brands/air_conditioner/eco-flow.png",
+    "brandName": "EcoFlow",
+    "items": [
+      { "id": "air_conditioner_1", "name": "Wave 2"}
+    ]
+  },
+  {
+    "brandId": "brand_7",
+    "image": "assets/images/brands/air_conditioner/friedrich.png",
+    "brandName": "Friedrich",
+    "items": [
+      { "id": "air_conditioner_1", "name": "Floating Air Premier 9000 Mini-Split AC"},
+      { "id": "air_conditioner_2", "name": "ZoneAire Compact ZCP08SA Portable AC"},
+      { "id": "air_conditioner_3", "name": "ZoneAire ZCP08SA Portable AC"}
+    ]
+  },
+  {
+    "brandId": "brand_8",
+    "image": "assets/images/brands/air_conditioner/hitachi.png",
+    "brandName": "Hitachi",
+    "items": [
+      { "id": "air_conditioner_1", "name": "Air Home 400 RAK-DJ18PHAE"},
+      { "id": "air_conditioner_2", "name": "Air Home 600 RAK-VJ25PHAE"}
+    ]
+  },
+  {
+    "brandId": "brand_9",
+    "image": "assets/images/brands/air_conditioner/korona.png",
+    "brandName": "Korona",
+    "items": [
+      { "id": "air_conditioner_1", "name": "Iceberg 12.0 Eco Portable AC"},
+      { "id": "air_conditioner_2", "name": "Iceberg 7.0 Eco Portable AC"},
+      { "id": "air_conditioner_3", "name": "Iceberg 9.0 Eco Portable AC"}
+    ]
+  },
+  {
+    "brandId": "brand_10",
+    "image": "assets/images/brands/air_conditioner/lg-electronics.png",
+    "brandName": "LG Electronics",
+    "items": [
+      { "id": "air_conditioner_1", "name": "LP1021BSSM Portable Air Conditioner"},
+      { "id": "air_conditioner_2", "name": "LP1022FVSM Portable Air Conditioner"},
+      { "id": "air_conditioner_3", "name": "LT1036CER Window Air Conditioner"}
+    ]
+  },
+  {
+    "brandId": "brand_11",
+    "image": "assets/images/brands/air_conditioner/meaco.png",
+    "brandName": "Meaco",
+    "items": [
+      { "id": "air_conditioner_1", "name": "MC Series Pro 12000 BTU Portable AC"},
+      { "id": "air_conditioner_2", "name": "MC Series Pro 7000 BTU Portable AC"}
+    ]
+  },
+  {
+    "brandId": "brand_12",
+    "image": "assets/images/brands/air_conditioner/midea.png",
+    "brandName": "Midea",
+    "items": [
+      { "id": "air_conditioner_1", "name": "All Easy Pro Nordic Inverter AC MSEPDU-24HRFN8-IE"},
+      { "id": "air_conditioner_2", "name": "BreezeleSS+ Air Conditioner"},
+      { "id": "air_conditioner_3", "name": "Xtreme Eco inverter AC AG2Eco-24NXD0-I(B)"}
+    ]
+  },
+  {
+    "brandId": "brand_13",
+    "image": "assets/images/brands/air_conditioner/mitsubishi-electric.png",
+    "brandName": "Mitsubishi Electric",
+    "items": [
+      { "id": "air_conditioner_1", "name": "MFZ-KT25VG Multi-Split Inverter AC"},
+      { "id": "air_conditioner_2", "name": "MSZ-HR35VF Multi-Split Inverter AC"},
+      { "id": "air_conditioner_3", "name": "PKA-M71KA2 Power Inventer AC"},
+      { "id": "air_conditioner_4", "name": "PLA-ZM60EA2 Power Inventer AC"}
+    ]
+  },
+  {
+    "brandId": "brand_14",
+    "image": "assets/images/brands/air_conditioner/panasonic.png",
+    "brandName": "Panasonic",
+    "items": [
+      { "id": "air_conditioner_1", "name": "CS-PN9WKH-1 Standard Non-Inverter AC"},
+      { "id": "air_conditioner_2", "name": "CS-XPU10WKH-1A X-Deluxe Inventer AC"},
+      { "id": "air_conditioner_3", "name": "CS-XU10ZKH-1 X- Premium Inverter AC"}
+    ]
+  },
+  {
+    "brandId": "brand_15",
+    "image": "assets/images/brands/air_conditioner/samsung.png",
+    "brandName": "Samsung",
+    "items": [
+      { "id": "air_conditioner_1", "name": "AR18CXFCABT/JO"},
+      { "id": "air_conditioner_2", "name": "AR24BXHQASINEU"}
+    ]
+  },
+  {
+    "brandId": "brand_16",
+    "image": "assets/images/brands/air_conditioner/voltas.png",
+    "brandName": "Voltas",
+    "items": [
+      { "id": "air_conditioner_1", "name": "Adjustable Inverter Split AC 243V Vectra Elegant"},
+      { "id": "air_conditioner_2", "name": "Adjustable Inverter Split AC 243V Vectra Elite"},
+      { "id": "air_conditioner_3", "name": "Fixed Speed Split AC 183V Vectra Prism"}
+    ]
+  },
+  {
+    "brandId": "brand_17",
+    "image": "assets/images/brands/air_conditioner/whirlpool.png",
+    "brandName": "Whirlpool",
+    "items": [
+      { "id": "air_conditioner_1", "name": "Portable Air Conditioner WHAP081BWC"},
+      { "id": "air_conditioner_2", "name": "Portable Air Conditioner WHNP141HAW"},
+      { "id": "air_conditioner_3", "name": "Wall Air Conditioner WHAT101-1BW"}
+    ]
+  }
+]

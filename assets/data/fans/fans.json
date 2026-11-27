@@ -1,0 +1,301 @@
+[
+  {
+    "brandId": "brand_1",
+    "image": "assets/images/brands/fans/ac-infinity.png",
+    "brandName": "AC Infinity",
+    "items": [
+      { "id": "fan_1", "name": "Cloudline A4"},
+      { "id": "fan_2", "name": "Cloudline A6"},
+      { "id": "fan_3", "name": "Cloudline A8"},
+      { "id": "fan_4", "name": "Cloudline Pro S10"},
+      { "id": "fan_5", "name": "Cloudline Pro S12"},
+      { "id": "fan_6", "name": "Cloudline Pro S4"},
+      { "id": "fan_7", "name": "Cloudline Pro S6"},
+      { "id": "fan_8", "name": "Cloudline Pro S8"},
+      { "id": "fan_9", "name": "Cloudline Pro T10"},
+      { "id": "fan_10", "name": "Cloudline Pro T12"},
+      { "id": "fan_11", "name": "Cloudline Pro T4"},
+      { "id": "fan_12", "name": "Cloudline Pro T6"},
+      { "id": "fan_13", "name": "Cloudline Pro T8"}
+    ]
+  },
+  {
+    "brandId": "brand_2",
+    "image": "assets/images/brands/fans/airflow.png",
+    "brandName": "Airflow",
+    "items": [
+      { "id": "fan_1", "name": "Turbo 100B"}
+    ]
+  },
+  {
+    "brandId": "brand_3",
+    "image": "assets/images/brands/fans/black-orchid.png",
+    "brandName": "Black Orchid",
+    "items": [
+      { "id": "fan_1", "name": "Centri-flo Fan 4\" Dia c/w UK Plug & Lead"},
+      { "id": "fan_2", "name": "Mixed-flo 5\" with UK Plug"}
+    ]
+  },
+  {
+    "brandId": "brand_4",
+    "image": "assets/images/brands/fans/caluma.png",
+    "brandName": "Caluma",
+    "items": [
+      { "id": "fan_1", "name": "Mini axial fan 220 m3/h"}
+    ]
+  },
+  {
+    "brandId": "brand_5",
+    "image": "assets/images/brands/fans/can-filter.png",
+    "brandName": "Can-Filter",
+    "items": [
+      { "id": "fan_1", "name": "Max-Fan 10 1019 CFM"},
+      { "id": "fan_2", "name": "Max-Fan 12 1708 CFM"},
+      { "id": "fan_3", "name": "Max-Fan 14 1700 CFM"},
+      { "id": "fan_4", "name": "Max-Fan 6 334 CFM"},
+      { "id": "fan_5", "name": "Max-Fan 8 667 CFM"},
+      { "id": "fan_6", "name": "Max-Fan Pro Series 10 1052 CFM"},
+      { "id": "fan_7", "name": "Max-Fan Pro Series 6 420 CFM"},
+      { "id": "fan_8", "name": "Max-Fan Pro Series 8 863 CFM"},
+      { "id": "fan_9", "name": "Q-Max 10 1019 CFM"},
+      { "id": "fan_10", "name": "Q-Max 12 1709 CFM"},
+      { "id": "fan_11", "name": "Q-Max 6 400 CFM"},
+      { "id": "fan_12", "name": "Q-Max 8 785 CFM"}
+    ]
+  },
+  {
+    "brandId": "brand_6",
+    "image": "assets/images/brands/fans/continental-fan.png",
+    "brandName": "Continental Fan",
+    "items": [
+      { "id": "fan_1", "name": "In-Line Duct Fan AXP150"},
+      { "id": "fan_2", "name": "In-Line Duct Fan AXS250-EC"},
+      { "id": "fan_3", "name": "Mixed Flow In-Line Fan MFT125"}
+    ]
+  },
+  {
+    "brandId": "brand_7",
+    "image": "assets/images/brands/fans/enviro-vent.png",
+    "brandName": "EnviroVent",
+    "items": [
+      { "id": "fan_1", "name": "Axial In-Line Fan Silentub 100"},
+      { "id": "fan_2", "name": "Centrifugal Commercial In-Line Fan Jetline 200"},
+      { "id": "fan_3", "name": "Centrifugal In-Line Fan Jetline 160"}
+    ]
+  },
+  {
+    "brandId": "brand_8",
+    "image": "assets/images/brands/fans/fantech.png",
+    "brandName": "Fantech",
+    "items": [
+      { "id": "fan_1", "name": "Centrifugal Inline Duct Fan FR 160"},
+      { "id": "fan_2", "name": "Centrifugal Inline Fan FG 8XL"},
+      { "id": "fan_3", "name": "Inline Duct Fan prioAIR 10 EC"}
+    ]
+  },
+  {
+    "brandId": "brand_9",
+    "image": "assets/images/brands/fans/garden-highpro.png",
+    "brandName": "GardenHighpro",
+    "items": [
+      { "id": "fan_1", "name": "Profan Axial Inline Fan 100 mm"},
+      { "id": "fan_2", "name": "Profan Axial Inline Fan 125 mm"},
+      { "id": "fan_3", "name": "Profan Axial Inline Fan 150 mm"}
+    ]
+  },
+  {
+    "brandId": "brand_10",
+    "image": "assets/images/brands/fans/global-air-supplies.png",
+    "brandName": "Global Air Supplies",
+    "items": [
+      { "id": "fan_1", "name": "Air AC 100 mm"},
+      { "id": "fan_2", "name": "Air AC 125 mm"},
+      { "id": "fan_3", "name": "Air AC 150 mm"},
+      { "id": "fan_4", "name": "Air AC 200 mm"},
+      { "id": "fan_5", "name": "Air AC 250 mm"},
+      { "id": "fan_6", "name": "Air AC 315 mm"},
+      { "id": "fan_7", "name": "Air EC 100 mm"},
+      { "id": "fan_8", "name": "Air EC 125 mm"},
+      { "id": "fan_9", "name": "Air EC 150 mm"},
+      { "id": "fan_10", "name": "Air EC 200 mm"},
+      { "id": "fan_11", "name": "Air EC 250 mm"},
+      { "id": "fan_12", "name": "K Fan 100 mm EC"},
+      { "id": "fan_13", "name": "K Fan 100 mm M AC"},
+      { "id": "fan_14", "name": "K Fan 100 mm XL AC"},
+      { "id": "fan_15", "name": "K Fan 125 mm EC"},
+      { "id": "fan_16", "name": "K Fan 125 mm M AC"},
+      { "id": "fan_17", "name": "K Fan 125 mm XL AC"},
+      { "id": "fan_18", "name": "K Fan 150 mm EC"},
+      { "id": "fan_19", "name": "K Fan 150 mm M AC"},
+      { "id": "fan_20", "name": "K Fan 150 mm XL AC"},
+      { "id": "fan_21", "name": "K Fan 200 mm EC"},
+      { "id": "fan_22", "name": "K Fan 200 mm L AC"},
+      { "id": "fan_23", "name": "K Fan 200 mm M AC"},
+      { "id": "fan_24", "name": "K Fan 250 mm EC"},
+      { "id": "fan_25", "name": "K Fan 250 mm L AC"},
+      { "id": "fan_26", "name": "K Fan 315 mm L EC"},
+      { "id": "fan_27", "name": "K Fan 315 mm M AC"},
+      { "id": "fan_28", "name": "K Fan 315 mm M EC"}
+    ]
+  },
+  {
+    "brandId": "brand_11",
+    "image": "assets/images/brands/fans/hon-guan.png",
+    "brandName": "Hon&Guan",
+    "items": [
+      { "id": "fan_1", "name": "4-inch Inline Duct Fan 200 CFM"},
+      { "id": "fan_2", "name": "5-inch Inline Duct Fan 228 CFM"},
+      { "id": "fan_3", "name": "5-inch Inline Duct Fan 400 CFM"}
+    ]
+  },
+  {
+    "brandId": "brand_12",
+    "image": "assets/images/brands/fans/hurricane.png",
+    "brandName": "Hurricane",
+    "items": [
+      { "id": "fan_1", "name": "Classic Inline Fan 6\" 353 CFM"},
+      { "id": "fan_2", "name": "Commercial Gradle Inline Fan 12\" 1060 CFM"},
+      { "id": "fan_3", "name": "Commercial Grade Inline Fan 8\" 745 CFM"}
+    ]
+  },
+  {
+    "brandId": "brand_13",
+    "image": "assets/images/brands/fans/manrose.png",
+    "brandName": "Manrose",
+    "items": [
+      { "id": "fan_1", "name": "MF125S Mixflo Commercial Induct Fan"},
+      { "id": "fan_2", "name": "MF150S Mixflo Commercial Induct Fan"},
+      { "id": "fan_3", "name": "MF200S Mixflo Commercial Induct Fan"}
+    ]
+  },
+  {
+    "brandId": "brand_14",
+    "image": "assets/images/brands/fans/mars-hydro.png",
+    "brandName": "Mars Hydro",
+    "items": [
+      { "id": "fan_1", "name": "iFresh 4-inch Inline Duct Fan"},
+      { "id": "fan_2", "name": "iFresh 6-inch Inline Duct Fan"}
+    ]
+  },
+  {
+    "brandId": "brand_15",
+    "image": "assets/images/brands/fans/phresh-fans.png",
+    "brandName": "Phresh Fans",
+    "items": [
+      { "id": "fan_1", "name": "Phresh Hyperfan V2 - 125mm"},
+      { "id": "fan_2", "name": "Phresh Hyperfan V2 - 150mm"},
+      { "id": "fan_3", "name": "Phresh Hyperfan V2 - 200mm"},
+      { "id": "fan_4", "name": "Phresh Hyperfan V2 - 250mm"},
+      { "id": "fan_5", "name": "Phresh Hyperfan V2 - 315mm"},
+      { "id": "fan_6", "name": "Phresh Silenced Hyperfan V2 - 150mm"},
+      { "id": "fan_7", "name": "Phresh Silenced Hyperfan V2 - 200mm"},
+      { "id": "fan_8", "name": "Phresh Silenced Hyperfan V2 - 250mm"},
+      { "id": "fan_9", "name": "Phresh Silenced Hyperfan V2 - 315mm"}
+    ]
+  },
+  {
+    "brandId": "brand_16",
+    "image": "assets/images/brands/fans/plantalytix.png",
+    "brandName": "Plantalytix",
+    "items": [
+      { "id": "fan_1", "name": "AIR PK-RJ-45 Ventilation Fan"},
+      { "id": "fan_2", "name": "AIR TT PRO EC 125 Ventilation Fan"},
+      { "id": "fan_3", "name": "AIR TT PRO EC 150 Ventilation Fan"},
+      { "id": "fan_4", "name": "AIR VK EC 125 Ventilation Fan"},
+      { "id": "fan_5", "name": "AIR VK EC 150 Ventilation Fan"},
+      { "id": "fan_6", "name": "AIR VK EC 200 Ventilation Fan"},
+      { "id": "fan_7", "name": "AIR VK EC 250 Ventilation Fan"},
+      { "id": "fan_8", "name": "TT PRO 125 Ventilation Fan"}
+    ]
+  },
+  {
+    "brandId": "brand_17",
+    "image": "assets/images/brands/fans/rhino-fans.png",
+    "brandName": "Rhino Fans",
+    "items": [
+      { "id": "fan_1", "name": "Mixed Flow Twin Speed Fan 100 mm"},
+      { "id": "fan_2", "name": "Rhino Mixed Flow Fan - 125 mm"},
+      { "id": "fan_3", "name": "Rhino Mixed Flow Fan - 150 mm"},
+      { "id": "fan_4", "name": "Rhino Ultra Non-Slienced - 100 mm"},
+      { "id": "fan_5", "name": "Rhino Ultra Non-Slienced - 125 mm"},
+      { "id": "fan_6", "name": "Rhino Ultra Non-Slienced - 150 mm"},
+      { "id": "fan_7", "name": "Rhino Ultra Non-Slienced - 200 mm"},
+      { "id": "fan_8", "name": "Rhino Ultra Non-Slienced - 250 mm"},
+      { "id": "fan_9", "name": "Rhino Ultra Non-Slienced - 315 mm"},
+      { "id": "fan_10", "name": "Rhino Ultra Non-Slienced - 355 mm"},
+      { "id": "fan_11", "name": "Rhino Ultra Slienced - 150 mm"},
+      { "id": "fan_12", "name": "Rhino Ultra Slienced - 200 mm"},
+      { "id": "fan_13", "name": "Rhino Ultra Slienced - 250 mm"},
+      { "id": "fan_14", "name": "Rhino Ultra Slienced - 315 mm"},
+      { "id": "fan_15", "name": "Rhino Ultra Slienced - 355 mm"}
+    ]
+  },
+  {
+    "brandId": "brand_18",
+    "image": "assets/images/brands/fans/soler-palau.png",
+    "brandName": "Soler & Palau",
+    "items": [
+      { "id": "fan_1", "name": "JETLINE-250 (220-240V50/60HZ) N8"},
+      { "id": "fan_2", "name": "JETLINE-315 ECOWATT (240V50/60HZ) N8"},
+      { "id": "fan_3", "name": "TD-EVO-100 T (220-240V 50/60HZ) N8"},
+      { "id": "fan_4", "name": "TD-EVO-125 ECOWATT (220-240V 50/60HZ) RE"},
+      { "id": "fan_5", "name": "TD-EVO-200 VAR (220-240V 50/60HZ) N8"},
+      { "id": "fan_6", "name": "TD-1000/200 SILENT ECOWATT CAV (230V 50/60) NE"},
+      { "id": "fan_7", "name": "TD-1300/250 SILENT ECOWATT (230V50/60HZ) VE"},
+      { "id": "fan_8", "name": "TD-350/125 SILENT (230-240V 50/60) RE"},
+      { "id": "fan_9", "name": "TD-350/125 T (220-240V 50) RE"},
+      { "id": "fan_10", "name": "TD-500/150-160 SILENT 3V (220-240V 50/60HZ) N8"},
+      { "id": "fan_11", "name": "TD-800/200 ECOWATT (90-260V 50/60HZ) NE"}
+    ]
+  },
+  {
+    "brandId": "brand_19",
+    "image": "assets/images/brands/fans/terra-bloom.png",
+    "brandName": "TerraBloom",
+    "items": [
+      { "id": "fan_1", "name": "ECMF-100"},
+      { "id": "fan_2", "name": "ECMF-150"},
+      { "id": "fan_3", "name": "ECMF-200"}
+    ]
+  },
+  {
+    "brandId": "brand_20",
+    "image": "assets/images/brands/fans/vevor.png",
+    "brandName": "VEVOR",
+    "items": [
+      { "id": "fan_1", "name": "4-inch Inline Duct Fan"},
+      { "id": "fan_2", "name": "6-inch Inline Duct Fan"},
+      { "id": "fan_3", "name": "8-inch Inline Duct Fan"}
+    ]
+  },
+  {
+    "brandId": "brand_21",
+    "image": "assets/images/brands/fans/vents-us.png",
+    "brandName": "Vents-US",
+    "items": [
+      { "id": "fan_1", "name": "Boost 400"},
+      { "id": "fan_2", "name": "VK 100"},
+      { "id": "fan_3", "name": "VK 125 EC"}
+    ]
+  },
+  {
+    "brandId": "brand_22",
+    "image": "assets/images/brands/fans/ventur.png",
+    "brandName": "Ventur",
+    "items": [
+      { "id": "fan_1", "name": "Jetline-100"},
+      { "id": "fan_2", "name": "Jetline-125 Ecowatt"},
+      { "id": "fan_3", "name": "Jetline-315"}
+    ]
+  },
+  {
+    "brandId": "brand_23",
+    "image": "assets/images/brands/fans/vivosun.png",
+    "brandName": "Vivosun",
+    "items": [
+      { "id": "fan_1", "name": "AeroZesh S6 Inline Fan"},
+      { "id": "fan_2", "name": "R4 Inline Fan 4"},
+      { "id": "fan_3", "name": "R6 Inline Fan 6"}
+    ]
+  }
+]

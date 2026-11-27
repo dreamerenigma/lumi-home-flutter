@@ -1,0 +1,122 @@
+[
+  {
+    "id": "brand_1",
+    "image": "assets/images/brands/lights/ac-infinity.png",
+    "name": "AC Infinity",
+    "type": "light"
+  },
+  {
+    "id": "brand_2",
+    "image": "assets/images/brands/lights/a-ponuo.png",
+    "name": "APonuo",
+    "type": "light"
+  },
+  {
+    "id": "brand_3",
+    "image": "assets/images/brands/lights/adjust-a-wings.png",
+    "name": "Adjust-A-Wings",
+    "type": "light"
+  },
+  {
+    "id": "brand_4",
+    "image": "assets/images/brands/lights/advanced-led-lights",
+    "name": "Advanced LED Lights",
+    "type": "light"
+  },
+  {
+    "id": "brand_5",
+    "image": "assets/images/brands/lights/aero-garden.png",
+    "name": "AeroGarden",
+    "type": "light"
+  },
+  {
+    "id": "brand_6",
+    "image": "assets/images/brands/lights/aglex.png",
+    "name": "Aglex",
+    "type": "light"
+  },
+  {
+    "id": "brand_7",
+    "image": "assets/images/brands/lights/agro-max.png",
+    "name": "AgroMax",
+    "type": "light"
+  },
+  {
+    "id": "brand_8",
+    "image": "assets/images/brands/lights/amare-technology.png",
+    "name": "Amare Technology",
+    "type": "light"
+  },
+  {
+    "id": "brand_9",
+    "image": "assets/images/brands/lights/amsterdam-grow-light.png",
+    "name": "Amsterdam Grow Light",
+    "type": "light"
+  },
+  {
+    "id": "brand_10",
+    "image": "assets/images/brands/lights/bava-green.png",
+    "name": "BavaGreen",
+    "type": "light"
+  },
+  {
+    "id": "brand_11",
+    "image": "assets/images/brands/lights/bearled.png",
+    "name": "Bearled",
+    "type": "light"
+  },
+  {
+    "id": "brand_12",
+    "image": "assets/images/brands/lights/bestva-led.png",
+    "name": "Bestva Led",
+    "type": "light"
+  },
+  {
+    "id": "brand_13",
+    "image": "assets/images/brands/lights/bilberry.png",
+    "name": "Bilberry",
+    "type": "light"
+  },
+  {
+    "id": "brand_14",
+    "image": "assets/images/brands/lights/black-dog-led.png",
+    "name": "Black Dog LED",
+    "type": "light"
+  },
+  {
+    "id": "brand_15",
+    "image": "assets/images/brands/lights/blackcob.png",
+    "name": "Blackcob",
+    "type": "light"
+  },
+  {
+    "id": "brand_16",
+    "image": "assets/images/brands/lights/bloom-plus.png",
+    "name": "Bloom Plus",
+    "type": "light"
+  },
+  {
+    "id": "brand_17",
+    "image": "assets/images/brands/lights/blumspect.png",
+    "name": "Blumspect",
+    "type": "light"
+  },
+  {
+    "id": "brand_18",
+    "image": "assets/images/brands/lights/bridgelux.png",
+    "name": "Bridgelux",
+    "type": "light"
+  },
+  {
+    "id": "brand_19",
+    "image": "assets/images/brands/lights/budget-led.png",
+    "name": "Budget LED",
+    "type": "light"
+  },
+  {
+    "id": "brand_20",
+    "image": "assets/images/brands/lights/crescience.png",
+    "name": "CRESCIENCE",
+    "type": "light"
+  }
+]

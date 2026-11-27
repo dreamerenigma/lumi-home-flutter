@@ -1,0 +1,142 @@
+[
+  {
+    "id": "brand_1",
+    "image": "assets/images/brands/controllers/ac-infinity.png",
+    "name": "AC Infinity",
+    "type": "controller",
+    "isPopular": true
+  },
+  {
+    "id": "brand_2",
+    "image": "assets/images/brands/controllers/ageon.png",
+    "name": "Ageon",
+    "type": "controller"
+  },
+  {
+    "id": "brand_3",
+    "image": "assets/images/brands/controllers/autogrow.png",
+    "name": "Autogrow",
+    "type": "controller"
+  },
+  {
+    "id": "brand_4",
+    "image": "assets/images/brands/controllers/autopilot.png",
+    "name": "Autopilot",
+    "type": "controller"
+  },
+  {
+    "id": "brand_5",
+    "image": "assets/images/brands/controllers/california-light-works.png",
+    "name": "California LightWorks",
+    "type": "controller"
+  },
+  {
+    "id": "brand_6",
+    "image": "assets/images/brands/controllers/cli-mate",
+    "name": "Cli-Mate",
+    "type": "controller"
+  },
+  {
+    "id": "brand_7",
+    "image": "assets/images/brands/controllers/e-mode.png",
+    "name": "E-Mode",
+    "type": "controller"
+  },
+  {
+    "id": "brand_8",
+    "image": "assets/images/brands/controllers/elitech.png",
+    "name": "Elitech",
+    "type": "controller"
+  },
+  {
+    "id": "brand_9",
+    "image": "assets/images/brands/controllers/global-air-supplies.png",
+    "name": "Global Air Supplies",
+    "type": "controller"
+  },
+  {
+    "id": "brand_10",
+    "image": "assets/images/brands/controllers/grow-control.png",
+    "name": "GrowControl",
+    "type": "controller"
+  },
+  {
+    "id": "brand_11",
+    "image": "assets/images/brands/controllers/iluminar.png",
+    "name": "Iluminar",
+    "type": "controller"
+  },
+  {
+    "id": "brand_12",
+    "image": "assets/images/brands/controllers/inkbird.png",
+    "name": "Inkbird",
+    "type": "controller"
+  },
+  {
+    "id": "brand_13",
+    "image": "assets/images/brands/controllers/ketotek.png",
+    "name": "Ketotek",
+    "type": "controller"
+  },
+  {
+    "id": "brand_14",
+    "image": "assets/images/brands/controllers/mars-hydro.png",
+    "name": "Mars Hydro",
+    "type": "controller"
+  },
+  {
+    "id": "brand_15",
+    "image": "assets/images/brands/controllers/nokotech.png",
+    "name": "Nokotech",
+    "type": "controller"
+  },
+  {
+    "id": "brand_16",
+    "image": "assets/images/brands/controllers/plantalytix-light.png",
+    "name": "Plantalytix LIGHT",
+    "type": "controller"
+  },
+  {
+    "id": "brand_17",
+    "image": "assets/images/brands/controllers/pulse-grow.png",
+    "name": "Pulse Grow",
+    "type": "controller"
+  },
+  {
+    "id": "brand_18",
+    "image": "assets/images/brands/controllers/rhino-controllers.png",
+    "name": "Rhino Controllers",
+    "type": "controller"
+  },
+  {
+    "id": "brand_19",
+    "image": "assets/images/brands/controllers/tech-grow.png",
+    "name": "TechGrow",
+    "type": "controller"
+  },
+  {
+    "id": "brand_20",
+    "image": "assets/images/brands/controllers/telos.png",
+    "name": "Telos",
+    "type": "controller"
+  },
+  {
+    "id": "brand_21",
+    "image": "assets/images/brands/titan-controls.png",
+    "name": "Titan Controls",
+    "type": "controller"
+  },
+  {
+    "id": "brand_22",
+    "image": "assets/images/brands/controllers/trol_master.png",
+    "name": "TrolMaster",
+    "type": "controller"
+  },
+  {
+    "id": "brand_23",
+    "image": "assets/images/brands/controllers/vivosun.png",
+    "name": "Vivosun",
+    "type": "controller",
+    "isPopular": true
+  }
+]

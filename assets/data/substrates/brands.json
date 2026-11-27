@@ -1,0 +1,128 @@
+[
+  {
+    "id": "brand_1",
+    "image": "assets/images/brands/substrates/atami.png",
+    "name": "ATAMI",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_2",
+    "image": "assets/images/brands/substrates/advances-nutrients.png",
+    "name": "Advances Nutrients",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_3",
+    "image": "assets/images/brands/substrates/bac.png",
+    "name": "B.A.C",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_4",
+    "image": "assets/images/brands/substrates/bio-nova.png",
+    "name": "Bio Nova",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_5",
+    "image": "assets/images/brands/substrates/bio-bizz.png",
+    "name": "BioBizz",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_6",
+    "image": "assets/images/brands/substrates/botanicare.png",
+    "name": "Botanicare",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_7",
+    "image": "assets/images/brands/substrates/canna.png",
+    "name": "Canna",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_8",
+    "image": "assets/images/brands/substrates/cultilene.png",
+    "name": "Cultilene",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_9",
+    "image": "assets/images/brands/substrates/dr-earth.png",
+    "name": "Dr. Earth",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_10",
+    "image": "assets/images/brands/substrates/eazy-plug.png",
+    "name": "Eazy Plug",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_11",
+    "image": "assets/images/brands/substrates/fox-farm.png",
+    "name": "FoxFarm",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_12",
+    "image": "assets/images/brands/substrates/grodan.png",
+    "name": "Grodan",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_13",
+    "image": "assets/images/brands/substrates/herbi.png",
+    "name": "Herbi",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_14",
+    "image": "assets/images/brands/substrates/hydra-unlimited.png",
+    "name": "Hydra Unlimited",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_15",
+    "image": "assets/images/brands/substrates/mills.png",
+    "name": "Mills",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_16",
+    "image": "assets/images/brands/substrates/plagron.png",
+    "name": "PLAGRON.",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_17",
+    "image": "assets/images/brands/substrates/pro-mix.png",
+    "name": "PRO-MIX",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_18",
+    "image": "assets/images/brands/substrates/red-rock.png",
+    "name": "RedRock",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_19",
+    "image": "assets/images/brands/substrates/simply-organic.png",
+    "name": "Simply Organic",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_20",
+    "image": "assets/images/brands/substrates/sonnenerde.png",
+    "name": "Sonnenerde",
+    "type": "substrate"
+  },
+  {
+    "id": "brand_21",
+    "image": "assets/images/brands/substrates/top-crop.png",
+    "name": "Top Crop",
+    "type": "substrate"
+  }
+]

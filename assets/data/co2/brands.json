@@ -1,0 +1,41 @@
+[
+  {
+    "id": "brand_1",
+    "image": "assets/images/brands/co2/autopilot.png",
+    "name": "Autopilot",
+    "type": "co2",
+    "isPopular": true
+  },
+  {
+    "id": "brand_2",
+    "image": "assets/images/brands/co2/green-air-products.png",
+    "name": "Green Air Products",
+    "type": "co2"
+  },
+  {
+    "id": "brand_3",
+    "image": "assets/images/brands/co2/hot-box.png",
+    "name": "HotBox",
+    "type": "co2"
+  },
+  {
+    "id": "brand_4",
+    "image": "assets/images/brands/co2/johnson.png",
+    "name": "Johnson",
+    "type": "co2",
+    "isPopular": true
+  },
+  {
+    "id": "brand_5",
+    "image": "assets/images/brands/co2/pro-leaf.png",
+    "name": "Pro-Leaf",
+    "type": "co2",
+    "isPopular": true
+  },
+  {
+    "id": "brand_6",
+    "image": "assets/images/brands/co2/tech-grow.png",
+    "name": "TechGrow",
+    "type": "co2"
+  }
+]

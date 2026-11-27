@@ -1,0 +1,301 @@
+[
+  {
+    "brandId": "brand_1",
+    "image": "assets/images/brands/lights/ac-infinity.png",
+    "brandName": "AC Infinity",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 30W Ionbeam S11 Full Spectrum LED"},
+      { "id": "light_2", "name": "Светодиод / 40W Ionbeam S16 Full Spectrum LED"},
+      { "id": "light_3", "name": "Светодиод / 24W Ionbeam U2 Targeted Spectrum UV LED"},
+      { "id": "light_4", "name": "Светодиод / 100W Ionboard S22 Full Spectrum LED"},
+      { "id": "light_5", "name": "Светодиод / 200W Ionboard S24 Full Spectrum LED"},
+      { "id": "light_6", "name": "Светодиод / 240W Ionboard S33 Full Spectrum LED"},
+      { "id": "light_7", "name": "Светодиод / 400W Ionboard S44 Full Spectrum LED"},
+      { "id": "light_8", "name": "Светодиод / 730W Ionframe EVO8 Samsung LM301H EVO"},
+      { "id": "light_9", "name": "Светодиод / 730W Ionframe EVO8 Samsung LM301H EVO"},
+      { "id": "light_10", "name": "Светодиод / 730W Ionframe EVO8 Samsung LM301H EVO Commercial LED"},
+      { "id": "light_11", "name": "Светодиод / 130W Iongrid S22 Full Spectrum LED"},
+      { "id": "light_12", "name": "Светодиод / 260W Iongrid S24 Full Spectrum LED"},
+      { "id": "light_13", "name": "Светодиод / 260W Iongrid S33 Full Spectrum LED"},
+      { "id": "light_14", "name": "Светодиод / 130W Iongrid T22 Full Spectrum LED"},
+      { "id": "light_15", "name": "Светодиод / 2600W Iongrid T24 Full Spectrum LED"}
+    ]
+  },
+  {
+    "brandId": "brand_2",
+    "image": "assets/images/brands/lights/a-ponuo.png",
+    "brandName": "APonuo",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 200W 1000w Full Spectrum Sunlight"}
+    ]
+  },
+  {
+    "brandId": "brand_3",
+    "image": "assets/images/brands/lights/adjust-a-wings.png",
+    "brandName": "Adjust-A-Wings",
+    "items": [
+      { "id": "light_1", "name": "ДНаТ / 1000W Hellion 1000W"},
+      { "id": "light_2", "name": "Светодиод / 1000W Hellion 1000W VS3 LED"},
+      { "id": "light_3", "name": "Светодиод / 250W Hellion 250W VS3 LED"},
+      { "id": "light_4", "name": "Светодиод / 315W Hellion 315W"},
+      { "id": "light_5", "name": "Светодиод / 510W Hellion 510W VS3 LED"},
+      { "id": "light_6", "name": "ДНаТ / 750W Hellion 600/750W VS3 LED"},
+      { "id": "light_7", "name": "ДНаТ / 630W Hellion 630W VS3 LED"},
+      { "id": "light_8", "name": "Светодиод / 700W Hellion 700W VS3 LED"}
+    ]
+  },
+  {
+    "brandId": "brand_4",
+    "image": "assets/images/brands/lights/advanced-led-lights",
+    "brandName": "Advanced LED Lights",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 300W ARC Series 2.0 300"},
+      { "id": "light_2", "name": "Светодиод / 400W ARC Series 2.0 400"},
+      { "id": "light_3", "name": "Светодиод / 600W ARC Series 2.0 600"},
+      { "id": "light_4", "name": "Светодиод / 900W ARC Series 2.0 900"},
+      { "id": "light_5", "name": "Светодиод / 150W Diamond Series XML 2.0 150"},
+      { "id": "light_6", "name": "Светодиод / 350W Diamond Series XML 2.0 350"},
+      { "id": "light_7", "name": "Светодиод / 650W Diamond Series XML 2.0 650"}
+    ]
+  },
+  {
+    "brandId": "brand_5",
+    "image": "assets/images/brands/lights/aero-garden.png",
+    "brandName": "AeroGarden",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 40W Bounty"},
+      { "id": "light_2", "name": "Светодиод / 50W Bounty Elite"},
+      { "id": "light_3", "name": "Светодиод / 60W Farm"},
+      { "id": "light_4", "name": "Светодиод / 60W Farm 12XL"},
+      { "id": "light_5", "name": "Светодиод / 60W Farm 24XL"},
+      { "id": "light_6", "name": "Светодиод / 20W Harvest"},
+      { "id": "light_7", "name": "Светодиод / 20W Harvest 360"},
+      { "id": "light_8", "name": "Светодиод / 20W Harvest Elite"},
+      { "id": "light_9", "name": "Светодиод / 25W Harvest XL"},
+      { "id": "light_10", "name": "Светодиод / 10W Sprout"}
+    ]
+  },
+  {
+    "brandId": "brand_6",
+    "image": "assets/images/brands/lights/aglex.png",
+    "brandName": "Aglex",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 1200W COB 1200W"},
+      { "id": "light_2", "name": "Светодиод / 408W COB 2000W"},
+      { "id": "light_3", "name": "Светодиод / 655W COB 3000W"},
+      { "id": "light_4", "name": "Светодиод / 600W COB 600W"},
+      { "id": "light_5", "name": "Светодиод / 110W G110W"},
+      { "id": "light_6", "name": "Светодиод / 100W K1000"},
+      { "id": "light_7", "name": "Светодиод / 180W K2000"},
+      { "id": "light_8", "name": "Светодиод / 360W K4000"},
+      { "id": "light_9", "name": "Светодиод / 240W M240"},
+      { "id": "light_10", "name": "Светодиод / 320W M320"},
+      { "id": "light_11", "name": "Светодиод / 400W M400"},
+      { "id": "light_12", "name": "Светодиод / 600W M600"},
+      { "id": "light_13", "name": "Светодиод / 640W M650"},
+      { "id": "light_14", "name": "Светодиод / 800W M800"}
+    ]
+  },
+  {
+    "brandId": "brand_7",
+    "image": "assets/images/brands/lights/agro-max.png",
+    "brandName": "AgroMax",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 720W AFS 1830"},
+      { "id": "light_2", "name": "Светодиод / 606W Prime 600W"},
+      { "id": "light_3", "name": "ДНаТ Pure UV T5 Bulb"},
+      { "id": "light_4", "name": "ДНаТ / 54W T5 Finisher Grow Bulb 10000K"}
+    ]
+  },
+  {
+    "brandId": "brand_8",
+    "image": "assets/images/brands/lights/amare-technology.png",
+    "brandName": "Amare Technology",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 900W SolarBar SB800 (Bar8)"},
+      { "id": "light_2", "name": "Светодиод / 300W SolarECLIPSE SE300UVB"},
+      { "id": "light_3", "name": "Светодиод / 500W SolarECLIPSE SE500UVB"},
+      { "id": "light_4", "name": "Светодиод / 300W SolarPRO SP300 (Pro3)"},
+      { "id": "light_5", "name": "Светодиод / 400W SolarPRO SP400 (Pro4)"},
+      { "id": "light_6", "name": "Светодиод / 900W SolarPRO SP900 (Pro9)"},
+      { "id": "light_7", "name": "Светодиод / 900W SolarPRO SP900IC (Pro3IC)"},
+      { "id": "light_8", "name": "Светодиод / 150W SolarSPEC SS150CR"},
+      { "id": "light_9", "name": "Светодиод / 260W SolarSPEC SS260CR"}
+    ]
+  },
+  {
+    "brandId": "brand_9",
+    "image": "assets/images/brands/lights/amsterdam-grow-light.png",
+    "brandName": "Amsterdam Grow Light",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 800W Scorpion 800W Boost Spectrum"},
+      { "id": "light_2", "name": "Светодиод / 170W YieldBooster 300W-GP-V2"}
+    ]
+  },
+  {
+    "brandId": "brand_10",
+    "image": "assets/images/brands/lights/bava-green.png",
+    "brandName": "BavaGreen",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 120W Bavagreen 120W"},
+      { "id": "light_2", "name": "Светодиод / 240W Bavagreen 240W"},
+      { "id": "light_3", "name": "Светодиод / 480W Bavagreen 480W"},
+      { "id": "light_4", "name": "Светодиод / 720W Bavagreen 720W"}
+    ]
+  },
+  {
+    "brandId": "brand_11",
+    "image": "assets/images/brands/lights/bearled.png",
+    "brandName": "Bearled",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 100W Storm 100W Red Booster"},
+      { "id": "light_2", "name": "Светодиод / 100W Storm 100W UV-B & UV-A"},
+      { "id": "light_3", "name": "Светодиод / 680W Storm 1950PE"}
+    ]
+  },
+  {
+    "brandId": "brand_12",
+    "image": "assets/images/brands/lights/bestva-led.png",
+    "brandName": "Bestva Led",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 200W BAR W200"},
+      { "id": "light_2", "name": "Светодиод / 400W BAR W400"},
+      { "id": "light_3", "name": "Светодиод / 600W BAR W600"},
+      { "id": "light_4", "name": "Светодиод / 105W BP1000"},
+      { "id": "light_5", "name": "Светодиод / 205W BAR BP2000"},
+      { "id": "light_6", "name": "Светодиод / 405W BP4000"},
+      { "id": "light_7", "name": "Светодиод / 650W CF 650"},
+      { "id": "light_8", "name": "Светодиод / 100W Double Chips 1000W"},
+      { "id": "light_9", "name": "Светодиод / 240W Double Chips 1200W"},
+      { "id": "light_10", "name": "Светодиод / 260W Double Chips 1500W"},
+      { "id": "light_11", "name": "Светодиод / 2000W Double Chips 2000W"},
+      { "id": "light_12", "name": "Светодиод / 465W Double Chips 3000W"},
+      { "id": "light_13", "name": "Светодиод / 615W Double Chips 4000W"},
+      { "id": "light_14", "name": "Светодиод / 600W Double Chips 600W"},
+      { "id": "light_15", "name": "Светодиод / 1200W Elite 1200W"},
+      { "id": "light_16", "name": "Светодиод / 1400W Elite 2000W"},
+      { "id": "light_17", "name": "Светодиод / 400W Elite 600W"},
+      { "id": "light_18", "name": "Светодиод / 105W Pro-1000W"},
+      { "id": "light_19", "name": "Светодиод / 210W Pro-2000W"},
+      { "id": "light_20", "name": "Светодиод / 415W Pro-4000W"},
+      { "id": "light_21", "name": "Светодиод / 720W Spirit-X-720W"},
+      { "id": "light_22", "name": "Светодиод / 320W TF-320"},
+      { "id": "light_23", "name": "Светодиод / 650W TF-650"}
+    ]
+  },
+  {
+    "brandId": "brand_13",
+    "image": "assets/images/brands/lights/bilberry.png",
+    "brandName": "Bilberry",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 650W High Power 650W"},
+      { "id": "light_2", "name": "Светодиод / 160W Mini 160W"},
+      { "id": "light_3", "name": "Светодиод / 340W Standard 340W"}
+    ]
+  },
+  {
+    "brandId": "brand_14",
+    "image": "assets/images/brands/lights/black-dog-led.png",
+    "brandName": "Black Dog LED",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 650W PhytoMAX-2 1000"},
+      { "id": "light_2", "name": "Светодиод / 200W PhytoMAX-2 200"},
+      { "id": "light_3", "name": "Светодиод / 400W PhytoMAX-2 400"},
+      { "id": "light_4", "name": "Светодиод / 600W PhytoMAX-2 600"},
+      { "id": "light_5", "name": "Светодиод / 800W PhytoMAX-2 800"},
+      { "id": "light_6", "name": "Светодиод / 615W PhytoMAX-3 12SP"},
+      { "id": "light_7", "name": "Светодиод / 815W PhytoMAX-3 16SC"},
+      { "id": "light_8", "name": "Светодиод / 1020W PhytoMAX-3 20SC"},
+      { "id": "light_9", "name": "Светодиод / 1220W PhytoMAX-3 24SC"},
+      { "id": "light_10", "name": "Светодиод / 100W PhytoMAX-3 2SC"},
+      { "id": "light_11", "name": "Светодиод / 205W PhytoMAX-3 4SC"},
+      { "id": "light_12", "name": "Светодиод / 410W PhytoMAX-3 8SC"},
+      { "id": "light_13", "name": "Светодиод / 750W PhytoMAX-4 12C"},
+      { "id": "light_14", "name": "Светодиод / 1000W PhytoMAX-4 16S"},
+      { "id": "light_15", "name": "Светодиод / 1250W PhytoMAX-4 20C"},
+      { "id": "light_16", "name": "Светодиод / 1500W PhytoMAX-4 24S"},
+      { "id": "light_17", "name": "Светодиод / 125W PhytoMAX-4 2S"},
+      { "id": "light_18", "name": "Светодиод / 250W PhytoMAX-3 4S"},
+      { "id": "light_19", "name": "Светодиод / 500W PhytoMAX-4 8S"}
+    ]
+  },
+  {
+    "brandId": "brand_15",
+    "image": "assets/images/brands/lights/blackcob.png",
+    "brandName": "Blackcob",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 100W F100"},
+      { "id": "light_2", "name": "Светодиод / 120W F120"},
+      { "id": "light_3", "name": "Светодиод / 160W F160"},
+      { "id": "light_4", "name": "Светодиод / 240W F240"},
+      { "id": "light_5", "name": "Светодиод / 320W F320"},
+      { "id": "light_6", "name": "Светодиод / 600W F600"},
+      { "id": "light_7", "name": "Светодиод / 150W RS150"},
+      { "id": "light_8", "name": "Светодиод / 320W RS320"},
+      { "id": "light_9", "name": "Светодиод / 600W RS600"},
+      { "id": "light_10", "name": "Светодиод / 150W S150"},
+      { "id": "light_11", "name": "Светодиод / 240W S240"},
+      { "id": "light_12", "name": "Светодиод / 320W S320"},
+      { "id": "light_13", "name": "Светодиод / 600W S600"},
+      { "id": "light_14", "name": "Светодиод / 120W V120"},
+      { "id": "light_15", "name": "Светодиод / 160W V120"},
+      { "id": "light_16", "name": "Светодиод / 240W V240"},
+      { "id": "light_17", "name": "Светодиод / 320W V320"},
+      { "id": "light_18", "name": "Светодиод / 600W V600"}
+    ]
+  },
+  {
+    "brandId": "brand_16",
+    "image": "assets/images/brands/lights/bloom-plus.png",
+    "brandName": "Bloom Plus",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 100W BP1000 LED"},
+      { "id": "light_2", "name": "Светодиод / 150W BP1500 LED"},
+      { "id": "light_3", "name": "Светодиод / 250W BP2500 LED"},
+      { "id": "light_4", "name": "Светодиод / 300W BP3000 LED"},
+      { "id": "light_5", "name": "Светодиод / 400W BP4000 LED"},
+      { "id": "light_6", "name": "Светодиод / 100W XP1000 LED"},
+      { "id": "light_7", "name": "Светодиод / 150W XP1500 LED"},
+      { "id": "light_8", "name": "Светодиод / 250W XP2500 LED"},
+      { "id": "light_9", "name": "Светодиод / 300W XP3000 LED"},
+      { "id": "light_10", "name": "Светодиод / 400W XP4000 LED"}
+    ]
+  },
+  {
+    "brandId": "brand_17",
+    "image": "assets/images/brands/lights/blumspect.png",
+    "brandName": "Blumspect",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 180W Bloomspect 1000W"},
+      { "id": "light_2", "name": "Светодиод / 356W Bloomspect 2000W"},
+      { "id": "light_3", "name": "Светодиод / 130W Bloomspect 300W Secondary Lens"},
+      { "id": "light_4", "name": "Светодиод / 132W Bloomspect 600W"},
+      { "id": "light_5", "name": "Светодиод / 100W Bloomspect S1000"},
+      { "id": "light_6", "name": "Светодиод / 400W Bloomspect SG4000"},
+      { "id": "light_7", "name": "Светодиод / 100W Bloomspect SL1000"},
+      { "id": "light_8", "name": "Светодиод / 85W Bloomspect SL600"},
+      { "id": "light_9", "name": "Светодиод / 98W Bloomspect SS1000"},
+      { "id": "light_10", "name": "Светодиод / 270W Double Chips 1500W"},
+      { "id": "light_11", "name": "Светодиод / 150W SL1500"},
+      { "id": "light_12", "name": "Светодиод / 200W SS2000"}
+    ]
+  },
+  {
+    "brandId": "brand_18",
+    "image": "assets/images/brands/lights/bridgelux.png",
+    "brandName": "Bridgelux",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 160W Gen 7 Vero 29 Array"},
+      { "id": "light_2", "name": "Светодиод / 185W Vero 29B - gen 8"}
+    ]
+  },
+  {
+    "brandId": "brand_19",
+    "image": "assets/images/brands/lights/budget-led.png",
+    "brandName": "Budget LED",
+    "items": [
+      { "id": "light_1", "name": "Светодиод / 65W Series 2 65 Watt Grow Light"},
+      { "id": "light_2", "name": "Светодиод / 185W Vero 29B - gen 8"}
+    ]
+  }
+]

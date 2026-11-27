@@ -1,0 +1,333 @@
+[
+  {
+    "brandId": "substrate_1",
+    "image": "assets/images/brands/substrates/atami.png",
+    "brandName": "ATAMI",
+    "items": [
+      { "id": "substrate_1", "name": "Bcuzz CocoFiber"},
+      { "id": "substrate_2", "name": "Bi Grow Mix"},
+      { "id": "substrate_3", "name": "Cocos Substrate"},
+      { "id": "substrate_4", "name": "High Porosity Cocos"},
+      { "id": "substrate_5", "name": "Hydro Rokz"},
+      { "id": "substrate_6", "name": "Hydro Rokz Cocos 60-40"},
+      { "id": "substrate_7", "name": "Janeco-Light-Mix"},
+      { "id": "substrate_8", "name": "Kilomix"},
+      { "id": "substrate_9", "name": "Worm Delight"}
+    ]
+  },
+  {
+    "brandId": "substrate_2",
+    "image": "assets/images/brands/substrates/advances-nutrients.png",
+    "brandName": "Advances Nutrients",
+    "items": [
+      { "id": "substrate_1", "name": "Coco Cultivator Coco Mix"},
+      { "id": "substrate_2", "name": "Coco Cultivator Coco Plus"},
+      { "id": "substrate_3", "name": "Coco Cultivator Coco Pure"}
+    ]
+  },
+  {
+    "brandId": "substrate_3",
+    "image": "assets/images/brands/substrates/bac.png",
+    "brandName": "B.A.C",
+    "items": [
+      { "id": "substrate_1", "name": "Beat Mix Light"},
+      { "id": "substrate_2", "name": "Coco Mix"},
+      { "id": "substrate_3", "name": "Lava Soil"},
+      { "id": "substrate_4", "name": "MyCoco"}
+    ]
+  },
+  {
+    "brandId": "substrate_4",
+    "image": "assets/images/brands/substrates/bio-nova.png",
+    "brandName": "Bio Nova",
+    "items": [
+      { "id": "substrate_1", "name": "Bio Soilmix"},
+      { "id": "substrate_2", "name": "Coco Brick"},
+      { "id": "substrate_3", "name": "Cocomix Plus"}
+    ]
+  },
+  {
+    "brandId": "substrate_5",
+    "image": "assets/images/brands/substrates/bio-bizz.png",
+    "brandName": "BioBizz",
+    "items": [
+      { "id": "substrate_1", "name": "All-Mix"},
+      { "id": "substrate_2", "name": "All-Mix Peat Free"},
+      { "id": "substrate_3", "name": "Coco-Mix"},
+      { "id": "substrate_4", "name": "Light-Mix"},
+      { "id": "substrate_5", "name": "Light-Mix Peat Free"},
+      { "id": "substrate_6", "name": "Worm Humus"}
+    ]
+  },
+  {
+    "brandId": "substrate_6",
+    "image": "assets/images/brands/substrates/botanicare.png",
+    "brandName": "Botanicare",
+    "items": [
+      { "id": "substrate_1", "name": "CocoGro"},
+      { "id": "substrate_2", "name": "Organicare True Earth Potting Mix"},
+      { "id": "substrate_3", "name": "ProGro MP4 Mix"},
+      { "id": "substrate_4", "name": "ReadyGro Aeration"},
+      { "id": "substrate_5", "name": "ReadyGro Moisture"}
+    ]
+  },
+  {
+    "brandId": "substrate_7",
+    "image": "assets/images/brands/substrates/canna.png",
+    "brandName": "Canna",
+    "items": [
+      { "id": "substrate_1", "name": "Aqua Clay Pebbles"},
+      { "id": "substrate_2", "name": "COGr Boards"},
+      { "id": "substrate_3", "name": "Coco Natural"},
+      { "id": "substrate_4", "name": "Coco Professional Plus"},
+      { "id": "substrate_5", "name": "Coco Slabs"},
+      { "id": "substrate_6", "name": "Terra Professional"},
+      { "id": "substrate_7", "name": "Terra Professional Plus"},
+      { "id": "substrate_8", "name": "Terra Seed Mix"}
+    ]
+  },
+  {
+    "brandId": "substrate_8",
+    "image": "assets/images/brands/substrates/cultilene.png",
+    "brandName": "Cultilene",
+    "items": [
+      { "id": "substrate_1", "name": "Dry Comfort"},
+      { "id": "substrate_2", "name": "EXXellent"},
+      { "id": "substrate_3", "name": "Exact Air"},
+      { "id": "substrate_4", "name": "Exact Flora"},
+      { "id": "substrate_5", "name": "Hr Cube"},
+      { "id": "substrate_6", "name": "MaXXima"},
+      { "id": "substrate_7", "name": "OptimaXX"},
+      { "id": "substrate_8", "name": "Pc Cube"},
+      { "id": "substrate_9", "name": "Qr Cube"},
+      { "id": "substrate_10", "name": "ReaXXion"},
+      { "id": "substrate_11", "name": "RootmaXX"}
+    ]
+  },
+  {
+    "brandId": "substrate_9",
+    "image": "assets/images/brands/substrates/dr-earth.png",
+    "brandName": "Dr. Earth",
+    "items": [
+      { "id": "substrate_1", "name": "Home Grown Vegetable Garden Planting Mix"},
+      { "id": "substrate_2", "name": "Home Grown Vegetable Garden Potting Soil"},
+      { "id": "substrate_3", "name": "Life All Purpose Potting Soil"},
+      { "id": "substrate_4", "name": "Mother Land All Purpose Planting Mix"},
+      { "id": "substrate_5", "name": "Organic and Natural Free Vegetarian Potting Soil"},
+      { "id": "substrate_6", "name": "Organic and Natural Raised Bed Potting Mix"},
+      { "id": "substrate_7", "name": "Pot of Gold All Purpose Potting Soil"},
+      { "id": "substrate_8", "name": "Premium Fine Patio Bark Decorative Ground Cover And Mulch"},
+      { "id": "substrate_9", "name": "Premium Micro Bark Decorative Ground Cover And Mulch"},
+      { "id": "substrate_10", "name": "Root Zone Seed Starter Potting Mix"}
+    ]
+  },
+  {
+    "brandId": "substrate_10",
+    "image": "assets/images/brands/substrates/eazy-plug.png",
+    "brandName": "Eazy Plug",
+    "items": [
+      { "id": "substrate_1", "name": "EAZY BLOCK"},
+      { "id": "substrate_2", "name": "EAZY MIXX"},
+      { "id": "substrate_3", "name": "EAZY PYRAMIDS"}
+    ]
+  },
+  {
+    "brandId": "substrate_11",
+    "image": "assets/images/brands/substrates/fox-farm.png",
+    "brandName": "FoxFarm",
+    "items": [
+      { "id": "substrate_1", "name": "Cream of the Crop 50/50 Growing Media"},
+      { "id": "substrate_2", "name": "Lucky Dog K-9 Kube Growers Blend"},
+      { "id": "substrate_3", "name": "Big & Chunky Perlite"},
+      { "id": "substrate_4", "name": "Bush Doctor Coco Loco Potting Mix"},
+      { "id": "substrate_5", "name": "Cultivation Nation Seventy"},
+      { "id": "substrate_6", "name": "FoxFarm Original Plating Mix"},
+      { "id": "substrate_7", "name": "Happy Frog Potting Soil"},
+      { "id": "substrate_8", "name": "Happy Frog Soil Conditioner"},
+      { "id": "substrate_9", "name": "KO KO BOP Coconut Coir Blend Grow Bag"},
+      { "id": "substrate_10", "name": "Light Warrior Seed Starter"},
+      { "id": "substrate_11", "name": "Ocean Forest Potting Soil"},
+      { "id": "substrate_12", "name": "Strawberry Fields Fruiting & Flowering Potting"}
+    ]
+  },
+  {
+    "brandId": "substrate_12",
+    "image": "assets/images/brands/substrates/grodan.png",
+    "brandName": "Grodan",
+    "items": [
+      { "id": "substrate_1", "name": "Grodan Classic"},
+      { "id": "substrate_2", "name": "Grodan Classic MY"},
+      { "id": "substrate_3", "name": "Grodan Delta NG2.0"},
+      { "id": "substrate_4", "name": "Grodan GT Master"},
+      { "id": "substrate_5", "name": "Grodan GT Master Dry"},
+      { "id": "substrate_6", "name": "Grodan Plantop"},
+      { "id": "substrate_7", "name": "Grodan Plantop Dry"},
+      { "id": "substrate_8", "name": "Grodan Prestige"},
+      { "id": "substrate_9", "name": "Grodan Vital"}
+    ]
+  },
+  {
+    "brandId": "substrate_13",
+    "image": "assets/images/brands/substrates/herbi.png",
+    "brandName": "Herbi",
+    "items": [
+      { "id": "substrate_1", "name": "Living Soil Growing Mix"},
+      { "id": "substrate_2", "name": "Living Soil Succulent & Cacti Mix"},
+      { "id": "substrate_3", "name": "Seeding Soil"}
+    ]
+  },
+  {
+    "brandId": "substrate_14",
+    "image": "assets/images/brands/substrates/hydra-unlimited.png",
+    "brandName": "Hydra Unlimited",
+    "items": [
+      { "id": "substrate_1", "name": "TetraBase"}
+    ]
+  },
+  {
+    "brandId": "substrate_15",
+    "image": "assets/images/brands/substrates/mills.png",
+    "brandName": "Mills",
+    "items": [
+      { "id": "substrate_1", "name": "MillsCoco & Cork"},
+      { "id": "substrate_2", "name": "Mills Cocopeat"},
+      { "id": "substrate_3", "name": "Mills Light Mix"},
+      { "id": "substrate_4", "name": "Mills Organics"},
+      { "id": "substrate_5", "name": "Mills Soil & Cork"},
+      { "id": "substrate_6", "name": "Mills Top Mix"},
+      { "id": "substrate_7", "name": "Mills Vegan All Mix"}
+    ]
+  },
+  {
+    "brandId": "substrate_16",
+    "image": "assets/images/brands/substrates/plagron.png",
+    "brandName": "PLAGRON.",
+    "items": [
+      { "id": "substrate_1", "name": "Bat Guano"},
+      { "id": "substrate_2", "name": "Batmix"},
+      { "id": "substrate_3", "name": "Cocos Brix"},
+      { "id": "substrate_4", "name": "Cocos Premium"},
+      { "id": "substrate_5", "name": "Cocos Slab"},
+      { "id": "substrate_6", "name": "Euro Pebbles"},
+      { "id": "substrate_7", "name": "Growmix"},
+      { "id": "substrate_8", "name": "Lightmix"},
+      { "id": "substrate_9", "name": "Mega Worm"},
+      { "id": "substrate_10", "name": "NextGen Growplug"},
+      { "id": "substrate_11", "name": "Perlite"},
+      { "id": "substrate_12", "name": "Plagron Allmix"},
+      { "id": "substrate_13", "name": "Plagron Cocos Perlite 70-30"},
+      { "id": "substrate_14", "name": "Plagron Hydro Cocos 60-40"},
+      { "id": "substrate_15", "name": "Premium Growbag"},
+      { "id": "substrate_16", "name": "Promix"},
+      { "id": "substrate_17", "name": "Royalmix"},
+      { "id": "substrate_18", "name": "Seeding and Cutting soil"},
+      { "id": "substrate_19", "name": "Supermix"}
+    ]
+  },
+  {
+    "brandId": "substrate_17",
+    "image": "assets/images/brands/substrates/pro-mix.png",
+    "brandName": "PRO-MIX",
+    "items": [
+      { "id": "substrate_1", "name": "All Purpose Mix"},
+      { "id": "substrate_2", "name": "Organic Seed Starting Mix"},
+      { "id": "substrate_3", "name": "Organic Vegetable & Herb Mix"},
+      { "id": "substrate_4", "name": "PRO-MIX BK"},
+      { "id": "substrate_5", "name": "PRO-MIX BK AGTIV AMPLIFY"},
+      { "id": "substrate_6", "name": "PRO-MIX BKI"},
+      { "id": "substrate_7", "name": "PRO-MIX BKI AGTIV AMPLIFY"},
+      { "id": "substrate_8", "name": "PRO-MIX BX"},
+      { "id": "substrate_9", "name": "PRO-MIX CPX AGTIV AMPLIFY"},
+      { "id": "substrate_10", "name": "PRO-MIX CX"},
+      { "id": "substrate_11", "name": "PRO-MIX FPO"},
+      { "id": "substrate_12", "name": "PRO-MIX FPO AGTIV STIMULATE"},
+      { "id": "substrate_13", "name": "PRO-MIX FPX BIOSTIMULANT"},
+      { "id": "substrate_14", "name": "PRO-MIX GTX"},
+      { "id": "substrate_15", "name": "PRO-MIX HP BIOSTIMULANT + MYCORRHIZAE"},
+      { "id": "substrate_16", "name": "PRO-MIX HP BIOSTIMULANT + MYCORRHIZAE GROW BAG"},
+      { "id": "substrate_17", "name": "PRO-MIX HP MYCORRHIZAE"},
+      { "id": "substrate_18", "name": "PRO-MIX HPCC BIOSTIMULANT + MYCORRHIZAE"},
+      { "id": "substrate_19", "name": "PRO-MIX HPO BIOFUNGICIDE + MYCORRHIZAE"},
+      { "id": "substrate_20", "name": "PRO-MIX MP BIOSTIMULANT + MYCORRHIZAE ORGANIK"},
+      { "id": "substrate_22", "name": "PRO-MIX MP MYCORRHIZAE ORGANIK"},
+      { "id": "substrate_23", "name": "PRO-MIX MPX AGTIV AMPLIFY"},
+      { "id": "substrate_24", "name": "PRO-MIX MPX AGTIV REACH"},
+      { "id": "substrate_26", "name": "PRO-MOSS BBK"},
+      { "id": "substrate_27", "name": "PRO-MOSS TBK"},
+      { "id": "substrate_28", "name": "PRO-MIX BX AGTIV AMPLIFY"},
+      { "id": "substrate_29", "name": "PRO-MIX BX AGTIVE REACH"},
+      { "id": "substrate_30", "name": "PRO-MIX CCX AGTIV AMPLIFY"},
+      { "id": "substrate_31", "name": "Premium Potting Mix"}
+    ]
+  },
+  {
+    "brandId": "substrate_18",
+    "image": "assets/images/brands/substrates/red-rock.png",
+    "brandName": "RedRock",
+    "items": [
+      { "id": "substrate_1", "name": "RedRock Grow Block"},
+      { "id": "substrate_2", "name": "RedRock Grow Block PRO"},
+      { "id": "substrate_3", "name": "RedRock Grow Slab"},
+      { "id": "substrate_4", "name": "RedRock SOLO Flowering Slab"},
+      { "id": "substrate_5", "name": "RedRock Starter Block"},
+      { "id": "substrate_6", "name": "RedRock Starter Block PRO"},
+      { "id": "substrate_7", "name": "RedRock Stonewool Starter Plugs"}
+    ]
+  },
+  {
+    "brandId": "substrate_19",
+    "image": "assets/images/brands/substrates/simply-organic.png",
+    "brandName": "Simply Organic",
+    "items": [
+      { "id": "substrate_1", "name": "Cube NW3 Organic"},
+      { "id": "substrate_2", "name": "Cube NW4 Organic"},
+      { "id": "substrate_3", "name": "Cube NW6 Organic"},
+      { "id": "substrate_4", "name": "Cube4 Professional Rhiza"},
+      { "id": "substrate_5", "name": "Cube6 Professional Rhiza"},
+      { "id": "substrate_6", "name": "Plug Bulk Basic"},
+      { "id": "substrate_7", "name": "Plug Bulk Rhiza"},
+      { "id": "substrate_8", "name": "Plug Plant Starter Rhiza"},
+      { "id": "substrate_9", "name": "Pot4 Professional Basic"},
+      { "id": "substrate_10", "name": "Pot4 Professional Rhiza"},
+      { "id": "substrate_11", "name": "Pot60 Professional Basic"},
+      { "id": "substrate_12", "name": "Pot9 Professional Basic"},
+      { "id": "substrate_13", "name": "Pot9 Professional Rhiza"},
+      { "id": "substrate_14", "name": "Pure Basic"},
+      { "id": "substrate_15", "name": "Pure Professional Air"},
+      { "id": "substrate_16", "name": "Pure Professional Max Air"},
+      { "id": "substrate_17", "name": "Pure Professional Organic"},
+      { "id": "substrate_18", "name": "Pure Superior Light Mix"},
+      { "id": "substrate_19", "name": "Slab professional Basic"},
+      { "id": "substrate_20", "name": "Slab Professional Rhiza"},
+      { "id": "substrate_21", "name": "Small Basic"},
+      { "id": "substrate_21", "name": "Small Rhiza"},
+      { "id": "substrate_21", "name": "XL Base"},
+      { "id": "substrate_21", "name": "XL Basic"},
+      { "id": "substrate_21", "name": "XL Fullmix"},
+      { "id": "substrate_21", "name": "XL Organic"},
+      { "id": "substrate_21", "name": "XL Rhiza"}
+    ]
+  },
+  {
+    "brandId": "substrate_20",
+    "image": "assets/images/brands/substrates/sonnenerde.png",
+    "brandName": "Sonnenerde",
+    "items": [
+      { "id": "substrate_1", "name": "Bio Blumenerde"},
+      { "id": "substrate_2", "name": "Bio Faser"},
+      { "id": "substrate_3", "name": "Bio Hanferde"},
+      { "id": "substrate_4", "name": "Bio Schwarzerde"},
+      { "id": "substrate_5", "name": "Bodenaktivator"}
+    ]
+  },
+  {
+    "brandId": "substrate_21",
+    "image": "assets/images/brands/substrates/top-crop.png",
+    "brandName": "Top Crop",
+    "items": [
+      { "id": "substrate_1", "name": "Complete Mix"},
+      { "id": "substrate_2", "name": "Heavy Mix"},
+      { "id": "substrate_3", "name": "Top Coco"}
+    ]
+  }
+]

@@ -1,0 +1,183 @@
+[
+  {
+    "brandId": "brand_1",
+    "image": "assets/images/brands/filters/ac-infinity.png",
+    "brandName": "AC Infinity",
+    "items": [
+      { "id": "filter_1", "name": "Duct Carbon Filter 12-inch"},
+      { "id": "filter_2", "name": "Duct Carbon Filter 4-inch"},
+      { "id": "filter_3", "name": "Duct Carbon Filter XL 4-inch"}
+    ]
+  },
+  {
+    "brandId": "brand_2",
+    "image": "assets/images/brands/filters/airontek.png",
+    "brandName": "Airontek",
+    "items": [
+      { "id": "filter_1", "name": "Duct Carbon Filter 12-inch"},
+      { "id": "filter_2", "name": "Duct Carbon Filter 4-inch"},
+      { "id": "filter_3", "name": "Duct Carbon Filter XL 4-inch"}
+    ]
+  },
+  {
+    "brandId": "brand_3",
+    "image": "assets/images/brands/filters/carbo-air.png",
+    "brandName": "CarboAir",
+    "items": [
+      { "id": "filter_1", "name": "CarboAir 100 250x1000mm"},
+      { "id": "filter_2", "name": "CarboAir 100 250x660mm"},
+      { "id": "filter_3", "name": "CarboAir 100 315x1000mm"},
+      { "id": "filter_4", "name": "CarboAir 50 100x330mm"},
+      { "id": "filter_5", "name": "CarboAir 50 125x330mm"},
+      { "id": "filter_6", "name": "CarboAir 50 150x330mm"},
+      { "id": "filter_7", "name": "CarboAir 50 150x660mm"},
+      { "id": "filter_8", "name": "CarboAir 50 200x500mm"},
+      { "id": "filter_9", "name": "CarboAir 50 200x660mm"},
+      { "id": "filter_10", "name": "CarboAir 50 250x1000mm"},
+      { "id": "filter_11", "name": "CarboAir 50 250x500mm"},
+      { "id": "filter_12", "name": "CarboAir 50 250x660mm"},
+      { "id": "filter_13", "name": "CarboAir 50 315x1000mm"},
+      { "id": "filter_14", "name": "CarboAir 50 315x1200mm"},
+      { "id": "filter_15", "name": "CarboAir 50 315x660mm"},
+      { "id": "filter_16", "name": "CarboAir Inline 150x740mm"},
+      { "id": "filter_17", "name": "CarboAir Inline 200x740mm"},
+      { "id": "filter_18", "name": "CarboAir Inline 250x740mm"},
+      { "id": "filter_19", "name": "CarboAir Inline 315x740mm"},
+      { "id": "filter_20", "name": "CarboAir Pro 60 150x660mm"},
+      { "id": "filter_21", "name": "CarboAir Pro 60 200x1000mm"},
+      { "id": "filter_22", "name": "CarboAir Pro 60 200x660mm"},
+      { "id": "filter_23", "name": "CarboAir Pro 60 250x1000mm"},
+      { "id": "filter_24", "name": "CarboAir Pro 60 250x660mm"},
+      { "id": "filter_25", "name": "CarboAir Pro 60 315x1000mm"},
+      { "id": "filter_26", "name": "CarboAir Pro 60 315x660mm"},
+      { "id": "filter_27", "name": "CarboAir Pro 65 250x750mm"},
+      { "id": "filter_28", "name": "CarboAir Pro 75 315x1000mm"},
+      { "id": "filter_29", "name": "CarboAir Pro 75 350x1000mm"}
+    ]
+  },
+  {
+    "brandId": "brand_4",
+    "image": "assets/images/brands/filters/mars-hydro.png",
+    "brandName": "Mars Hydro",
+    "items": [
+      { "id": "filter_1", "name": "4-inch Inline Air Carbon Filter Odor Control"},
+      { "id": "filter_2", "name": "6-inch Inline Air Carbon Filter Odor Control"}
+    ]
+  },
+  {
+    "brandId": "brand_5",
+    "image": "assets/images/brands/filters/phresh-filters.png",
+    "brandName": "Phresh Filters",
+    "items": [
+      { "id": "filter_1", "name": "Phresh Carbon Filter 100x150mm"},
+      { "id": "filter_2", "name": "Phresh Carbon Filter 100x300mm"},
+      { "id": "filter_3", "name": "Phresh Carbon Filter 125x300mm"},
+      { "id": "filter_4", "name": "Phresh Carbon Filter 150x300mm"},
+      { "id": "filter_5", "name": "Phresh Carbon Filter 150x660mm"},
+      { "id": "filter_6", "name": "Phresh Carbon Filter 200x1000mm"},
+      { "id": "filter_7", "name": "Phresh Carbon Filter 200x400mm"},
+      { "id": "filter_8", "name": "Phresh Carbon Filter 200x600mm"},
+      { "id": "filter_9", "name": "Phresh Carbon Filter 200x750mm"},
+      { "id": "filter_10", "name": "Phresh Carbon Filter 250x1000mm"},
+      { "id": "filter_11", "name": "Phresh Carbon Filter 250x600mm"},
+      { "id": "filter_12", "name": "Phresh Carbon Filter 250x750mm"},
+      { "id": "filter_13", "name": "Phresh Carbon Filter 315x1000mm"},
+      { "id": "filter_14", "name": "Phresh Carbon Filter 315x1200mm"},
+      { "id": "filter_15", "name": "Phresh Carbon Filter 315x600mm"},
+      { "id": "filter_16", "name": "Phresh Carbon Filter 400x1260mm"},
+      { "id": "filter_17", "name": "Phresh Inline Filter 150x500mm"},
+      { "id": "filter_18", "name": "Phresh Inline Filter 200x600mm"},
+      { "id": "filter_19", "name": "Phresh Inline Filter 250x600mm"},
+      { "id": "filter_20", "name": "Phresh Inline Filter 315x600mm"},
+      { "id": "filter_21", "name": "Phresh Intake Filter 100x150mm"},
+      { "id": "filter_22", "name": "Phresh Intake Filter 150x300mm"},
+      { "id": "filter_23", "name": "Phresh Intake Filter 200x400mm"},
+      { "id": "filter_24", "name": "Phresh Intake Filter 250x400mm"},
+      { "id": "filter_25", "name": "Phresh Intake Filter 315x500mm"}
+    ]
+  },
+  {
+    "brandId": "brand_6",
+    "image": "assets/images/brands/filters/prima-clima.png",
+    "brandName": "Prima Clima",
+    "items": [
+      { "id": "filter_1", "name": "K2600-100 Eco Line Carbon Filter"}
+    ]
+  },
+  {
+    "brandId": "brand_7",
+    "image": "assets/images/brands/filters/rapid-air-movement.png",
+    "brandName": "Rapid Air Movement",
+    "items": [
+      { "id": "filter_1", "name": "AirTECH 150/660 (6\")"},
+      { "id": "filter_2", "name": "AirTECH 200/660 (8\")"},
+      { "id": "filter_3", "name": "AirTECH 250/1000 (10\")"}
+    ]
+  },
+  {
+    "brandId": "brand_8",
+    "image": "assets/images/brands/filters/rhino-filters.png",
+    "brandName": "Rhino Filters",
+    "items": [
+      { "id": "filter_1", "name": "Pro 50 Filter 100x300 mm"},
+      { "id": "filter_2", "name": "Rhino Hobby 30 Filter - 100x300 mm"},
+      { "id": "filter_3", "name": "Rhino Hobby 30 Filter - 150x300 mm"},
+      { "id": "filter_4", "name": "Rhino Hobby 30 Filter - 150x600 mm"},
+      { "id": "filter_5", "name": "Rhino Hobby 30 Filter - 200x400 mm"},
+      { "id": "filter_6", "name": "Rhino Hobby 30 Filter - 200x600 mm"},
+      { "id": "filter_7", "name": "Rhino Hobby 30 Filter - 250x600 mm"},
+      { "id": "filter_8", "name": "Rhino Hobby 30 Filter - 125x300 mm"},
+      { "id": "filter_9", "name": "Rhino Hobby 50 Filter - 125x300 mm"},
+      { "id": "filter_10", "name": "Rhino Hobby 50 Filter - 150x300 mm"},
+      { "id": "filter_11", "name": "Rhino Hobby 50 Filter - 150x600 mm"},
+      { "id": "filter_12", "name": "Rhino Hobby 50 Filter - 200x400 mm"},
+      { "id": "filter_13", "name": "Rhino Hobby 50 Filter - 200x600 mm"},
+      { "id": "filter_14", "name": "Rhino Hobby 50 Filter - 250x1000 mm"},
+      { "id": "filter_15", "name": "Rhino Hobby 50 Filter - 250x600 mm"},
+      { "id": "filter_16", "name": "Rhino Hobby 50 Filter - 315x1000 mm"},
+      { "id": "filter_17", "name": "Rhino Hobby 50 Filter - 315x1200 mm"},
+      { "id": "filter_18", "name": "Rhino Hobby 50 Filter - 315x600 mm"},
+      { "id": "filter_19", "name": "Rhino Hobby 50 Filter - 350x1000 mm"}
+    ]
+  },
+  {
+    "brandId": "brand_9",
+    "image": "assets/images/brands/filters/secret-jardin.png",
+    "brandName": "Secret Jardin",
+    "items": [
+      { "id": "filter_1", "name": "Carbon Filter DF16F100"},
+      { "id": "filter_2", "name": "Carbon Filter DF16F150"},
+      { "id": "filter_3", "name": "Carbon Filter DF16F250"},
+      { "id": "filter_4", "name": "Carbon Filter DF16F350"}
+    ]
+  },
+  {
+    "brandId": "brand_10",
+    "image": "assets/images/brands/filters/spider-farmer.png",
+    "brandName": "Spider Farmer",
+    "items": [
+      { "id": "filter_1", "name": "4-inch Air Carbon Filter"},
+      { "id": "filter_2", "name": "6-inch Air Carbon Filter"}
+    ]
+  },
+  {
+    "brandId": "brand_11",
+    "image": "assets/images/brands/filters/the-pure-factory.png",
+    "brandName": "The Pure Factory",
+    "items": [
+      { "id": "filter_1", "name": "Carbon Filter 1030 M3/H-200-800"},
+      { "id": "filter_2", "name": "Pure Filter 1125 M3/H-200-600"},
+      { "id": "filter_3", "name": "Pure Filter 600 M3/H-150-400"}
+    ]
+  },
+  {
+    "brandId": "brand_12",
+    "image": "assets/images/brands/filters/the-pure-factory.png",
+    "brandName": "The Pure Factory",
+    "items": [
+      { "id": "filter_1", "name": "4-inch Air Carbon Filter Black"},
+      { "id": "filter_2", "name": "6-inch Air Carbon Filter"},
+      { "id": "filter_3", "name": "8-inch Air Carbon Filter"}
+    ]
+  }
+]

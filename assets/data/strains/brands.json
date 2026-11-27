@@ -1,0 +1,155 @@
+[
+  {
+    "id": "brand_1",
+    "image": "assets/images/brands/strains/fast-buds.png",
+    "name": "Fast Buds",
+    "type": "strain",
+    "isPopular": true
+  },
+  {
+    "id": "brand_2",
+    "image": "assets/images/brands/strains/barney-s-farm.png",
+    "name": "Barney's Farm",
+    "type": "strain",
+    "isPopular": true
+  },
+  {
+    "id": "brand_3",
+    "image": "assets/images/brands/strains/00seeds.png",
+    "name": "00seeds",
+    "type": "strain"
+  },
+  {
+    "id": "brand_4",
+    "image": "assets/images/brands/strains/doctors-choice.png",
+    "name": "Doctor's Choice",
+    "type": "strain",
+    "isPopular": true
+  },
+  {
+    "id": "brand_5",
+    "image": "assets/images/brands/strains/green-house-seeds.png",
+    "name": "Green House Seed Co.",
+    "type": "strain"
+  },
+  {
+    "id": "brand_6",
+    "image": "assets/images/brands/strains/pyramid-seeds.png",
+    "name": "Pyramid Seeds",
+    "type": "strain"
+  },
+  {
+    "id": "brand_7",
+    "image": "assets/images/brands/strains/humboldt-seed-company.png",
+    "name": "Humboldt Seed Company",
+    "type": "strain"
+  },
+  {
+    "id": "brand_8",
+    "image": "assets/images/brands/strains/dutch-passion.png",
+    "name": "Dutch Passion",
+    "type": "strain"
+  },
+  {
+    "id": "brand_9",
+    "image": "assets/images/brands/strains/sweet-seeds.png",
+    "name": "Sweet Seeds",
+    "type": "strain"
+  },
+  {
+    "id": "brand_10",
+    "image": "assets/images/brands/strains/serious-seeds.png",
+    "name": "Serious Seeds",
+    "type": "strain"
+  },
+  {
+    "id": "brand_11",
+    "image": "assets/images/brands/strains/paradise-seeds.png",
+    "name": "Paradise Seeds",
+    "type": "strain"
+  },
+  {
+    "id": "brand_12",
+    "image": "assets/images/brands/strains/dinafem.png",
+    "name": "Dinafem",
+    "type": "strain"
+  },
+  {
+    "id": "brand_13",
+    "image": "assets/images/brands/strains/delicious-seeds.png",
+    "name": "Delicious Seeds",
+    "type": "strain"
+  },
+  {
+    "id": "brand_14",
+    "image": "assets/images/brands/strains/advanced-seeds.png",
+    "name": "Advanced Seeds",
+    "type": "strain"
+  },
+  {
+    "id": "brand_15",
+    "image": "assets/images/brands/strains/mavericks-genetics.png",
+    "name": "Mavericks Genetics",
+    "type": "strain"
+  },
+  {
+    "id": "brand_16",
+    "image": "assets/images/brands/strains/exotic-seed.png",
+    "name": "Exotic Seed",
+    "type": "strain"
+  },
+  {
+    "id": "brand_17",
+    "image": "assets/images/brands/strains/nirvana.png",
+    "name": "Nirvana",
+    "type": "strain"
+  },
+  {
+    "id": "brand_18",
+    "image": "assets/images/brands/strains/royal-queen-seeds.png",
+    "name": "Royal Queen Seeds",
+    "type": "strain"
+  },
+  {
+    "id": "brand_19",
+    "image": "assets/images/brands/strains/seedstockers.png",
+    "name": "Seed Stockers",
+    "type": "strain"
+  },
+  {
+    "id": "brand_20",
+    "image": "assets/images/brands/strains/seedsman.png",
+    "name": "Seedsman",
+    "type": "strain"
+  },
+  {
+    "id": "brand_21",
+    "image": "assets/images/brands/strains/big-buddha-seeds.png",
+    "name": "Big Buddha Seeds",
+    "type": "strain"
+  },
+  {
+    "id": "brand_22",
+    "image": "assets/images/brands/strains/bulk-seeds.png",
+    "name": "Bulk Seeds",
+    "type": "strain"
+  },
+  {
+    "id": "brand_23",
+    "image": "assets/images/brands/strains/cbd-crew.png",
+    "name": "CBD Crew",
+    "type": "strain"
+  },
+  {
+    "id": "brand_24",
+    "image": "assets/images/brands/strains/delta-9-labs.png",
+    "name": "Delta-9 Labs",
+    "type": "strain"
+  },
+  {
+    "id": "brand_25",
+    "image": "assets/images/brands/strains/dna-genetics.png",
+    "name": "DNA Genetics",
+    "type": "strain"
+  }
+]

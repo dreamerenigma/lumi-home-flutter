@@ -1,0 +1,476 @@
+[
+  {
+    "brandId": "brand_1",
+    "image": "assets/images/brands/tents/ac-infinity.png",
+    "brandName": "AC Infinity",
+    "items": [
+      { "id": "tent_1", "name": "Cloudlab 422 Advance Grow Tent 2x2", "isPopular": true },
+      { "id": "tent_2", "name": "Cloudlab 632 Advance Grow Tent 36\"x24\"x72\""},
+      { "id": "tent_3", "name": "Cloudlab 632D Advance Grow Tent 3x2 (36\"x24\"x72\""},
+      { "id": "tent_4", "name": "Cloudlab 642 Advance Grow Tent 4x2 (48\"x24\"x72\""},
+      { "id": "tent_5", "name": "Cloudlab 722 Advance Grow Tent 2x2 (24\"x24\"x72\""},
+      { "id": "tent_6", "name": "Cloudlab 733 Advance Grow Tent 3x3 (36\"x36\"x72\""},
+      { "id": "tent_7", "name": "Cloudlab 743D Advance Grow Tent 4x3 (48\"x36\"x72\""},
+      { "id": "tent_8", "name": "Cloudlab 811 Advance Grow Tent 10x10 (120\"x120\"x80\""},
+      { "id": "tent_9", "name": "Cloudlab 816 Advance Grow Tent 10x5 (120\"x60\"x80\""},
+      { "id": "tent_10", "name": "Cloudlab 844 Advance Grow Tent 4x4 (48\"x48\"x80\""},
+      { "id": "tent_11", "name": "Cloudlab 866 Advance Grow Tent 5x5 (60\"x60\"x80\""},
+      { "id": "tent_12", "name": "Cloudlab 894 Advance Grow Tent 8x4 (96\"x48\"x80\""},
+      { "id": "tent_13", "name": "Cloudlab 89 Advance Grow Tent 8x8 (96\"x96\"x80\""}
+    ]
+  },
+  {
+    "brandId": "brand_2",
+    "image": "assets/images/brands/tents/aero-chronics.png",
+    "brandName": "Aero Chronics",
+    "items": [
+      { "id": "tent_1", "name": "Atlntis 3.5"}
+    ]
+  },
+  {
+    "brandId": "brand_3",
+    "image": "assets/images/brands/tents/agromax.png",
+    "brandName": "Aero Chronics",
+    "items": [
+      { "id": "tent_1", "name": "10x10 Super XXL", "isPopular": true },
+      { "id": "tent_2", "name": "14x28x10 Grow House"},
+      { "id": "tent_3", "name": "2x3 Small"},
+      { "id": "tent_4", "name": "2x4"},
+      { "id": "tent_5", "name": "3x3 Original"},
+      { "id": "tent_6", "name": "4x8 XL"},
+      { "id": "tent_7", "name": "4x4 Medium"},
+      { "id": "tent_8", "name": "Large Grow Ten 55\"x55\"79\""},
+      { "id": "tent_9", "name": "Mother Keeper 22.50\"x51.50\"x48.50\""},
+      { "id": "tent_10", "name": "Short Stack 39.25\"x39.25\"x30.50\""},
+      { "id": "tent_11", "name": "Silverback large Green 57\"x57\"x95\""},
+      { "id": "tent_12", "name": "Silverback Super XL Green 120\"x120\"x95\""},
+      { "id": "tent_13", "name": "Silverback XL Green 96\"x57\"x95\""},
+      { "id": "tent_14", "name": "Stacker 39.25\"x39.25\"x60\""}
+    ]
+  },
+  {
+    "brandId": "brand_4",
+    "image": "assets/images/brands/tents/amagabeli.png",
+    "brandName": "Amagabeli",
+    "items": [
+      { "id": "tent_1", "name": "GT 48x24x60"},
+      { "id": "tent_2", "name": "GT 48x48x80"}
+    ]
+  },
+  {
+    "brandId": "brand_5",
+    "image": "assets/images/brands/tents/apollo-horticulture.png",
+    "brandName": "Apollo Horticulture",
+    "items": [
+      { "id": "tent_1", "name": "120\"x60\"80\" Tent"},
+      { "id": "tent_2", "name": "36\"x20\"62\" Tent"},
+      { "id": "tent_3", "name": "36\"x36\"72\" Tent"},
+      { "id": "tent_4", "name": "48\"x24\"60\" Tent"},
+      { "id": "tent_5", "name": "48\"x48\"80\" Tent"},
+      { "id": "tent_6", "name": "60\"x60\"80\" Tent"},
+      { "id": "tent_7", "name": "77\"x77\"77\" Tent"}
+    ]
+  },
+  {
+    "brandId": "brand_6",
+    "image": "assets/images/brands/tents/bay6.png",
+    "brandName": "BAY6",
+    "items": [
+      { "id": "tent_1", "name": "Dual Use 2-in-1 75x130x75cm"},
+      { "id": "tent_2", "name": "GT 1.2m x 1.2m x 2m"},
+      { "id": "tent_3", "name": "GT 1m x 1m x 1.8m"},
+      { "id": "tent_4", "name": "GT 2.4m x 1.2m x 2m"},
+      { "id": "tent_5", "name": "GT 2.4m x 2.4m x 2m"},
+      { "id": "tent_6", "name": "Propagation tent 0.6m x 0.9m x 0.6m"},
+      { "id": "tent_7", "name": "Propagation tent 0.9m x 0.6m x 0.9m"}
+    ]
+  },
+  {
+    "brandId": "brand_7",
+    "image": "assets/images/brands/tents/best-choice-products.png",
+    "brandName": "Best Choice Products",
+    "items": [
+      { "id": "tent_1", "name": "15x7x7ft Walk-In Greenhouse Tunnel Tent w"},
+      { "id": "tent_2", "name": "27x19x63in 4-Tier Mini Greenhouse w"},
+      { "id": "tent_3", "name": "3-Tier 12-Shelf Outdoor Mini Greenhouse"},
+      { "id": "tent_4", "name": "GT 96x48x78"}
+    ]
+  },
+  {
+    "brandId": "brand_8",
+    "image": "assets/images/brands/tents/black-orchid.png",
+    "brandName": "Black Orchid",
+    "items": [
+      { "id": "tent_1", "name": "Geno Box 50x100x50cm"},
+      { "id": "tent_2", "name": "Geno Box 70x120x70cm"},
+      { "id": "tent_3", "name": "Hydro-Box Grow Tent 100x100x200cm"},
+      { "id": "tent_4", "name": "Hydro-Box Grow Tent 100x50x200cm"},
+      { "id": "tent_5", "name": "Hydro-Box Grow Tent 110x110x200cm"},
+      { "id": "tent_6", "name": "Hydro-Box Grow Tent 100x55x200cm"},
+      { "id": "tent_7", "name": "Hydro-Box Grow Tent 120x120x180cm"},
+      { "id": "tent_8", "name": "Hydro-Box Grow Tent 120x120x200cm"},
+      { "id": "tent_9", "name": "Hydro-Box Grow Tent 120x240x180cm"},
+      { "id": "tent_10", "name": "Hydro-Box Grow Tent 120x60x200cm"},
+      { "id": "tent_11", "name": "Hydro-Box Grow Tent 140x140x200cm"},
+      { "id": "tent_12", "name": "Hydro-Box Grow Tent 200x200x200cm"},
+      { "id": "tent_13", "name": "Hydro-Box Grow Tent 240x120x200cm"},
+      { "id": "tent_14", "name": "Hydro-Box Grow Tent 240x240x200cm"},
+      { "id": "tent_15", "name": "Hydro-Box Grow Tent 300x150x200cm"},
+      { "id": "tent_16", "name": "Hydro-Box Grow Tent 300x200x225cm"},
+      { "id": "tent_17", "name": "Hydro-Box Grow Tent 300x300x200cm"},
+      { "id": "tent_18", "name": "Hydro-Box Grow Tent 400x200x225cm"},
+      { "id": "tent_19", "name": "Hydro-Box Grow Tent 40x40x100cm"},
+      { "id": "tent_20", "name": "Hydro-Box Grow Tent 50x50x100cm"}
+    ]
+  },
+  {
+    "brandId": "brand_9",
+    "image": "assets/images/brands/tents/bloom-grow.png",
+    "brandName": "BloomGrow",
+    "items": [
+      { "id": "tent_1", "name": "2-in-1 48\"x36\"72\""},
+      { "id": "tent_2", "name": "2-in-1 60\"x78\"80\""},
+      { "id": "tent_3", "name": "GT 120\"x120\"78\""},
+      { "id": "tent_4", "name": "GT 120\"x60\"80\""},
+      { "id": "tent_5", "name": "GT 16\"x16\"48\""},
+      { "id": "tent_6", "name": "GT 20\"120\"48\""},
+      { "id": "tent_7", "name": "GT 24\"x24\"48\""},
+      { "id": "tent_8", "name": "GT 32\"x32\"64\""},
+      { "id": "tent_9", "name": "GT 36\"x36\"72\""},
+      { "id": "tent_10", "name": "GT 48\"x24\"60\""},
+      { "id": "tent_11", "name": "GT 48\"x24\"72\""},
+      { "id": "tent_12", "name": "GT 48\"x48\"78\""},
+      { "id": "tent_13", "name": "GT 60\"x60\"78\""},
+      { "id": "tent_14", "name": "GT 60\"x32\"80\""},
+      { "id": "tent_15", "name": "GT 96\"x48\"78\""},
+      { "id": "tent_16", "name": "GT 96\"x48\"80\""},
+      { "id": "tent_17", "name": "GT 96\"x96\"78\""}
+    ]
+  },
+  {
+    "brandId": "brand_10",
+    "image": "assets/images/brands/tents/bud-box.png",
+    "brandName": "BudBox",
+    "items": [
+      { "id": "tent_1", "name": "Lite 120x240x200"},
+      { "id": "tent_2", "name": "Lite 100x100x180"},
+      { "id": "tent_3", "name": "Lite 100x100x200"},
+      { "id": "tent_4", "name": "Lite 120x120x180"},
+      { "id": "tent_5", "name": "Lite 120x120x200"},
+      { "id": "tent_6", "name": "Lite 150x150x200"},
+      { "id": "tent_7", "name": "Lite 150x300x200"},
+      { "id": "tent_8", "name": "Lite 200x200x200"},
+      { "id": "tent_9", "name": "Lite 200x300x200"},
+      { "id": "tent_10", "name": "Lite 240x240x200"},
+      { "id": "tent_11", "name": "Lite 300x300x200"},
+      { "id": "tent_12", "name": "Lite 40x40x120"},
+      { "id": "tent_13", "name": "Lite 600x300x200"},
+      { "id": "tent_14", "name": "Lite 60x60x140"},
+      { "id": "tent_15", "name": "Lite 80x80x160"},
+      { "id": "tent_16", "name": "Lite 80x80x200"},
+      { "id": "tent_17", "name": "Lite 90x60x90"},
+      { "id": "tent_18", "name": "Pro Intermediate"},
+      { "id": "tent_19", "name": "Pro L180"},
+      { "id": "tent_20", "name": "Pro L200"}
+    ]
+  },
+  {
+    "brandId": "brand_11",
+    "image": "assets/images/brands/tents/cabigrow.png",
+    "brandName": "Cabigrow",
+    "items": [
+      { "id": "tent_1", "name": "Grow Cabinet Milos - Black"}
+    ]
+  },
+  {
+    "brandId": "brand_12",
+    "image": "assets/images/brands/tents/cool-grows.png",
+    "brandName": "CoolGrows",
+    "items": [
+      { "id": "tent_1", "name": "2-in-1 Grow Tent 36\"x24\"53\""},
+      { "id": "tent_2", "name": "2-in-1 Grow Tent 48x36x72"},
+      { "id": "tent_3", "name": "2-in-1 Grow Tent 60x48x80"},
+      { "id": "tent_4", "name": "Grow Tent 24\"x24\"36\""},
+      { "id": "tent_5", "name": "Grow Tent 24\"x24\"48\""},
+      { "id": "tent_6", "name": "Grow Tent 32\"x32\"63\""},
+      { "id": "tent_7", "name": "Grow Tent 36\"x20\"63\""},
+      { "id": "tent_8", "name": "Grow Tent 36\"x36\"72\""},
+      { "id": "tent_9", "name": "Grow Tent 48\"x24\"72\""},
+      { "id": "tent_10", "name": "Grow Tent 48x48x80"},
+      { "id": "tent_11", "name": "Grow Tent 48\"x24\"60\""},
+      { "id": "tent_12", "name": "Grow Tent 96x48x80"}
+    ]
+  },
+  {
+    "brandId": "brand_13",
+    "image": "assets/images/brands/tents/culti-box.png",
+    "brandName": "CultiBox",
+    "items": [
+      { "id": "tent_1", "name": "Light 100x100x200 cm"},
+      { "id": "tent_2", "name": "Light 120x120x200 cm"},
+      { "id": "tent_3", "name": "Light 60x60x140 cm"},
+      { "id": "tent_4", "name": "Light 80x80x160 cm"},
+      { "id": "tent_5", "name": "Light Plus 150x150x200 cm"},
+      { "id": "tent_6", "name": "Light Plus 240x240x200 cm"},
+      { "id": "tent_7", "name": "Light Plus 60x60x140 cm"},
+      { "id": "tent_8", "name": "Open 120x120x200 cm"},
+      { "id": "tent_9", "name": "Open 150 145x145x200 cm"},
+      { "id": "tent_10", "name": "Open 240x120x200 cm"},
+      { "id": "tent_11", "name": "Open 290x145x200 cm"},
+      { "id": "tent_12", "name": "SG Combi 120"},
+      { "id": "tent_13", "name": "SG Combi 100"},
+      { "id": "tent_14", "name": "SG Combi 80"},
+      { "id": "tent_15", "name": "SG Combi 60"}
+    ]
+  },
+  {
+    "brandId": "brand_14",
+    "image": "assets/images/brands/tents/dobermann-by-airontek.png",
+    "brandName": "Dobermann by Airontek",
+    "items": [
+      { "id": "tent_1", "name": "Dobermann 100x100x200"},
+      { "id": "tent_2", "name": "Dobermann 150x150x200"},
+      { "id": "tent_3", "name": "Dobermann 60x60x160"},
+      { "id": "tent_4", "name": "Lite 100x100x200"},
+      { "id": "tent_5", "name": "Lite 120x60x180"},
+      { "id": "tent_6", "name": "Lite 120x120x200"},
+      { "id": "tent_7", "name": "Lite 40x40x120 Small"},
+      { "id": "tent_8", "name": "Lite 40x40x140 Medium"},
+      { "id": "tent_9", "name": "Lite 60x60x120 Small"},
+      { "id": "tent_10", "name": "Lite 60x60x170 Large"},
+      { "id": "tent_11", "name": "Lite 60x60x140 Medium"},
+      { "id": "tent_12", "name": "Lite 80x80x160"},
+      { "id": "tent_13", "name": "Lite 90x50x160"},
+      { "id": "tent_14", "name": "Lite 90x90x180"}
+    ]
+  },
+  {
+    "brandId": "brand_15",
+    "image": "assets/images/brands/tents/finether.png",
+    "brandName": "Finether",
+    "items": [
+      { "id": "tent_1", "name": "GT 120x120x200"},
+      { "id": "tent_2", "name": "GT 120x60x150"},
+      { "id": "tent_3", "name": "GT 40\"x40\"80\""},
+      { "id": "tent_4", "name": "GT 60x60x140"},
+      { "id": "tent_5", "name": "GT 80x80x160"}
+    ]
+  },
+  {
+    "brandId": "brand_16",
+    "image": "assets/images/brands/tents/finnhomy.png",
+    "brandName": "Finnhomy",
+    "items": [
+      { "id": "tent_1", "name": "GT 36x36x72"},
+      { "id": "tent_2", "name": "GT 48x24x60"},
+      { "id": "tent_3", "name": "GT 96\"x48\"80\""}
+    ]
+  },
+  {
+    "brandId": "brand_17",
+    "image": "assets/images/brands/tents/fusion-hut.png",
+    "brandName": "Fusion Hut",
+    "items": [
+      { "id": "tent_1", "name": "2-in-1 Grow Tent 4'x3'x6'"},
+      { "id": "tent_2", "name": "Dual Chamber 2-in-1 Grow Tent 9'x4'x6.5'"},
+      { "id": "tent_3", "name": "Grow Tent 10'x10'x6'"},
+      { "id": "tent_4", "name": "Grow Tent 10'x5'x7'"},
+      { "id": "tent_5", "name": "Grow Tent 2'x2'4'"},
+      { "id": "tent_6", "name": "Grow Tent 2.5'x2.5'x2.5'"},
+      { "id": "tent_7", "name": "Grow Tent 2.5'x2.5'x5'"},
+      { "id": "tent_8", "name": "Grow Tent 20'x10'x7-8'"},
+      { "id": "tent_9", "name": "Grow Tent 3'x2'x5'"},
+      { "id": "tent_10", "name": "Grow Tent 3'x3'x7-8'"},
+      { "id": "tent_11", "name": "Grow Tent 4'x4'x6'"},
+      { "id": "tent_12", "name": "Grow Tent 4'x4'x7-8'"},
+      { "id": "tent_13", "name": "Grow Tent 4'x8'x6.5'"},
+      { "id": "tent_14", "name": "Grow Tent 5'x4'x6.5'"},
+      { "id": "tent_15", "name": "Grow Tent 4'x4'7-8'"},
+      { "id": "tent_16", "name": "Grow Tent 4'x8'x6.5'"},
+      { "id": "tent_17", "name": "Grow Tent 5'x5'x6'"},
+      { "id": "tent_18", "name": "Grow Tent 6'x6'"},
+      { "id": "tent_19", "name": "Grow Tent 6'x4'x7'"},
+      { "id": "tent_20", "name": "Grow Tent 6.5'x6.5'x6.5'"}
+    ]
+  },
+  {
+    "brandId": "brand_18",
+    "image": "assets/images/brands/tents/ga-grow-tent.png",
+    "brandName": "GA Grow Tent",
+    "items": [
+      { "id": "tent_1", "name": "2-in-1 Grow Tent 36\"x24\"53\""},
+      { "id": "tent_2", "name": "2-in-1 Grow Tent 48\"x36\"72\""},
+      { "id": "tent_3", "name": "2-in-1 Grow Tent 60\"x48\"80\""},
+      { "id": "tent_4", "name": "Grow Tent 24\"x24\"48\""},
+      { "id": "tent_5", "name": "Grow Tent 32\"x32\"63\""},
+      { "id": "tent_6", "name": "Grow Tent 35\"x35\"70\""},
+      { "id": "tent_7", "name": "Grow Tent 36\"x36\"72\""},
+      { "id": "tent_8", "name": "Grow Tent 40\"x40\"80\""},
+      { "id": "tent_9", "name": "Grow Tent 48\"x24\"60\""},
+      { "id": "tent_10", "name": "Grow Tent 48\"x48\"80\""},
+      { "id": "tent_11", "name": "Grow Tent 55\"x55\"80\""},
+      { "id": "tent_12", "name": "Grow Tent 60\"x60\"80\""},
+      { "id": "tent_13", "name": "Grow Tent 94\"x48\"80\""}
+    ]
+  },
+  {
+    "brandId": "brand_19",
+    "image": "assets/images/brands/tents/garden-highpro.png",
+    "brandName": "Garden Highpro",
+    "items": [
+      { "id": "tent_1", "name": "Probox Basic 100"},
+      { "id": "tent_2", "name": "Probox Basic 120"},
+      { "id": "tent_3", "name": "Probox Basic 150'"},
+      { "id": "tent_4", "name": "Probox Basic 240"},
+      { "id": "tent_5", "name": "Probox Basic 240L"},
+      { "id": "tent_6", "name": "Probox Basic 40"},
+      { "id": "tent_7", "name": "Probox Basic 60"},
+      { "id": "tent_8", "name": "Probox Basic 80"},
+      { "id": "tent_9", "name": "Probox Bunker 240"},
+      { "id": "tent_10", "name": "Probox Bunker 300L"},
+      { "id": "tent_11", "name": "Probox Bunker 300XXL"},
+      { "id": "tent_12", "name": "Probox Ecopro 100"},
+      { "id": "tent_13", "name": "Probox Ecopro 120"},
+      { "id": "tent_14", "name": "Probox Ecopro 150"},
+      { "id": "tent_15", "name": "Probox Ecopro 240L"},
+      { "id": "tent_16", "name": "Probox Ecopro 40"},
+      { "id": "tent_17", "name": "Probox Ecopro 60"},
+      { "id": "tent_18", "name": "Probox Ecopro 80"},
+      { "id": "tent_19", "name": "Probox Magnum 100"},
+      { "id": "tent_20", "name": "Probox Magnum 120"}
+    ]
+  },
+  {
+    "brandId": "brand_20",
+    "image": "assets/images/brands/tents/giantex.png",
+    "brandName": "Giantex",
+    "items": [
+      { "id": "tent_1", "name": "GT 24x24x48"},
+      { "id": "tent_2", "name": "GT 32x32x63"},
+      { "id": "tent_3", "name": "GT 48x24x60"},
+      { "id": "tent_4", "name": "GT 48x24x72"},
+      { "id": "tent_5", "name": "GT 48x48x80"},
+      { "id": "tent_6", "name": "GT 96x48x78"},
+      { "id": "tent_7", "name": "Greenhouse Plant Grow Tents 10'x6.5'20'"},
+      { "id": "tent_8", "name": "Greenhouse Plant Grow Tents 11.5'x6.5'6.5'"},
+      { "id": "tent_9", "name": "Greenhouse Plant Grow Tents w/6 Windows & Doors"},
+      { "id": "tent_10", "name": "Mini Portable Indoors 4 Tier 8 Shelves Garden Green House"},
+      { "id": "tent_11", "name": "VD-2664GTGT"},
+      { "id": "tent_12", "name": "Walk-in-Greenhouse Plant Growing Tent Large"}
+    ]
+  },
+  {
+    "brandId": "brand_21",
+    "image": "assets/images/brands/tents/gorilla-grow-tent.png",
+    "brandName": "Gorilla Grow Tent",
+    "items": [
+      { "id": "tent_1", "name": "Gorilla Clone Tent 18\""},
+      { "id": "tent_2", "name": "Gorilla Clone Tent 24\""},
+      { "id": "tent_3", "name": "Gorilla Grow Tent 10'x20' Pro"},
+      { "id": "tent_4", "name": "Gorilla Grow Tent 10'x10' Pro"},
+      { "id": "tent_5", "name": "Gorilla Grow Tent 2'x2.5'"},
+      { "id": "tent_6", "name": "Gorilla Grow Tent 2'x4'"},
+      { "id": "tent_7", "name": "Gorilla Grow Tent 3'x3'"},
+      { "id": "tent_8", "name": "Gorilla Grow Tent 4'x4'"},
+      { "id": "tent_9", "name": "Gorilla Grow Tent 4'x8'"},
+      { "id": "tent_10", "name": "Gorilla Grow Tent 5'x5' Pro"},
+      { "id": "tent_11", "name": "Gorilla Grow Tent 5'x9' Pro"},
+      { "id": "tent_12", "name": "Gorilla Grow Tent 8'x16'"},
+      { "id": "tent_13", "name": "Gorilla Grow Tent 8'x8'"},
+      { "id": "tent_14", "name": "Gorilla Grow Tent 9'x9'"},
+      { "id": "tent_15", "name": "Gorilla Grow Tent Lite 2x2.5x5'7"},
+      { "id": "tent_16", "name": "Gorilla Grow Tent Lite 2'x4'"},
+      { "id": "tent_17", "name": "Gorilla Grow Tent Lite 4'x4'"},
+      { "id": "tent_18", "name": "Gorilla Grow Tent Lite 4'x8'"},
+      { "id": "tent_19", "name": "Gorilla Grow Tent Lite 8'x8'"},
+      { "id": "tent_20", "name": "Gorilla Grow Tent Lite 2'x2.5'"}
+    ]
+  },
+  {
+    "brandId": "brand_22",
+    "image": "assets/images/brands/tents/green-box.png",
+    "brandName": "Green Box",
+    "items": [
+      { "id": "tent_1", "name": "GT 100x100x180 cm"},
+      { "id": "tent_2", "name": "GT 120x120x200 cm"},
+      { "id": "tent_3", "name": "GT 120x60x180 cm"},
+      { "id": "tent_4", "name": "GT 120x60x200 cm"},
+      { "id": "tent_5", "name": "GT 150x150x200 cm"},
+      { "id": "tent_6", "name": "GT 240x120x200 cm"},
+      { "id": "tent_7", "name": "GT 40x40x120 cm"},
+      { "id": "tent_8", "name": "GT 60x60x140 cm"},
+      { "id": "tent_9", "name": "GT 80x80x180 cm"},
+      { "id": "tent_10", "name": "GT 90x60x90 cm"},
+      { "id": "tent_11", "name": "HIGH 120x120x220 cm"},
+      { "id": "tent_12", "name": "HIGH 240x120x220 cm"},
+      { "id": "tent_13", "name": "HIGH 240x240x220 cm"},
+      { "id": "tent_14", "name": "HIGH 300x300x220 cm"},
+      { "id": "tent_15", "name": "HIGH 800x400x220 cm"},
+      { "id": "tent_16", "name": "LOW 120x120x180 cm"},
+      { "id": "tent_17", "name": "LOW 200x200x180 cm"},
+      { "id": "tent_18", "name": "LOW 240x120x180 cm"},
+      { "id": "tent_19", "name": "Roof Tent 100x100x160 cm"},
+      { "id": "tent_20", "name": "Roof Tent 120x120x160 cm"}
+    ]
+  },
+  {
+    "brandId": "brand_23",
+    "image": "assets/images/brands/tents/green-qube.png",
+    "brandName": "Green Qube",
+    "items": [
+      { "id": "tent_1", "name": "GQ V-1020 1m x 2m x 2m Grow Tent"},
+      { "id": "tent_2", "name": "GQ100 1m x 1m x 2m Grow Tent"},
+      { "id": "tent_3", "name": "GQ1020L 1m x 2m x 2.2m Grow Tent"},
+      { "id": "tent_4", "name": "GQ120 1.2m x 1.2m x 2m Grow Tent"},
+      { "id": "tent_5", "name": "GQ120L 1.2m x 1.2m x 2.2m Grow Tent"},
+      { "id": "tent_6", "name": "GQ1224 1.2m x 2.4m x 2m"},
+      { "id": "tent_7", "name": "GQ1224L 1.2m x 2.4m x 2.2m Grow Tent"},
+      { "id": "tent_8", "name": "GQ150 1.5m x 1.5m x 2m Grow Tent"},
+      { "id": "tent_9", "name": "GQ150L 1.5m x 1.5m x 2.2m Grow Tent"},
+      { "id": "tent_10", "name": "GQ1530 1.5m x 3m x 2m Grow Tent"},
+      { "id": "tent_11", "name": "GQ1530L 1.5m x 3m x 2.2m Grow Tent"},
+      { "id": "tent_12", "name": "GQ200 2m x 2m x 2m Grow Tent"},
+      { "id": "tent_13", "name": "GQ200L 2m x 2m x 2.2m Grow Tent"},
+      { "id": "tent_14", "name": "GQ2030 2m x 3m x 2m Grow Tent"},
+      { "id": "tent_15", "name": "GQ2030L 2m x 3m x 2.2m Grow Tent"},
+      { "id": "tent_16", "name": "GQ240 2.4m x 2.4m x 2.2m Grow Tent"},
+      { "id": "tent_17", "name": "GQ240L 2.4m x 2.4m x 2.2m Grow Tent"},
+      { "id": "tent_18", "name": "GQ300 3m x 3m x 2m"},
+      { "id": "tent_19", "name": "GQ300L 3m x 3m x 2.2m"},
+      { "id": "tent_20", "name": "GQ3060L 3m x 6m x 2.2m"}
+    ]
+  },
+  {
+    "brandId": "brand_24",
+    "image": "assets/images/brands/tents/greenfingers.png",
+    "brandName": "Greenfingers",
+    "items": [
+      { "id": "tent_1", "name": "GT 100x100x200 cm"},
+      { "id": "tent_2", "name": "GT 120x120x200 cm"},
+      { "id": "tent_3", "name": "GT 120x60x120 cm"},
+      { "id": "tent_4", "name": "GT 120x60x150 cm"},
+      { "id": "tent_5", "name": "GT 150x150x200 cm"},
+      { "id": "tent_6", "name": "GT 240x120x200 cm"},
+      { "id": "tent_7", "name": "GT 280x140x200 cm"},
+      { "id": "tent_8", "name": "GT 60x60x140 cm"},
+      { "id": "tent_9", "name": "GT 60x60x90 cm"},
+      { "id": "tent_10", "name": "GT 60x40x60 cm"},
+      { "id": "tent_11", "name": "GT 80x80x160 cm"},
+      { "id": "tent_12", "name": "GT 90x90x180 cm"},
+      { "id": "tent_13", "name": "GT 90x50x160 cm"}
+    ]
+  },
+  {
+    "brandId": "brand_25",
+    "image": "assets/images/brands/tents/growneer.png",
+    "brandName": "Growneer",
+    "items": [
+      { "id": "tent_1", "name": "2-in-1 36\"x24\"x53\""},
+      { "id": "tent_2", "name": "2-in-1 48\"x36\"x72\""},
+      { "id": "tent_3", "name": "2-in-1 60\"x48\"x80\""},
+      { "id": "tent_4", "name": "GT 4x4"},
+      { "id": "tent_5", "name": "GT 4x8"},
+      { "id": "tent_6", "name": "GT 60\"x60\"x80\""}
+    ]
+  }
+]

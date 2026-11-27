@@ -1,0 +1,75 @@
+[
+  {
+    "id": "brand_1",
+    "image": "assets/images/brands/filters/ac-infinity.png",
+    "name": "AC Infinity",
+    "type": "filter",
+    "isPopular": true
+  },
+  {
+    "id": "brand_2",
+    "image": "assets/images/brands/filters/airontek.png",
+    "name": "Airontek",
+    "type": "filter"
+  },
+  {
+    "id": "brand_3",
+    "image": "assets/images/brands/filters/carbo-air.png",
+    "name": "CarboAir",
+    "type": "filter"
+  },
+  {
+    "id": "brand_4",
+    "image": "assets/images/brands/filters/mars-hydro.png",
+    "name": "Mars Hydro",
+    "type": "filter"
+  },
+  {
+    "id": "brand_5",
+    "image": "assets/images/brands/filters/phresh-filters.png",
+    "name": "Phresh Filters",
+    "type": "filter"
+  },
+  {
+    "id": "brand_6",
+    "image": "assets/images/brands/filters/prima-clima.png",
+    "name": "Prima Clima",
+    "type": "filter"
+  },
+  {
+    "id": "brand_7",
+    "image": "assets/images/brands/filters/rapid-air-movement.png",
+    "name": "Rapid Air Movement",
+    "type": "filter"
+  },
+  {
+    "id": "brand_8",
+    "image": "assets/images/brands/filters/rhino-filters.png",
+    "name": "Rhino Filters",
+    "type": "filter"
+  },
+  {
+    "id": "brand_9",
+    "image": "assets/images/brands/filters/secret-jardin.png",
+    "name": "Secret Jardin",
+    "type": "filter"
+  },
+  {
+    "id": "brand_10",
+    "image": "assets/images/brands/filters/spider-farmer.png",
+    "name": "Spider Farmer",
+    "type": "filter"
+  },
+  {
+    "id": "brand_11",
+    "image": "assets/images/brands/filters/the-pure-factory.png",
+    "name": "The Pure Factory",
+    "type": "filter"
+  },
+  {
+    "id": "brand_12",
+    "image": "assets/images/brands/filters/vivosun.png",
+    "name": "Vivosun",
+    "type": "filter"
+  }
+]

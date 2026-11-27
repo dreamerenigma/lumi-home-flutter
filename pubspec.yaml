@@ -1,0 +1,191 @@
+name: lumi_home
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.2+1
+repository: https://github.com/dreamerenigma/lumi-home
+
+environment:
+  sdk: ^3.12.1
+
+#------------------- PACKAGES --------------------#
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Utility Packages
+  http: ^1.6.0
+  intl: ^0.20.2
+  path: ^1.9.1
+  logger: ^2.8.0
+  shimmer: ^4.0.0
+  material_ui: ^1.11.1
+  url_launcher: ^6.3.3
+  connectivity_plus: ^7.3.2
+  flutter_native_splash: ^2.4.8
+  smooth_page_indicator: ^3.0.0
+  image_picker: ^1.2.4
+  file_picker: ^13.4.0
+  emoji_picker_flutter: ^4.5.4
+  cached_network_image: ^4.0.7
+  flutter_svg: ^2.4.0
+  permission_handler: ^13.0.2
+  provider: ^6.1.5+1
+  path_provider: ^2.1.6
+  camera: ^0.12.2
+  qr_flutter: ^4.1.0
+  flutter_dotenv: ^6.0.2
+  window_manager: ^0.7.0
+  camera_windows: ^0.3.1
+  win32: ^6.4.0
+  ffi: ^2.2.0
+  shared_preferences: ^2.5.4
+  flutter_web_auth_2: ^5.0.1
+  sqflite: ^2.4.6
+  android_intent_plus: ^6.1.0
+  app_settings: ^9.0.1
+  share_plus: ^13.3.1
+
+  # Icons
+  iconsax: ^0.0.8
+  ionicons: ^0.2.3
+  heroicons: ^0.11.0
+  cupertino_icons: ^2.0.0
+  bootstrap_icons: ^1.13.2
+  fluentui_system_icons: ^1.1.273
+  solar_icons: ^0.2.0
+  font_awesome_flutter: ^11.0.0
+  feather_icons: ^1.2.1
+  flutter_tabler_icons: ^1.43.0
+  akar_icons_flutter: ^1.1.21
+
+  # State Management
+  get:
+    git:
+      url: https://github.com/weblapp/getx.git
+      ref: weblapp/4.7.x
+  get_storage: ^2.1.1
+  phosphor_icons: ^3.0.1
+
+  # Firebase
+  google_sign_in: ^7.2.0
+
+dependency_overrides:
+  get:
+    git:
+      url: https://github.com/weblapp/getx.git
+      ref: weblapp/4.7.x
+  #-------------------- ./ PACKAGES END --------------------#
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Utility Packages
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+  intl_translation: ^0.22.0
+  intl_utils: ^2.8.17
+  build_runner: ^2.17.1
+  build_config: ^1.4.0
+
+flutter_intl:
+  enabled: true
+  arb_dir: lib/localization/l10n
+  output_dir: lib/generated/l10n
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  #-------------------- LOCAL ASSETS --------------------#
+  assets:
+    - assets/data/air_conditioners/
+    - assets/data/co2/
+    - assets/data/controllers/
+    - assets/data/fans/
+    - assets/data/filters/
+    - assets/data/growboxs/
+    - assets/data/lights/
+    - assets/data/strains/
+    - assets/data/substrates/
+    - assets/data/tents/
+    - assets/fonts/
+    - assets/images/logos/
+    - assets/images/
+    - assets/images/brands/air_conditioners/
+    - assets/images/brands/co2/
+    - assets/images/brands/controllers/
+    - assets/images/brands/fans/
+    - assets/images/brands/filters/
+    - assets/images/brands/growboxs/
+    - assets/images/brands/lights/
+    - assets/images/brands/strains/
+    - assets/images/brands/substrates/
+    - assets/images/brands/tents/
+    - assets/sounds/
+    - assets/vectors/
+    - assets/vectors/diary/
+    - assets/vectors/flags/
+    - lib/localization/l10n/
+
+  #-------------------- LOCAL FONTS --------------------#
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins/Poppins-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Poppins/Poppins-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Poppins/Poppins-Italic.ttf
+          style: italic
+        - asset: assets/fonts/Poppins/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins/Poppins-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: assets/fonts/Poppins/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins/Poppins-Bold.ttf
+          weight: 800
+    - family: Helvetica
+      fonts:
+        - asset: assets/fonts/Helvetica/Helvetica-Light.otf
+          weight: 300
+        - asset: assets/fonts/Helvetica/Helvetica-Regular.otf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/Helvetica/Helvetica-Italic.otf
+          weight: 500
+        - asset: assets/fonts/Helvetica/Helvetica-Bold.otf
+          weight: 800
+    - family: Satoshi
+      fonts:
+        - asset: assets/fonts/Satoshi/Satoshi-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Satoshi/Satoshi-Regular.ttf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/Satoshi/Satoshi-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Satoshi/Satoshi-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Satoshi/Satoshi-Bold.ttf
+          weight: 800
+    - family: Coolvetica
+      fonts:
+        - asset: assets/fonts/Coolvetica/Coolvetica-Italic.otf
+          style: italic
+        - asset: assets/fonts/Coolvetica/Coolvetica-Regular.otf
+          weight: 400
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: assets/logos/lumi-home-logo.png
+
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: assets/logos/lumi-home-logo.png
+  web: true

@@ -1,0 +1,254 @@
+[
+  {
+    "brandId": "brand_1",
+    "image": "assets/images/brands/growboxs/ac-infinity.png",
+    "brandName": "AC Infinity",
+    "items": [
+      { "id": "growbox_1", "name": "AI Grow Tent System Compact 2x2 (1-Plant Kit)"},
+      { "id": "growbox_2", "name": "AI Grow tent System PRO 5x5 (6-Plant Kit)"},
+      { "id": "growbox_3", "name": "Advance Grow Tent System 2x2 (1-Plant Kit)"},
+      { "id": "growbox_4", "name": "Advance Grow Tent System 2x4 (2-Plant Kit)"},
+      { "id": "growbox_5", "name": "Advance Grow Tent System 3x3 (3-Plant Kit)"},
+      { "id": "growbox_6", "name": "Advance Grow Tent System 4x4 (4-Plant Kit)"},
+      { "id": "growbox_7", "name": "Advance Grow Tent System PRO 4x4 (4-Plant Kit)"},
+      { "id": "growbox_8", "name": "Cultivator Kit (Complete 2-Plant Grow Tent System)"}
+    ]
+  },
+  {
+    "brandId": "brand_2",
+    "image": "assets/images/brands/growboxs/bloom-grow.png",
+    "brandName": "BloomGrow",
+    "items": [
+      { "id": "growbox_1", "name": "Grow Tent Complete Kit 24\"x24\"x48\" 300W LED"},
+      { "id": "growbox_2", "name": "Grow Tent Complete Kit 32\"x32\"x63\" 300W LED"},
+      { "id": "growbox_3", "name": "Grow Tent Complete Kit 32\"x32\"x63\" 300W UFO LED"}
+    ]
+  },
+  {
+    "brandId": "brand_3",
+    "image": "assets/images/brands/growboxs/bonsato.png",
+    "brandName": "Bonsato",
+    "items": [
+      { "id": "growbox_1", "name": "Mini Growbox Case XL"},
+      { "id": "growbox_2", "name": "Mini Growbox Case L"},
+      { "id": "growbox_3", "name": "Solar Powered Outdoor Grow Box"},
+      { "id": "growbox_4", "name": "Stone Design Grow Box"}
+    ]
+  },
+  {
+    "brandId": "brand_4",
+    "image": "assets/images/brands/growboxs/g-tools.png",
+    "brandName": "G-Tools",
+    "items": [
+      { "id": "growbox_1", "name": "Bonanza 600 dimmable (1m2)"},
+      { "id": "growbox_2", "name": "Bonanza CMH 315 (1m2)"},
+      { "id": "growbox_3", "name": "Bonanza Clima (0.35m2)"},
+      { "id": "growbox_4", "name": "Bonanza Clima bench model (0.35m2)"},
+      { "id": "growbox_5", "name": "Bonanza G-bars 100W (0.35m2)"},
+      { "id": "growbox_6", "name": "Bonanza G-bars 100W bench model (0.35m2)"},
+      { "id": "growbox_7", "name": "Bonanza G-bars 150W (0.35m2)"},
+      { "id": "growbox_8", "name": "Bonanza G-bars 150W bench model (0.35m2)"},
+      { "id": "growbox_9", "name": "Bonanza G-bars 400W"},
+      { "id": "growbox_10", "name": "Bonanza Sanlight Q3W (0.35m2)"},
+      { "id": "growbox_11", "name": "Bonanza Sanlight Q3W bench model (0.35m2)"},
+      { "id": "growbox_12", "name": "Bonanza Sanlight Q4W (1m2)"},
+      { "id": "growbox_13", "name": "Bonanza Shutle 6 (1m2)"},
+      { "id": "growbox_14", "name": "Growbox G-kit 12000 Wing"},
+      { "id": "growbox_15", "name": "Growbox G-kit 800 Wing"},
+      { "id": "growbox_16", "name": "Growbox mini Bonanza 250 (0.35m2)"}
+    ]
+  },
+  {
+    "brandId": "brand_5",
+    "image": "assets/images/brands/growboxs/garden-highpro.png",
+    "brandName": "Garden Highpro",
+    "items": [
+      { "id": "growbox_1", "name": "Grow Kit 120L - 120x60x180 cm"},
+      { "id": "growbox_2", "name": "Grow Kit 60 - 60x60x160 cm"},
+      { "id": "growbox_3", "name": "Grow Kit 80H - 80x80x180 cm"}
+    ]
+  },
+  {
+    "brandId": "brand_6",
+    "image": "assets/images/brands/growboxs/gorilla-grow-tent",
+    "brandName": "Gorilla Grow Tent",
+    "items": [
+      { "id": "growbox_1", "name": "2x2.5 Grow Tent Kit Soil"},
+      { "id": "growbox_2", "name": "2x2.5 Grow Tent Kit SuperPonics 16"},
+      { "id": "growbox_3", "name": "2x4 Grow tent Kit Pro Hydroponic"},
+      { "id": "growbox_4", "name": "2x4 Grow Tent Kit Pro Soil"},
+      { "id": "growbox_5", "name": "2x4 Grow Tent Kit Soil"},
+      { "id": "growbox_6", "name": "2x4 Grow tent Kit SuperPonicsXL12"},
+      { "id": "growbox_7", "name": "4x4 Grow Tent Kit Bubble Flow Buckets"},
+      { "id": "growbox_8", "name": "4x4 Grow Tent Kit Soil"},
+      { "id": "growbox_9", "name": "4x4 Grow Tent Kit Super Flow"},
+      { "id": "growbox_10", "name": "5x5 Grow Tent Kit Hydroponics with X750"},
+      { "id": "growbox_11", "name": "5x5 Grow Tent Kit Pro Soil with X750"},
+      { "id": "growbox_11", "name": "5x9 Grow Tent Kit Hydroponics with X750"},
+      { "id": "growbox_12", "name": "5x9 Grow Tent Kit Pro Soil with X750"},
+      { "id": "growbox_13", "name": "Double Trat Clone Tent Kit"},
+      { "id": "growbox_14", "name": "Grow Cabinet 18\"x24\"x30\" Hydroponic"},
+      { "id": "growbox_15", "name": "Grow Cabinet 18\"x24\"x30\" Soil"},
+      { "id": "growbox_16", "name": "Grow Cabinet 24\"x24\"x60\" Hydroponic"},
+      { "id": "growbox_17", "name": "Grow Cabinet 24\"x24\"x60\" Soil"},
+      { "id": "growbox_18", "name": "Grow Cabinet 36\"x24\"x72\" Hydroponic"},
+      { "id": "growbox_19", "name": "Grow Cabinet 36\"x24\"x72\" Soil"},
+      { "id": "growbox_20", "name": "Hydroponic 14 Site Clone Tent Kit"}
+    ]
+  },
+  {
+    "brandId": "brand_7",
+    "image": "assets/images/brands/growboxs/hazelbox.png",
+    "brandName": "Hazelbox",
+    "items": [
+      { "id": "growbox_1", "name": "Compact Growbox"},
+      { "id": "growbox_2", "name": "Green`n`White Growbox"},
+      { "id": "growbox_3", "name": "Plus Growbox"},
+      { "id": "growbox_4", "name": "Switch Growbox"},
+      { "id": "growbox_5", "name": "Ultrawhite Growbox"}
+    ]
+  },
+  {
+    "brandId": "brand_8",
+    "image": "assets/images/brands/growboxs/hey-abby.png",
+    "brandName": "Hey abby",
+    "items": [
+      { "id": "growbox_1", "name": "Grow Box 420 Pro Edition"},
+      { "id": "growbox_2", "name": "Grow Box 420 SE (Samsung LED Edition)"}
+    ]
+  },
+  {
+    "brandId": "brand_9",
+    "image": "assets/images/brands/growboxs/linfa.png",
+    "brandName": "Linfa",
+    "items": [
+      { "id": "growbox_1", "name": "Classic Smart Grow Box"},
+      { "id": "growbox_2", "name": "Weezy Hydropinics Smart Grow Box"}
+    ]
+  },
+  {
+    "brandId": "brand_10",
+    "image": "assets/images/brands/growboxs/mars-hydro.png",
+    "brandName": "Mars Hydro",
+    "items": [
+      { "id": "growbox_1", "name": "Complete Grow Tent Kit 2'x2'x4.5 (24\"x24\"x55\" TS 600 LED)"},
+      { "id": "growbox_2", "name": "Complete Grow Tent Kit 2'x4' FC4000 EVO LED"},
+      { "id": "growbox_3", "name": "Complete Grow Tent Kit 2'x4' (24\"x48\"71\") TSL2000 LED"},
+      { "id": "growbox_4", "name": "Complete Grow Tent Kit 2.3'x2.3' (27\"x27\") FC-E1500 LED"},
+      { "id": "growbox_5", "name": "Complete Grow Tent Kit 2.7'x2.7' (32\"x32\"x63\") TS 1000 LED"},
+      { "id": "growbox_6", "name": "Complete Grow Tent Kit 3.3'x3.3' (39\"x39\") FC-E3000 LED"},
+      { "id": "growbox_7", "name": "Complete Grow Tent Kit 4'x4' (48\"x48\"x80\") TSW 2000 LED"},
+      { "id": "growbox_8", "name": "Complete Grow Tent Kit 4'x4' (48\"x48\"x80\") FC-E4800 LED"},
+      { "id": "growbox_9", "name": "Complete Grow Tent Kit 4'x4' FC-4800 480 W Samsung EVO LED"},
+      { "id": "growbox_10", "name": "Complete Grow Tent Kit 5'x5' (150x150 cm) TS3000 LED"},
+      { "id": "growbox_11", "name": "Complete Grow Tent Kit 5'x5' (60\"x60\"x80\") FC-E6500 LED"},
+      { "id": "growbox_12", "name": "Complete Grow Tent Kit 5'x5' FC-6500-EVO 730W Samsung LED"},
+      { "id": "growbox_13", "name": "Grow Tent Kit 3'x3' FC-3000-EVO 300W LED"}
+    ]
+  },
+  {
+    "brandId": "brand_11",
+    "image": "assets/images/brands/growboxs/minigrow.png",
+    "brandName": "Minigrow",
+    "items": [
+      { "id": "growbox_1", "name": "One Grow Box"}
+    ]
+  },
+  {
+    "brandId": "brand_12",
+    "image": "assets/images/brands/growboxs/plantalytix-fridge-grow.png",
+    "brandName": "Plantalytix Fridge Grow",
+    "items": [
+      { "id": "growbox_1", "name": "Fridge Grow 2.0 Growbox Plug and Play Komplettset"}
+    ]
+  },
+  {
+    "brandId": "brand_13",
+    "image": "assets/images/brands/growboxs/secret-jardin.png",
+    "brandName": "Secret Jardin",
+    "items": [
+      { "id": "growbox_1", "name": "FS100 For Twenty 100"},
+      { "id": "growbox_2", "name": "GR60 The Original 60"}
+    ]
+  },
+  {
+    "brandId": "brand_14",
+    "image": "assets/images/brands/growboxs/silo-gro.png",
+    "brandName": "SiloGro",
+    "items": [
+      { "id": "growbox_1", "name": "Home Grower An All-in-One Grow Kit"}
+    ]
+  },
+  {
+    "brandId": "brand_15",
+    "image": "assets/images/brands/growboxs/spider-farmer.png",
+    "brandName": "Spider Farmer",
+    "items": [
+      { "id": "growbox_1", "name": "120x120x200cm Complete Grow Tent Kit with Speed Knob Controller"},
+      { "id": "growbox_2", "name": "120x120x200cm Complete Grow Tent Kit with GGS Controller"},
+      { "id": "growbox_3", "name": "120x120x200cm Complete Grow Tent Kit with Temperature Humidity Controller"},
+      { "id": "growbox_4", "name": "120x120x200cm Grow Tent Kit with G5000 LED"},
+      { "id": "growbox_5", "name": "120x120x200cm Grow Tent Kit with SF4000 LED"},
+      { "id": "growbox_6", "name": "120x240x200cm Complete Grow Tent Kit with Temperature Humidity Controller"},
+      { "id": "growbox_7", "name": "120x60cm Genius Grow System With App Smart Controls"},
+      { "id": "growbox_8", "name": "120x60x180cm Complete Grow Tent Kit with Speed Controller"},
+      { "id": "growbox_9", "name": "120x60x180cm Grow Tent Kit with Temperature Humidity Controller"},
+      { "id": "growbox_10", "name": "120x120x200cm Complete Grow Box Set with GGS Climate Bluetooth Controller"},
+      { "id": "growbox_11", "name": "120x120x200cm Complete Growbox Set with GGS Climate Bluetooth Controller"},
+      { "id": "growbox_12", "name": "140x120x200cm Complete Grow Tent Kit"},
+      { "id": "growbox_13", "name": "140x70x200cm Complete Grow Tent Kit with SF2000"},
+      { "id": "growbox_14", "name": "140x70x200cm Grow Box-Set with Temperature Humidity Controller"},
+      { "id": "growbox_15", "name": "140x70x200cm Grow Tent Kit with G4500 LED"},
+      { "id": "growbox_16", "name": "150x150x200cm Complete Grow Tent Kit (SE1000W) with GGS Controller"},
+      { "id": "growbox_17", "name": "150x150x200cm Complete Grow Tent Kit with GGS Controller"},
+      { "id": "growbox_18", "name": "150x150x200cm Complete Grow Box Kit (G1000W) with GGS Climate Bluetooth Controller"},
+      { "id": "growbox_19", "name": "150x150x200cm Complete Grow Box Kit with GGS Climate Bluetooth Controller"},
+      { "id": "growbox_20", "name": "4-in-1 Seed Starting Trays Kit"}
+    ]
+  },
+  {
+    "brandId": "brand_16",
+    "image": "assets/images/brands/growboxs/silo-gro.png",
+    "brandName": "SiloGro",
+    "items": [
+      { "id": "growbox_1", "name": "Grow Tent Kit 120x60x80 with 2x Enclosed CMH315"},
+      { "id": "growbox_2", "name": "Grow Tent Kit 120x60x80 with 2x Enclosed CMH630"},
+      { "id": "growbox_3", "name": "Grow Tent Kit 120x60x80 with 2x LED 1200W"},
+      { "id": "growbox_4", "name": "Grow Tent Kit 120x60x80 with 2x LED 1800W"},
+      { "id": "growbox_5", "name": "Grow Tent Kit 120x60x80 with 2x LED 800W"},
+      { "id": "growbox_6", "name": "Grow Tent Kit 120x60x80 with 2x Wide CMH315"},
+      { "id": "growbox_7", "name": "Grow Tent Kit 120x60x80 with 2x Wide CMH630"},
+      { "id": "growbox_8", "name": "Grow Tent Kit 24\"x24\"x48\" 300W LED"},
+      { "id": "growbox_9", "name": "Grow Tent Kit 24\"x24\"x48\" 800W LED"},
+      { "id": "growbox_10", "name": "Grow Tent Kit 32\"x32\"x63\" 300W LED"},
+      { "id": "growbox_11", "name": "Grow Tent Kit 32\"x32\"x63\" 600W LED"},
+      { "id": "growbox_12", "name": "Grow Tent Kit 32\"x32\"x63\" 800W LED"},
+      { "id": "growbox_13", "name": "Grow Tent Kit 36\"x20\"x63\" 300W LED"},
+      { "id": "growbox_14", "name": "Grow Tent Kit 36\"x20\"x63\" 600W LED"},
+      { "id": "growbox_15", "name": "Grow Tent Kit 36\"x32\"x63\" 800W LED"},
+      { "id": "growbox_16", "name": "Grow Tent Kit 36\"x32\"x72\" 600W LED"},
+      { "id": "growbox_17", "name": "Grow Tent Kit 32\"x32\"x63\" 800W LED"},
+      { "id": "growbox_18", "name": "Grow Tent Kit 48\"x24\"x60\" 600W LED"},
+      { "id": "growbox_19", "name": "Grow Tent Kit 48\"x24\"x60\" 800W LED"},
+      { "id": "growbox_20", "name": "Grow Tent Kit 32\"x32\"x72\" 600W LED"}
+    ]
+  },
+  {
+    "brandId": "brand_16",
+    "image": "assets/images/brands/growboxs/vivosun.png",
+    "brandName": "Vivosun",
+    "items": [
+      { "id": "growbox_1", "name": "Smart Grow Tent Kit GIY-SE-22 2x2 (1-Plant)"},
+      { "id": "growbox_2", "name": "Smart Grow Tent Kit GIY-SE-27 2.7x2.7 (2-Plant)"},
+      { "id": "growbox_3", "name": "Smart Grow Tent Kit GIY-SE-33 3x3 (3-Plant)"},
+      { "id": "growbox_4", "name": "Smart Grow Tent Kit GIY-SE-42 2x4 (2-Plant)"},
+      { "id": "growbox_5", "name": "Smart Grow Tent Kit GIY-SE-44 4x4 (4-Plant)"},
+      { "id": "growbox_6", "name": "Smart Grow Tent Kit GIY-SGS-22 2x2 (1-Plant)"},
+      { "id": "growbox_7", "name": "Smart Grow Tent Kit GIY-SE-27 2.7x2.7 (2-Plant)"},
+      { "id": "growbox_8", "name": "Smart Grow Tent Kit GIY-SGS-33 3x3 (3-Plant)"},
+      { "id": "growbox_9", "name": "Smart Grow Tent Kit GIY-SE-42 2x4 (2-Plant)"},
+      { "id": "growbox_10", "name": "Smart Grow Tent Kit GIY-SGS-44 4x4 (4-Plant)"},
+      { "id": "growbox_11", "name": "VGrow Smart Grow Box"}
+    ]
+  }
+]
