@@ -31,6 +31,7 @@ class _IntroScreenState extends State<IntroScreen> {
 
   Future<void> finish() async {
     final storage = LocalStorage.instance();
+
     await storage.setFirstLaunchDone();
     Get.offAllNamed(Routes.signIn);
   }
@@ -203,7 +204,7 @@ class _IntroScreenState extends State<IntroScreen> {
                     ),
                   ),
                   Material(
-                    color: Colors.transparent,
+                    color: AppColors.transparent,
                     child: Ink(
                       decoration: BoxDecoration(color: AppColors.white.withAlpha((0.15 * 255).toInt()), borderRadius: BorderRadius.circular(20)),
                       child: InkWell(
@@ -285,7 +286,7 @@ class _IntroScreenState extends State<IntroScreen> {
                     ),
                   ),
                   Material(
-                    color: Colors.transparent,
+                    color: AppColors.transparent,
                     child: Ink(
                       decoration: BoxDecoration(color: AppColors.white.withAlpha((0.15 * 255).toInt()), borderRadius: BorderRadius.circular(20)),
                       child: InkWell(

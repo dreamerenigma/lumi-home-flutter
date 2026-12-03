@@ -12,7 +12,10 @@ import 'bindings/general_bindings.dart';
 
 Future<void> main() async {
   /// -- Widget Binding
-  final WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+
+  /// -- Await Splash until other items Load
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
   await DBHelper.getDatabase();
   await SeedData.loadInitialData();
@@ -22,10 +25,6 @@ Future<void> main() async {
 
   /// -- Initialize LocalStorage
   await LocalStorage.init('lumi_home_bucket');
-
-  /// -- Await Splash until other items Load
-  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
-  FlutterNativeSplash.remove();
 
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
@@ -40,4 +39,6 @@ Future<void> main() async {
 
   /// -- Run the application
   runApp(const App());
+
+  FlutterNativeSplash.remove();
 }

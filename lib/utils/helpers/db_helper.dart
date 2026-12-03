@@ -15,7 +15,7 @@ class DBHelper {
 
     _db = await openDatabase(
       path,
-      version: 1,
+      version: 2,
       onCreate: (db, version) async {
         await db.execute('''
           CREATE TABLE user(
@@ -28,11 +28,12 @@ class DBHelper {
 
         await db.execute('''
           CREATE TABLE brands(
-            id TEXT PRIMARY KEY,
+            id TEXT NOT NULL,
             name TEXT,
             image TEXT,
-            type TEXT,
-            isPopular INTEGER
+            type TEXT NOT NULL,
+            isPopular INTEGER,
+            PRIMARY KEY (id, type)
           )
         ''');
 
@@ -46,6 +47,23 @@ class DBHelper {
             isPopular INTEGER
           )
         ''');
+      },
+
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await db.execute('DROP TABLE IF EXISTS brands');
+
+          await db.execute('''
+          CREATE TABLE brands(
+            id TEXT NOT NULL,
+            name TEXT,
+            image TEXT,
+            type TEXT NOT NULL,
+            isPopular INTEGER,
+            PRIMARY KEY (id, type)
+          )
+        ''');
+        }
       },
     );
 

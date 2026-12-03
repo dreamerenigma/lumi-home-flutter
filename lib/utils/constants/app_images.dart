@@ -35,6 +35,32 @@ class AppImages {
   static const String intro = "assets/images/intro.png";
   static const String onboarding1 = "assets/images/onboarding1.png";
   static const String onboarding2 = "assets/images/onboarding2.png";
+  static const String weed = "assets/images/weed.png";
+  static const String toxic = "assets/images/toxic.png";
+  static const String allergen = "assets/images/allergen.png";
+
+  /// -- Plants
+  static const String monstera = "assets/images/plants/monstera.png";
+  static const String orchid = "assets/images/plants/orchid.png";
+  static const String sansevieria = "assets/images/plants/sansevieria.png";
+  static const String spathiphyllum = "assets/images/plants/spathiphyllum.png";
+  static const String clivia = "assets/images/plants/clivia.png";
+  static const String phalaenopsis = "assets/images/plants/phalaenopsis.png";
+  static const String dracaena = "assets/images/plants/dracaena.png";
+  static const String ficus = "assets/images/plants/ficus.png";
+  static const String guzmania = "assets/images/plants/guzmania.png";
+  static const String codiaeum = "assets/images/plants/codiaeum.png";
+  static const String zamioculcas = "assets/images/plants/zamioculcas.png";
+  static const String dracaenaFragrans = "assets/images/plants/dracaena_fragrans.png";
+  static const String crassula = "assets/images/plants/crassula.png";
+  static const String adeniumObesum = "assets/images/plants/adenium_obesum.png";
+  static const String schlumbergeraTruncata = "assets/images/plants/schlumbergera_truncata.png";
+  static const String epipremnumAureum = "assets/images/plants/epipremnum_aureum.png";
+  static const String lemon = "assets/images/plants/lemon.png";
+  static const String abiesBalsamea = "assets/images/plants/abies_balsamea.png";
+  static const String capsicumAnnuum = "assets/images/plants/capsicum_annuum.png";
+  static const String euphorbiaPulcherrima = "assets/images/plants/euphorbia_pulcherrima.png";
+  static const String chrysanthemumMorifolium = "assets/images/plants/chrysanthemum_morifolium.png";
 
   /// -- OnBoarding Texts
   static const String noInternetConnection = "assets/images/on_boarding_images/sammy-line-no-connection.gif";

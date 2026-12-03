@@ -32,7 +32,7 @@
   },
   {
     "id": "brand_6",
-    "image": "assets/images/brands/controllers/cli-mate",
+    "image": "assets/images/brands/controllers/cli-mate.png",
     "name": "Cli-Mate",
     "type": "controller"
   },
@@ -122,13 +122,13 @@
   },
   {
     "id": "brand_21",
-    "image": "assets/images/brands/titan-controls.png",
+    "image": "assets/images/brands/controllers/titan-controls.png",
     "name": "Titan Controls",
     "type": "controller"
   },
   {
     "id": "brand_22",
-    "image": "assets/images/brands/controllers/trol_master.png",
+    "image": "assets/images/brands/controllers/trol-master.png",
     "name": "TrolMaster",
     "type": "controller"
   },

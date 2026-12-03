@@ -14,25 +14,16 @@ class BrandModel {
   });
 
   factory BrandModel.fromJson(Map<String, dynamic> json) {
-    final id = json['brandId'] ?? json['id'] ?? '';
-    final name = json['brandName'] ?? json['name'] ?? '';
-
+    final id = (json['brandId'] ?? json['id'] ?? '').toString();
+    final name = (json['brandName'] ?? json['name'] ?? '').toString();
+    final type = (json['type'] ?? '').toString().trim().toLowerCase();
     final rawPopular = json['isPopular'];
-    bool isPopularValue;
-    if (rawPopular is bool) {
-      isPopularValue = rawPopular ;
-    } else if (rawPopular  is int) {
-      isPopularValue = rawPopular == 1;
-    } else {
-      isPopularValue = false;
-    }
-
-    final type = (json['type'] ?? 'strain').toString().toLowerCase();
+    final isPopularValue = rawPopular == true || rawPopular == 1 || rawPopular == '1';
 
     return BrandModel(
       id: id,
       name: name,
-      image: json['image'],
+      image: json['image']?.toString(),
       type: type,
       isPopular: isPopularValue,
     );

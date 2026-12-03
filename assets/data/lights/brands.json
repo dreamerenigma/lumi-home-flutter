@@ -19,7 +19,7 @@
   },
   {
     "id": "brand_4",
-    "image": "assets/images/brands/lights/advanced-led-lights",
+    "image": "assets/images/brands/lights/advanced-led-lights.png",
     "name": "Advanced LED Lights",
     "type": "light"
   },
@@ -97,7 +97,7 @@
   },
   {
     "id": "brand_17",
-    "image": "assets/images/brands/lights/blumspect.png",
+    "image": "assets/images/brands/lights/blum-spect.png",
     "name": "Blumspect",
     "type": "light"
   },

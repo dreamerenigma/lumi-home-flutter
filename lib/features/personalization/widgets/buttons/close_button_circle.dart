@@ -25,7 +25,7 @@ class _CloseButtonCircleState extends State<CloseButtonCircle> {
       onTapCancel: () => setState(() => _isPressed = false),
       child: Container(decoration: BoxDecoration(color: backgroundColor, shape: BoxShape.circle),
         padding: const EdgeInsets.all(6),
-        child: const Icon(Icons.close, size: 20, color: AppColors.white),
+        child: const Icon(Icons.close_rounded, size: 20, color: AppColors.white),
       ),
     );
   }

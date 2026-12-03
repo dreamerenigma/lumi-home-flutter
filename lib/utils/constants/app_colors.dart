@@ -78,9 +78,11 @@ class AppColors {
   static const Color popupColor = Color(0xFF30333A);
   static const Color community = Color(0xFF2E5330);
   static const Color greenColor = Color(0xFF4CA173);
+  static const Color greenColorDark = Color(0xFF2EBF83);
   static const Color ascentGreen = Color(0xFFDCEDC8);
   static const Color ascentBlue = Color(0xFF155E93);
   static const Color yellow = Color(0xFFF7CC76);
+  static const Color yellowDark = Color(0xFFDD9942);
   static const Color accentYellow = Color(0xFF7F6100);
   static const Color ascentRed = Color(0xFFC42B1C);
   static const Color red = Color(0xFFFF0000);

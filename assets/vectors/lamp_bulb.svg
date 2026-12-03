@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Скачано с сайта svg4.ru / Downloaded from svg4.ru -->
+
+<svg
+   width="800"
+   height="800"
+   viewBox="0 0 37.5 37.5"
+   version="1.1"
+   id="svg6"
+   sodipodi:docname="lamp_bulb.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs6" />
+  <sodipodi:namedview
+     id="namedview6"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.25"
+     inkscape:cx="1154"
+     inkscape:cy="10"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g6" />
+  <g
+     transform="translate(0,-1028.4)"
+     id="g6">
+    <path
+       d="m 22.044909,1060.1224 a 3.2132336,4.016542 0 1 1 -6.426467,0 3.2132336,4.016542 0 1 1 6.426467,0 z"
+       fill="#7f8c8d"
+       id="path1"
+       style="fill:#f1c40f;fill-opacity:1;stroke-width:1.79625" />
+    <path
+       d="m 18.831676,1030.4 c -6.21118,0 -11.2463168,5.1412 -11.2463168,11.5676 0,4.9805 5.0206778,9.4791 6.4264668,12.5317 1.405789,2.8918 0,8.033 0,8.033 l 4.81985,-0.8033 4.81985,0.8033 c 0,0 -1.40579,-5.1412 0,-8.033 1.40579,-3.0526 6.426467,-7.5512 6.426467,-12.5317 0,-6.4264 -5.035137,-11.5676 -11.246317,-11.5676 z"
+       fill="#f39c12"
+       id="path2"
+       style="fill:#f1c40f;fill-opacity:1;stroke-width:1.60661" />
+    <path
+       d="m 14.011826,1040.0397 -1.606617,1.6066 6.426467,19.2794 6.426467,-19.2794 -1.606617,-1.6066 -1.606617,1.6066 -1.606616,-1.6066 -1.606617,1.6066 -1.606617,-1.6066 -1.606617,1.6066 z m 0,1.6066 1.606616,1.6067 0.803309,-0.8034 0.803308,-0.8033 0.803308,0.8033 0.803309,0.8034 0.803308,-0.8034 0.803309,-0.8033 0.803308,0.8033 0.803308,0.8034 1.606617,-1.6067 0.703698,0.6426 -5.523548,16.5483 -5.522745,-16.5483 z"
+       fill="#e67e22"
+       id="path4"
+       style="stroke-width:1.60661;fill:#000000;fill-opacity:1" />
+    <rect
+       y="1045.4"
+       x="9"
+       fill="#bdc3c7"
+       id="rect4"
+       width="0"
+       height="0" />
+    <path
+       d="m 14.011826,1054.4993 v 8.033 h 9.640731 v -1.6066 h -9.88e-4 v -1.6066 h 9.88e-4 v -1.6067 h -9.88e-4 v -1.6065 h 9.88e-4 v -1.6066 z"
+       fill="#95a5a6"
+       id="path5"
+       sodipodi:nodetypes="ccccccccccccc"
+       style="fill:#000000;fill-opacity:1;stroke-width:1.60661" />
+    <path
+       d="m 14.011826,1056.1059 v 1.6065 h 9.639925 v -1.6065 z m 0,3.2132 v 1.6066 h 9.639925 v -1.6066 z"
+       fill="#7f8c8d"
+       id="path6"
+       sodipodi:nodetypes="cccccccccc"
+       style="fill:#f1c40f;fill-opacity:1;stroke-width:1.60661" />
+  </g>
+</svg>

@@ -59,6 +59,7 @@ dependencies:
   feather_icons: ^1.2.1
   flutter_tabler_icons: ^1.43.0
   akar_icons_flutter: ^1.1.21
+  phosphor_icons: ^3.0.1
 
   # State Management
   get:
@@ -66,7 +67,6 @@ dependencies:
       url: https://github.com/weblapp/getx.git
       ref: weblapp/4.7.x
   get_storage: ^2.1.1
-  phosphor_icons: ^3.0.1
 
   # Firebase
   google_sign_in: ^7.2.0
@@ -124,6 +124,7 @@ flutter:
     - assets/images/brands/strains/
     - assets/images/brands/substrates/
     - assets/images/brands/tents/
+    - assets/images/plants/
     - assets/sounds/
     - assets/vectors/
     - assets/vectors/diary/

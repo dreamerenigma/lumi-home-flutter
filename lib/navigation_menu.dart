@@ -6,9 +6,9 @@ import 'package:heroicons/heroicons.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:lumi_home/routes/custom_page_route.dart';
 import 'package:lumi_home/utils/constants/app_colors.dart';
-import 'package:lumi_home/utils/constants/app_sizes.dart';
 import 'package:lumi_home/utils/helpers/helper_functions.dart';
 import 'package:lumi_home/utils/platforms/platform_utils.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import 'common/widgets/shimmers/shimmer.dart';
 import 'features/personalization/controllers/user_controller.dart';
 import 'generated/l10n/l10n.dart';
@@ -19,7 +19,11 @@ class NavItemData {
   final Widget activeIcon;
   final String label;
 
-  NavItemData({required this.icon, required this.activeIcon, required this.label});
+  NavItemData({
+    required this.icon,
+    required this.activeIcon,
+    required this.label,
+  });
 }
 
 class NavigationMenu extends StatefulWidget {
@@ -31,6 +35,20 @@ class NavigationMenu extends StatefulWidget {
 
 class _NavigationMenuState extends State<NavigationMenu> {
   final GlobalKey<NavigatorState> innerNavigatorKey = GlobalKey<NavigatorState>();
+  final RxBool _showBottomNavigation = true.obs;
+
+  void _updateBottomNavigation() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      final navigationController = Get.find<NavigationController>();
+      final currentIndex = navigationController.selectedIndex.value;
+      final currentNavigator = navigationController.navigatorKeys[currentIndex].currentState;
+      final shouldShow = currentNavigator?.canPop() != true;
+
+      _showBottomNavigation.value = shouldShow;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,19 +63,43 @@ class _NavigationMenuState extends State<NavigationMenu> {
         children: [
           Obx(() {
             final index = navigationController.selectedIndex.value;
+
             return IndexedStack(
               index: index,
-              children: navigationController.navigatorKeys.asMap().entries.map((entry) => Navigator(
-                key: entry.value, onGenerateRoute: (settings) => createPageRouteNoAnimation(navigationController.getScreen(entry.key)))).toList(),
-              );
-            },
-          ),
+              children: navigationController.navigatorKeys.asMap().entries.map((entry) {
+                return Navigator(
+                  key: entry.value,
+                  observers: [
+                    _NavigationObserver(
+                      onNavigationChanged: () {
+                        _updateBottomNavigation();
+                      },
+                    ),
+                  ],
+                  onGenerateRoute: (settings) {
+                    return createPageRouteNoAnimation(navigationController.getScreen(entry.key));
+                  },
+                );
+              }).toList(),
+            );
+          }),
           if (showMenu)
             Positioned(
               left: 12,
               right: 12,
               bottom: 12,
-              child: _buildFloatingNavBar(context),
+              child: Obx(() {
+                final visible = _showBottomNavigation.value;
+
+                return IgnorePointer(
+                  ignoring: !visible,
+                  child: AnimatedSlide(
+                    duration: const Duration(milliseconds: 250),
+                    offset: visible ? Offset.zero : const Offset(0, 1.5),
+                    child: AnimatedOpacity(duration: const Duration(milliseconds: 200), opacity: visible ? 1 : 0, child: _buildFloatingNavBar(context)),
+                  ),
+                );
+              }),
             ),
         ],
       ),
@@ -69,10 +111,10 @@ Widget _buildFloatingNavBar(BuildContext context) {
   final darkMode = HelperFunctions.isDarkMode(context);
 
   final items = [
-    NavItemData(icon: const HeroIcon(HeroIcons.home), activeIcon: const Icon(Icons.home), label: S.of(context).home),
+    NavItemData(icon: const HeroIcon(HeroIcons.home), activeIcon: const Icon(Icons.home), label: 'Главная'),
     NavItemData(icon: const Icon(BootstrapIcons.journal, size: 20), activeIcon: const Icon(BootstrapIcons.journal_text, size: 20), label: S.of(context).journal),
     NavItemData(icon: const Icon(FeatherIcons.plus), activeIcon: const Icon(FeatherIcons.plus), label: S.of(context).add),
-    NavItemData(icon: Icon(Icons.airplane_ticket), activeIcon: Icon(Icons.airplane_ticket), label: S.of(context).plant),
+    NavItemData(icon: Icon(PhosphorIcons.plant(PhosphorIconsStyle.regular)), activeIcon: Icon(PhosphorIcons.plant(PhosphorIconsStyle.fill)), label: S.of(context).plant),
     NavItemData(
       icon: Obx(() {
         final userController = Get.find<UserController>();
@@ -191,7 +233,7 @@ class _NavItemWidgetState extends State<NavItemWidget> {
                     ),
                   ),
                   const SizedBox(height: 2),
-                  Text(widget.item.label, style: TextStyle(color: isSelected ? activeColor : inactiveColor, fontSize: AppSizes.fontSizeLm, fontWeight: FontWeight.w500)),
+                  Text(widget.item.label, style: TextStyle(color: isSelected ? activeColor : inactiveColor, fontSize: 11, fontWeight: FontWeight.w400)),
                 ],
               ),
             ),
@@ -199,5 +241,37 @@ class _NavItemWidgetState extends State<NavItemWidget> {
         ),
       );
     });
+  }
+}
+
+class _NavigationObserver extends NavigatorObserver {
+  final VoidCallback onNavigationChanged;
+
+  _NavigationObserver({
+    required this.onNavigationChanged,
+  });
+
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    super.didPush(route, previousRoute);
+    onNavigationChanged();
+  }
+
+  @override
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    super.didPop(route, previousRoute);
+    onNavigationChanged();
+  }
+
+  @override
+  void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    super.didRemove(route, previousRoute);
+    onNavigationChanged();
+  }
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
+    super.didReplace(newRoute: newRoute, oldRoute: oldRoute);
+    onNavigationChanged();
   }
 }

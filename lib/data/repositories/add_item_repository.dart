@@ -9,6 +9,7 @@ class AddItemRepository {
     final jsonPath = 'assets/data/$type/brands.json';
     final jsonString = await rootBundle.loadString(jsonPath);
     final List data = json.decode(jsonString);
+
     return data.map((e) => BrandModel.fromJson(e)).toList();
   }
 
@@ -47,11 +48,13 @@ class AddItemRepository {
 
   Future<List<ItemModel>> getItemsByBrand(String type, String brandId) async {
     final items = await loadItems(type);
+
     return items.where((i) => i.brandId == brandId).toList();
   }
 
   Future<List<ItemModel>> getPopularItemsByBrand(String type, String brandId) async {
     final items = await loadItems(type);
+
     return items.where((i) => i.brandId == brandId && i.isPopular).toList();
   }
 }

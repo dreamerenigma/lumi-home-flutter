@@ -44,8 +44,9 @@ class ActionTile extends StatelessWidget {
                 children: [
                   ClipRRect(borderRadius: BorderRadius.circular(8), child: SvgPicture.asset(icon, width: 50, height: 50)),
                   const SizedBox(width: 24),
-                  Expanded(child: Text(title, style: TextStyle(fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.bold, color: AppColors.primary))),
-                  if (!isAddButton) Icon(isSelected ? Icons.check_circle : Icons.radio_button_unchecked, color: isSelected ? AppColors.primary : (context.isDarkMode ? AppColors.darkerGrey : AppColors.softGrey)),
+                  Expanded(child: Text(title, style: TextStyle(color: AppColors.primary, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.bold))),
+                  if (!isAddButton)
+                    Icon(isSelected ? Icons.check_circle : Icons.radio_button_unchecked, color: isSelected ? AppColors.primary : (context.isDarkMode ? AppColors.darkerGrey : AppColors.softGrey)),
                 ],
               ),
             ),

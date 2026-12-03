@@ -6,7 +6,7 @@ import '../../../utils/constants/app_colors.dart';
 import '../../../utils/constants/app_sizes.dart';
 import '../../../utils/constants/app_vectors.dart';
 import '../../../utils/helpers/navigation_helper.dart';
-import '../models/add_item_type.dart';
+import '../../../core/enum/add_item_type.dart';
 import '../widgets/inputs/title_input.dart';
 import '../widgets/sections/section_block.dart';
 import '../widgets/tiles/action_tile_widget.dart';

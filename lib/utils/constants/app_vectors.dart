@@ -35,16 +35,34 @@ class AppVectors {
   static const String image = "assets/vectors/image.svg";
   static const String clear = "assets/vectors/clear.svg";
   static const String like = "assets/vectors/like.svg";
-  static const String dislike = "assets/vectors/dislike.svg";
+  static const String likeFilled = "assets/vectors/like_filled.svg";
+  static const String dislikeFilled = "assets/vectors/dislike_filled.svg";
   static const String help = "assets/vectors/help.svg";
   static const String message = "assets/vectors/message.svg";
   static const String camera = "assets/vectors/camera.svg";
+  static const String cameraFilled = "assets/vectors/camera_filled.svg";
   static const String entry = "assets/vectors/entry.svg";
   static const String policy = "assets/vectors/policy.svg";
   static const String document = "assets/vectors/document.svg";
   static const String info = "assets/vectors/info.svg";
+  static const String infoFilled = "assets/vectors/info_filled.svg";
   static const String star = "assets/vectors/star.svg";
   static const String arrowForward = "assets/vectors/arrow_forward.svg";
+  static const String arrowLeft = "assets/vectors/arrow_left.svg";
+  static const String potPlantAdd = "assets/vectors/pot_plant_add.svg";
+  static const String emptyPlant = "assets/vectors/empty_plant.svg";
+  static const String share = "assets/vectors/share.svg";
+  static const String speakerFilled = "assets/vectors/speaker_filled.svg";
+  static const String diagnosis = "assets/vectors/diagnosis.svg";
+  static const String potPlant = "assets/vectors/pot_plant.svg";
+  static const String sun = "assets/vectors/sun.svg";
+  static const String moon = "assets/vectors/moon.svg";
+  static const String alarm = "assets/vectors/alarm.svg";
+  static const String cloudy = "assets/vectors/cloudy.svg";
+  static const String lampBulb = "assets/vectors/lamp_bulb.svg";
+  static const String time = "assets/vectors/time.svg";
+  static const String fertilizers = "assets/vectors/fertilizers.svg";
+  static const String scanClose = "assets/vectors/scan_close.svg";
 
   /// -- Diary settings
   static const String seed = "assets/vectors/diary/seed.svg";

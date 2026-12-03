@@ -39,4 +39,14 @@ extension AddItemTypeX on AddItemType {
         return 'Добавить гроубокс';
     }
   }
+
+  String get dbType {
+    switch (this) {
+      case AddItemType.lampVeg:
+      case AddItemType.lampFlower:
+        return 'light';
+      default:
+        return name.toLowerCase();
+    }
+  }
 }

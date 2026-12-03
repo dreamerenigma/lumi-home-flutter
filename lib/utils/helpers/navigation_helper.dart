@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../features/add/models/add_item_type.dart';
+import '../../core/enum/add_item_type.dart';
 import '../../features/add/screens/add_item_screen.dart';
 
 Future<String?> openAddItemScreen(BuildContext context, AddItemType type) {

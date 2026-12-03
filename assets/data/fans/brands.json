@@ -44,7 +44,7 @@
   },
   {
     "id": "brand_8",
-    "image": "assets/images/brands/fans/fantech.png",
+    "image": "assets/images/brands/fans/fan-tech.png",
     "name": "Fantech",
     "type": "fan"
   },
@@ -122,19 +122,19 @@
     "type": "fan"
   },
   {
-    "id": "brand_20",
+    "id": "brand_21",
     "image": "assets/images/brands/fans/vents-us.png",
     "name": "Vents-US",
     "type": "fan"
   },
   {
-    "id": "brand_20",
+    "id": "brand_22",
     "image": "assets/images/brands/fans/ventur.png",
     "name": "Ventur",
     "type": "fan"
   },
   {
-    "id": "brand_20",
+    "id": "brand_23",
     "image": "assets/images/brands/fans/vivosun.png",
     "name": "Vivosun",
     "type": "fan",

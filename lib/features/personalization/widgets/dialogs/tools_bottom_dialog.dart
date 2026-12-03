@@ -8,7 +8,7 @@ import '../../../../utils/constants/app_sizes.dart';
 import '../../../utils/widgets/scale_on_tap.dart';
 import '../buttons/close_button_circle.dart';
 
-void showToolsBottomDialog(BuildContext context) {
+void showToolsBottomDialog(BuildContext context, {bool showIncorrectIdentification = false}) {
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
@@ -32,8 +32,25 @@ void showToolsBottomDialog(BuildContext context) {
                   Text("Есть мнения или \nкомментарии?", style: TextStyle(fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.bold), textAlign: TextAlign.center),
                   SizedBox(height: 16),
                   _buildOption(context, icon: Icon(Icons.favorite_border_rounded, size: 26), text: "Мне это нравится"),
-                  _buildOption(context,icon: SvgPicture.asset(AppVectors.error, width: 26, height: 26, colorFilter: ColorFilter.mode(context.isDarkMode ? AppColors.white : AppColors.black, BlendMode.srcIn)), text: "Ошибка в содержании"),
-                  _buildOption(context, icon: Icon(TablerIcons.message, size: 26), text: "Больше рекомендаций"),
+                  if (showIncorrectIdentification)
+                    _buildOption(
+                      context,
+                      icon: SvgPicture.asset(AppVectors.scanClose, width: 26, height: 26, colorFilter: ColorFilter.mode(context.isDarkMode ? AppColors.white : AppColors.black, BlendMode.srcIn)),
+                      text: "Неправильная идентификация",
+                      showArrow: true,
+                    ),
+                  _buildOption(
+                    context,
+                    icon: SvgPicture.asset(AppVectors.error, width: 26, height: 26, colorFilter: ColorFilter.mode(context.isDarkMode ? AppColors.white : AppColors.black, BlendMode.srcIn)),
+                    text: "Ошибка в содержании",
+                    showArrow: true,
+                  ),
+                  _buildOption(
+                    context,
+                    icon: Icon(TablerIcons.message, size: 26),
+                    text: "Больше рекомендаций",
+                    showArrow: true,
+                  ),
                 ],
               ),
             ),
@@ -51,7 +68,7 @@ void showToolsBottomDialog(BuildContext context) {
   );
 }
 
-Widget _buildOption(BuildContext context, {required Widget icon, required String text}) {
+Widget _buildOption(BuildContext context, {required Widget icon, required String text, bool showArrow = false}) {
   return ScaleOnTap(
     onTap: () => Navigator.pop(context),
     child: Container(
@@ -62,7 +79,11 @@ Widget _buildOption(BuildContext context, {required Widget icon, required String
         children: [
           icon,
           const SizedBox(width: 12),
-          Text(text, style: TextStyle(fontSize: AppSizes.fontSizeMd)),
+          Text(text, style: TextStyle(fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400)),
+          const Spacer(),
+          if (showArrow) ...[
+            Icon(Icons.arrow_forward_ios_rounded, size: 18, color: AppColors.borderSecondary),
+          ],
         ],
       ),
     ),

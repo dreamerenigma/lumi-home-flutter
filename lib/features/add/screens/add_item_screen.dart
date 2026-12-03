@@ -4,14 +4,17 @@ import 'package:lumi_home/features/utils/widgets/no_glow_scroll_behavior.dart';
 import '../../../utils/constants/app_colors.dart';
 import '../../../utils/constants/app_sizes.dart';
 import '../../../utils/helpers/db_helper.dart';
-import '../models/add_item_type.dart';
+import '../../../core/enum/add_item_type.dart';
 import '../models/brand_model.dart';
 import '../models/item_model.dart';
 
 class AddItemScreen extends StatefulWidget {
   final AddItemType type;
 
-  const AddItemScreen({super.key, required this.type});
+  const AddItemScreen({
+    super.key,
+    required this.type,
+  });
 
   @override
   State<AddItemScreen> createState() => _AddItemScreenState();
@@ -32,6 +35,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
 
   List<BrandModel> get filteredBrands {
     final query = controller.text.toLowerCase();
+
     if (query.isEmpty) return brands;
     return brands.where((brand) {
       return brand.name.toLowerCase().contains(query);
@@ -53,7 +57,10 @@ class _AddItemScreenState extends State<AddItemScreen> {
 
   Future<void> loadBrands() async {
     final db = await DBHelper.getDatabase();
-    final brandRows = await db.query('brands', where: 'LOWER(type) = ?', whereArgs: [widget.type.name.toLowerCase()]);
+    final type = widget.type.dbType;
+    final brandRows = await db.query('brands', where: 'LOWER(type) = ?', whereArgs: [type], orderBy: 'name ASC');
+
+    if (!mounted) return;
 
     setState(() {
       brands = brandRows.map((b) => BrandModel.fromJson(b)).toList();
@@ -62,7 +69,9 @@ class _AddItemScreenState extends State<AddItemScreen> {
 
   Future<void> loadItems(BrandModel brand) async {
     final db = await DBHelper.getDatabase();
-    final rows = await db.query('items', where: 'brandId = ? AND type = ?', whereArgs: [brand.id, widget.type.name]);
+    final rows = await db.query('items', where: 'brandId = ? AND type = ?', whereArgs: [brand.id, widget.type.dbType]);
+
+    if (!mounted) return;
 
     setState(() {
       items = rows.map((e) => ItemModel.fromJson(e)).toList();
@@ -103,9 +112,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
                   ),
                 ),
                 const SizedBox(width: 16),
-                Expanded(
-                  child: Center(child: Text(widget.type.title, style: TextStyle(fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.w500))),
-                ),
+                Expanded(child: Center(child: Text(widget.type.title, style: TextStyle(fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.w500)))),
                 const SizedBox(width: 44),
               ],
             ),
@@ -160,8 +167,8 @@ class _AddItemScreenState extends State<AddItemScreen> {
               child: ElevatedButton(
                 onPressed: () {},
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: AppColors.primaryDark,
+                  backgroundColor: AppColors.greenColorDark,
+                  foregroundColor: AppColors.black,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
                   side: BorderSide.none,
@@ -263,19 +270,19 @@ class _AddItemScreenState extends State<AddItemScreen> {
       ),
     );
   }
-}
 
-Widget buildImage(String? image, {String? brandImage}) {
-  if (image != null && image.isNotEmpty) {
-    if (image.startsWith('http')) {
-      return Image.network(image, width: 40, height: 40, fit: BoxFit.cover);
+  Widget buildImage(String? image, {String? brandImage}) {
+    if (image != null && image.isNotEmpty) {
+      if (image.startsWith('http')) {
+        return Image.network(image, width: 40, height: 40, fit: BoxFit.cover);
+      }
+      return Image.asset(image, width: 40, height: 40, fit: BoxFit.cover);
     }
-    return Image.asset(image, width: 40, height: 40, fit: BoxFit.cover);
-  }
 
-  if (brandImage != null) {
-    return Image.asset(brandImage, width: 40, height: 40, fit: BoxFit.cover);
-  }
+    if (brandImage != null) {
+      return Image.asset(brandImage, width: 40, height: 40, fit: BoxFit.cover);
+    }
 
-  return Image.asset('assets/images/placeholders/strain.png', width: 40, height: 40);
+    return Image.asset('assets/images/placeholders/strain.png', width: 40, height: 40);
+  }
 }

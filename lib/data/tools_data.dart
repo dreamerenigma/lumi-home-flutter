@@ -30,7 +30,7 @@ class GridCardItem {
 }
 
 final List<GridCardItem> gridItems = [
-  GridCardItem(topText: "Сорники", bottomText: "Управление и ", image: AppVectors.weed, imageSize: 80),
+  GridCardItem(topText: "Сорняки", bottomText: "Управление и ", image: AppVectors.weed, imageSize: 80),
   GridCardItem(topText: "Аллергия", bottomText: "Распознавайте и ", image: AppVectors.virus, imageSize: 70),
   GridCardItem(topText: "Токсичные растения", bottomText: "Опознай и ", image: AppVectors.toxic, imageSize: 70),
   GridCardItem(topText: "Деревья", bottomText: "Распознавайте", image: AppVectors.tree, imageSize: 80),

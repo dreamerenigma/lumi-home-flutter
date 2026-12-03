@@ -1,106 +1,106 @@
 [
   {
     "id": "brand_1",
-    "image": "assets/images/brands/air_conditioner/air-grean.png",
+    "image": "assets/images/brands/air_conditioners/air-grean.png",
     "name": "AirGrean",
     "type": "airConditioner"
   },
   {
     "id": "brand_2",
-    "image": "assets/images/brands/air_conditioner/blue-star.png",
+    "image": "assets/images/brands/air_conditioners/blue-star.png",
     "name": "Blue Star",
     "type": "airConditioner"
   },
   {
     "id": "brand_3",
-    "image": "assets/images/brands/air_conditioner/chunlan.png",
+    "image": "assets/images/brands/air_conditioners/chunlan.png",
     "name": "Chunlan",
     "type": "airConditioner"
   },
   {
     "id": "brand_4",
-    "image": "assets/images/brands/air_conditioner/daikin.png",
+    "image": "assets/images/brands/air_conditioners/daikin.png",
     "name": "Daikin",
     "type": "airConditioner"
   },
   {
     "id": "brand_5",
-    "image": "assets/images/brands/air_conditioner/de-longhi.png",
+    "image": "assets/images/brands/air_conditioners/de-longhi.png",
     "name": "DeLonghi",
     "type": "airConditioner",
     "isPopular": true
   },
   {
     "id": "brand_6",
-    "image": "assets/images/brands/air_conditioner/eco-flow.png",
+    "image": "assets/images/brands/air_conditioners/eco-flow.png",
     "name": "EcoFlow",
     "type": "airConditioner"
   },
   {
     "id": "brand_7",
-    "image": "assets/images/brands/air_conditioner/friedrich.png",
+    "image": "assets/images/brands/air_conditioners/friedrich.png",
     "name": "Friedrich",
     "type": "airConditioner"
   },
   {
     "id": "brand_8",
-    "image": "assets/images/brands/air_conditioner/hitachi.png",
+    "image": "assets/images/brands/air_conditioners/hitachi.png",
     "name": "Hitachi",
     "type": "airConditioner"
   },
   {
     "id": "brand_9",
-    "image": "assets/images/brands/air_conditioner/korona.png",
+    "image": "assets/images/brands/air_conditioners/korona.png",
     "name": "Korona",
     "type": "airConditioner"
   },
   {
     "id": "brand_10",
-    "image": "assets/images/brands/air_conditioner/lg-electronics.png",
+    "image": "assets/images/brands/air_conditioners/lg-electronics.png",
     "name": "LG Electronics",
     "type": "airConditioner",
     "isPopular": true
   },
   {
     "id": "brand_11",
-    "image": "assets/images/brands/air_conditioner/meaco.png",
+    "image": "assets/images/brands/air_conditioners/meaco.png",
     "name": "Meaco",
     "type": "airConditioner"
   },
   {
     "id": "brand_12",
-    "image": "assets/images/brands/air_conditioner/midea.png",
+    "image": "assets/images/brands/air_conditioners/midea.png",
     "name": "Midea",
     "type": "airConditioner"
   },
   {
     "id": "brand_13",
-    "image": "assets/images/brands/air_conditioner/mitsubishi-electric.png",
+    "image": "assets/images/brands/air_conditioners/mitsubishi-electric.png",
     "name": "Mitsubishi Electric",
     "type": "airConditioner"
   },
   {
     "id": "brand_14",
-    "image": "assets/images/brands/air_conditioner/panasonic.png",
+    "image": "assets/images/brands/air_conditioners/panasonic.png",
     "name": "Panasonic",
     "type": "airConditioner"
   },
   {
     "id": "brand_15",
-    "image": "assets/images/brands/air_conditioner/samsung.png",
+    "image": "assets/images/brands/air_conditioners/samsung.png",
     "name": "Samsung",
     "type": "airConditioner",
     "isPopular": true
   },
   {
     "id": "brand_16",
-    "image": "assets/images/brands/air_conditioner/voltas.png",
+    "image": "assets/images/brands/air_conditioners/voltas.png",
     "name": "Voltas",
     "type": "airConditioner"
   },
   {
     "id": "brand_17",
-    "image": "assets/images/brands/air_conditioner/whirlpool.png",
+    "image": "assets/images/brands/air_conditioners/whirlpool.png",
     "name": "Whirlpool",
     "type": "airConditioner"
   }
