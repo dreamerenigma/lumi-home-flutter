@@ -11,12 +11,12 @@ import 'package:lumi_home/utils/constants/app_colors.dart';
 import 'package:lumi_home/utils/devices/device_utility.dart';
 import 'package:lumi_home/utils/platforms/platform_utils.dart';
 import 'package:lumi_home/utils/theme/theme.dart';
-import 'bindings/general_bindings.dart';
-import 'features/personalization/controllers/language_controller.dart';
-import 'features/personalization/controllers/themes_controller.dart';
-import 'features/splash/screens/main_window_screen.dart';
-import 'features/utils/windows/window_util_desktop.dart';
-import 'generated/l10n/l10n.dart';
+import '../bindings/general_bindings.dart';
+import '../features/personalization/controllers/language_controller.dart';
+import '../features/personalization/controllers/themes_controller.dart';
+import '../features/splash/screens/main_window_screen.dart';
+import '../features/utils/windows/window_util_desktop.dart';
+import '../generated/l10n/l10n.dart';
 
 Future<void> initApp() async {
   /// -- Widget Binding

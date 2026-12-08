@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+
+<defs>
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#D2EA55"/>
+    <stop offset=".48" stop-color="#76C94C"/>
+    <stop offset="1" stop-color="#00A95B"/>
+  </linearGradient>
+  <linearGradient id="leaf2" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#B8DD45"/>
+    <stop offset="1" stop-color="#00A85A"/>
+  </linearGradient>
+  <linearGradient id="stem" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#A9D83F"/>
+    <stop offset="1" stop-color="#009B55"/>
+  </linearGradient>
+  <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#B87942"/>
+    <stop offset="1" stop-color="#81502F"/>
+  </linearGradient>
+  <linearGradient id="bulb" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F5E9A0"/>
+    <stop offset=".55" stop-color="#D7C66A"/>
+    <stop offset="1" stop-color="#A98C3D"/>
+  </linearGradient>
+</defs>
+
+<path d="M50 90 C48 71 53 48 58 24" fill="none" stroke="url(#stem)" stroke-width="6" stroke-linecap="round"/>
+<path d="M56 49 C39 32 23 33 15 42 C21 57 38 63 55 55Z" fill="url(#leaf2)"/>
+<path d="M58 37 C64 20 78 14 90 20 C90 35 76 47 58 43Z" fill="url(#leaf)"/>
+<path d="M58 24 L54 17" stroke="#8A5A36" stroke-width="5" stroke-linecap="round"/>
+<path d="M55 17 L62 19" stroke="#D7A36B" stroke-width="3" stroke-linecap="round"/>
+<path d="M50 89 L45 95 M50 89 L56 95" stroke="#A8D64A" stroke-width="2.5" stroke-linecap="round"/>
+<g fill="none" stroke="#E4F6A0" stroke-width="1.5" stroke-linecap="round" opacity=".8">
+<path d="M54 51 Q35 43 20 43"/><path d="M59 37 Q76 25 86 22"/>
+</g>
+</svg>

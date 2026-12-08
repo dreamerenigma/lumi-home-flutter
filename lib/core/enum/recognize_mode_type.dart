@@ -1,0 +1,1 @@
+enum RecognizeMode { recognition, diagnosis }

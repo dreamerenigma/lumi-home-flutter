@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+
+<defs>
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#D2EA55"/>
+    <stop offset=".48" stop-color="#76C94C"/>
+    <stop offset="1" stop-color="#00A95B"/>
+  </linearGradient>
+  <linearGradient id="leaf2" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#B8DD45"/>
+    <stop offset="1" stop-color="#00A85A"/>
+  </linearGradient>
+  <linearGradient id="stem" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#A9D83F"/>
+    <stop offset="1" stop-color="#009B55"/>
+  </linearGradient>
+  <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#B87942"/>
+    <stop offset="1" stop-color="#81502F"/>
+  </linearGradient>
+  <linearGradient id="bulb" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F5E9A0"/>
+    <stop offset=".55" stop-color="#D7C66A"/>
+    <stop offset="1" stop-color="#A98C3D"/>
+  </linearGradient>
+</defs>
+
+<path d="M50 88 C30 77 25 59 33 42 C39 29 61 29 68 42 C77 59 68 78 50 88Z" fill="url(#bulb)" stroke="#A98C3D" stroke-width="1.5"/>
+<path d="M50 85 C47 67 47 48 51 34" fill="none" stroke="#F8F0C5" stroke-width="2" opacity=".8" stroke-linecap="round"/>
+<path d="M49 38 C34 24 36 11 47 5 C59 13 61 27 52 39Z" fill="url(#leaf)"/>
+<path d="M52 39 C57 22 70 16 80 22 C79 35 67 44 52 43Z" fill="url(#leaf2)"/>
+<path d="M49 88 Q44 94 42 98 M51 88 Q57 94 59 98 M50 89 L50 99" fill="none" stroke="#B18D42" stroke-width="2.2" stroke-linecap="round"/>
+<g fill="none" stroke="#E4F6A0" stroke-width="1.5" stroke-linecap="round" opacity=".85">
+<path d="M50 36 Q49 20 48 10"/><path d="M53 39 Q68 27 77 24"/>
+</g>
+</svg>

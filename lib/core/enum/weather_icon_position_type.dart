@@ -1,0 +1,1 @@
+enum WeatherIconPosition { top, inline }

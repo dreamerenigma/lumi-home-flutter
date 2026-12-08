@@ -3,6 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
+    id("com.google.gms.google-services")
     id("org.jetbrains.kotlin.android")
     id("dev.flutter.flutter-gradle-plugin")
 }
@@ -18,6 +19,15 @@ if (localPropertiesFile.exists()) {
 
 val flutterVersionCode = localProperties.getProperty("flutter.versionCode")?.toIntOrNull() ?: 2
 val flutterVersionName = localProperties.getProperty("flutter.versionName") ?: "1.0"
+
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.inputStream().use {
+        keystoreProperties.load(it)
+    }
+}
 
 android {
     namespace = "com.inputstudios.lumi_home"
@@ -44,12 +54,31 @@ android {
         versionName = flutterVersionName
     }
 
+    signingConfigs {
+        create("release") {
+            keyAlias = requireNotNull(keystoreProperties.getProperty("keyAlias"))
+            keyPassword = requireNotNull(keystoreProperties.getProperty("keyPassword"))
+            storeFile = rootProject.file(requireNotNull(keystoreProperties.getProperty("storeFile")))
+            storePassword = requireNotNull(keystoreProperties.getProperty("storePassword"))
+        }
+
+        create("lumiDebug") {
+            keyAlias = requireNotNull(keystoreProperties.getProperty("debugKeyAlias"))
+            keyPassword = requireNotNull(keystoreProperties.getProperty("debugKeyPassword"))
+            storeFile = rootProject.file(requireNotNull(keystoreProperties.getProperty("debugStoreFile")))
+            storePassword = requireNotNull(keystoreProperties.getProperty("debugStorePassword"))
+        }
+    }
+
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
             isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+        debug {
+            signingConfig = signingConfigs.getByName("lumiDebug")
         }
     }
 

@@ -1,5 +1,6 @@
 import 'package:bootstrap_icons/bootstrap_icons.dart';
-import 'package:feather_icons/feather_icons.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:lumi_home/utils/constants/app_vectors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:heroicons/heroicons.dart';
@@ -9,10 +10,10 @@ import 'package:lumi_home/utils/constants/app_colors.dart';
 import 'package:lumi_home/utils/helpers/helper_functions.dart';
 import 'package:lumi_home/utils/platforms/platform_utils.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
-import 'common/widgets/shimmers/shimmer.dart';
-import 'features/personalization/controllers/user_controller.dart';
-import 'generated/l10n/l10n.dart';
-import 'providers/navigation_controller.dart';
+import '../shimmers/shimmer.dart';
+import '../../../features/personalization/controllers/user_controller.dart';
+import '../../../generated/l10n/l10n.dart';
+import '../../../providers/navigation_controller.dart';
 
 class NavItemData {
   final Widget icon;
@@ -112,9 +113,9 @@ Widget _buildFloatingNavBar(BuildContext context) {
 
   final items = [
     NavItemData(icon: const HeroIcon(HeroIcons.home), activeIcon: const Icon(Icons.home), label: 'Главная'),
-    NavItemData(icon: const Icon(BootstrapIcons.journal, size: 20), activeIcon: const Icon(BootstrapIcons.journal_text, size: 20), label: S.of(context).journal),
-    NavItemData(icon: const Icon(FeatherIcons.plus), activeIcon: const Icon(FeatherIcons.plus), label: S.of(context).add),
-    NavItemData(icon: Icon(PhosphorIcons.plant(PhosphorIconsStyle.regular)), activeIcon: Icon(PhosphorIcons.plant(PhosphorIconsStyle.fill)), label: S.of(context).plant),
+    NavItemData(icon: const Icon(BootstrapIcons.journal, size: 20), activeIcon: const Icon(BootstrapIcons.journal_text, size: 20), label: S.of(context).journals),
+    NavItemData(icon: SvgPicture.asset(AppVectors.diagnosisOutline), activeIcon: SvgPicture.asset(AppVectors.diagnosisFilled), label: 'Диагноз'),
+    NavItemData(icon: Icon(PhosphorIcons.plant(PhosphorIconsStyle.regular)), activeIcon: Icon(PhosphorIcons.plant(PhosphorIconsStyle.fill)), label: S.of(context).plants),
     NavItemData(
       icon: Obx(() {
         final userController = Get.find<UserController>();
