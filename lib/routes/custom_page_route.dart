@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../features/home/widgets/windows_app_shell.dart';
+import '../features/home/widgets/bars/app_bars/windows_app_shell.dart';
 
 PageRouteBuilder<T> createPageRoute<T>(Widget page) {
   return PageRouteBuilder<T>(

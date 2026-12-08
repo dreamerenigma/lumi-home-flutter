@@ -62,6 +62,9 @@ class AppImages {
   static const String euphorbiaPulcherrima = "assets/images/plants/euphorbia_pulcherrima.png";
   static const String chrysanthemumMorifolium = "assets/images/plants/chrysanthemum_morifolium.png";
 
+  /// -- Placeholders
+  static const String strain = "assets/images/placeholders/strain.png";
+
   /// -- OnBoarding Texts
-  static const String noInternetConnection = "assets/images/on_boarding_images/sammy-line-no-connection.gif";
+  static const String noInternetConnection = "assets/animations/sammy-line-no-connection.gif";
 }

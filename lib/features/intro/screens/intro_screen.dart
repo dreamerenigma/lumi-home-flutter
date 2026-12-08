@@ -29,6 +29,14 @@ class _IntroScreenState extends State<IntroScreen> {
     }
   }
 
+  void previous() {
+    if (index > 0) {
+      setState(() {
+        index--;
+      });
+    }
+  }
+
   Future<void> finish() async {
     final storage = LocalStorage.instance();
 
@@ -39,12 +47,26 @@ class _IntroScreenState extends State<IntroScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 400),
-        transitionBuilder: (child, animation) {
-          return FadeTransition(opacity: animation, child: child);
+      body: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onHorizontalDragEnd: (details) {
+          final velocity = details.primaryVelocity ?? 0;
+
+          if (velocity < -300) {
+            next();
+          }
+
+          else if (velocity > 300) {
+            previous();
+          }
         },
-        child: KeyedSubtree(key: ValueKey(index), child: _buildPage()),
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 400),
+          transitionBuilder: (child, animation) {
+            return FadeTransition(opacity: animation, child: child);
+          },
+          child: KeyedSubtree(key: ValueKey(index), child: _buildPage()),
+        ),
       ),
     );
   }
@@ -178,28 +200,12 @@ class _IntroScreenState extends State<IntroScreen> {
                       borderRadius: BorderRadius.circular(30),
                       splashColor: context.isDarkMode ? AppColors.softNight : AppColors.grey,
                       highlightColor: context.isDarkMode ? AppColors.softNight : AppColors.grey,
-                      onTap: () {
-                        if (index > 0) {
-                          setState(() {
-                            index--;
-                          });
-                        }
-                      },
+                      onTap: previous,
                       child: Container(
                         width: 42,
                         height: 42,
                         decoration: BoxDecoration(color: AppColors.black.withAlpha((0.5 * 255).toInt()), shape: BoxShape.circle),
-                        child: IconButton(
-                          icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
-                          color: AppColors.white,
-                          onPressed: () {
-                            if (index > 0) {
-                              setState(() {
-                                index--;
-                              });
-                            }
-                          },
-                        ),
+                        child: Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: AppColors.white),
                       ),
                     ),
                   ),
@@ -212,9 +218,9 @@ class _IntroScreenState extends State<IntroScreen> {
                         splashColor: AppColors.white.withAlpha((0.2 * 255).toInt()),
                         highlightColor: AppColors.white.withAlpha((0.2 * 255).toInt()),
                         onTap: next,
-                        child: const Padding(
+                        child: Padding(
                           padding: EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                          child: Text("Далее", style: TextStyle(fontWeight: FontWeight.w500, color: AppColors.white)),
+                          child: Text("Далее", style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w500)),
                         ),
                       ),
                     ),
@@ -229,7 +235,7 @@ class _IntroScreenState extends State<IntroScreen> {
               child: AnimatedSlide(
                 duration: const Duration(milliseconds: 600),
                 offset: Offset(0, 0),
-                child: Text("Контролируй свой умный дом", style: TextStyle(fontSize: AppSizes.fontSizeXl, color: AppColors.white)),
+                child: Text("Контролируй свой умный дом", style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeXl, fontWeight: FontWeight.w500)),
               ),
             ),
             const SizedBox(height: 60),
@@ -260,28 +266,12 @@ class _IntroScreenState extends State<IntroScreen> {
                       borderRadius: BorderRadius.circular(30),
                       splashColor: context.isDarkMode ? AppColors.softNight : AppColors.grey,
                       highlightColor: context.isDarkMode ? AppColors.softNight : AppColors.grey,
-                      onTap: () {
-                        if (index > 0) {
-                          setState(() {
-                            index--;
-                          });
-                        }
-                      },
+                      onTap: previous,
                       child: Container(
                         width: 42,
                         height: 42,
                         decoration: BoxDecoration(color: AppColors.black.withAlpha((0.5 * 255).toInt()), shape: BoxShape.circle),
-                        child: IconButton(
-                          icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
-                          color: AppColors.white,
-                          onPressed: () {
-                            if (index > 0) {
-                              setState(() {
-                                index--;
-                              });
-                            }
-                          },
-                        ),
+                        child: const Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: AppColors.white),
                       ),
                     ),
                   ),
@@ -294,9 +284,9 @@ class _IntroScreenState extends State<IntroScreen> {
                         splashColor: AppColors.white.withAlpha((0.2 * 255).toInt()),
                         highlightColor: AppColors.white.withAlpha((0.2 * 255).toInt()),
                         onTap: next,
-                        child: const Padding(
+                        child: Padding(
                           padding: EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                          child: Text("Начать", style: TextStyle(fontWeight: FontWeight.w500, color: AppColors.white)),
+                          child: Text("Начать", style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w500)),
                         ),
                       ),
                     ),
@@ -311,7 +301,7 @@ class _IntroScreenState extends State<IntroScreen> {
               child: AnimatedSlide(
                 duration: const Duration(milliseconds: 600),
                 offset: Offset(0, 0),
-                child: Text("Автоматизация и комфорт", style: TextStyle(fontSize: AppSizes.fontSizeXl, color: AppColors.white)),
+                child: Text("Автоматизация и комфорт", style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeXl, fontWeight: FontWeight.w500)),
               ),
             ),
             const SizedBox(height: 60),

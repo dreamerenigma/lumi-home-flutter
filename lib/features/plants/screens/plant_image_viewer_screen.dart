@@ -1,4 +1,4 @@
-import 'package:lumi_home/features/utils/widgets/no_glow_scroll_behavior.dart';
+import 'package:lumi_home/features/utils/widgets/scrolls/no_glow_scroll_behavior.dart';
 import 'package:lumi_home/utils/constants/app_colors.dart';
 import 'package:lumi_home/utils/constants/app_sizes.dart';
 import 'package:material_ui/material_ui.dart';

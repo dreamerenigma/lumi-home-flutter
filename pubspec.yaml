@@ -1,7 +1,7 @@
 name: lumi_home
 description: "A new Flutter project."
 publish_to: 'none'
-version: 1.0.2+1
+version: 1.0.4+485
 repository: https://github.com/dreamerenigma/lumi-home
 
 environment:
@@ -40,12 +40,15 @@ dependencies:
   camera_windows: ^0.3.1
   win32: ^6.4.0
   ffi: ^2.2.0
-  shared_preferences: ^2.5.4
+  shared_preferences: ^2.5.6
   flutter_web_auth_2: ^5.0.1
   sqflite: ^2.4.6
   android_intent_plus: ^6.1.0
   app_settings: ^9.0.1
   share_plus: ^13.3.1
+  photo_manager: ^3.12.0
+  geolocator: ^14.0.1
+  geocoding: ^5.0.1
 
   # Icons
   iconsax: ^0.0.8
@@ -70,6 +73,9 @@ dependencies:
 
   # Firebase
   google_sign_in: ^7.2.0
+  firebase_core: ^5.2.0
+  firebase_auth: ^7.1.0
+  cloud_firestore: ^7.2.0
 
 dependency_overrides:
   get:
@@ -101,6 +107,7 @@ flutter:
 
   #-------------------- LOCAL ASSETS --------------------#
   assets:
+    - assets/animations/
     - assets/data/air_conditioners/
     - assets/data/co2/
     - assets/data/controllers/
@@ -124,6 +131,7 @@ flutter:
     - assets/images/brands/strains/
     - assets/images/brands/substrates/
     - assets/images/brands/tents/
+    - assets/images/placeholders/
     - assets/images/plants/
     - assets/sounds/
     - assets/vectors/

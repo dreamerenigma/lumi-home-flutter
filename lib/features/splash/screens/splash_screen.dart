@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import '../../../../utils/constants/app_images.dart';
 import '../../../generated/l10n/l10n.dart';
-import '../../../navigation_menu.dart';
+import '../../../common/widgets/navigations/navigation_menu.dart';
 import '../../../routes/routes.dart';
 import '../../../utils/constants/app_colors.dart';
 import '../../../utils/constants/app_sizes.dart';

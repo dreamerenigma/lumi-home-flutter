@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:lumi_home/features/utils/widgets/scrolls/no_glow_scroll_behavior.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import '../../../generated/l10n/l10n.dart';
@@ -10,7 +11,6 @@ import '../../../utils/popups/dialogs.dart';
 import '../../personalization/screens/help/help_center_screen.dart';
 import '../../personalization/screens/help/support/support_screen.dart';
 import '../../personalization/widgets/dialogs/light_dialog.dart';
-import '../../utils/widgets/no_glow_scroll_behavior.dart';
 
 class ProblemDetectedScreen extends StatefulWidget {
   const ProblemDetectedScreen({super.key});

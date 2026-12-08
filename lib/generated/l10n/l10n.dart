@@ -1,6 +1,7 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -70,8 +71,8 @@ class S {
   }
 
   /// `Journal`
-  String get journal {
-    return Intl.message('Journal', name: 'journal', desc: '', args: []);
+  String get journals {
+    return Intl.message('Journal', name: 'journals', desc: '', args: []);
   }
 
   /// `Add`
@@ -80,8 +81,8 @@ class S {
   }
 
   /// `Plant`
-  String get plant {
-    return Intl.message('Plant', name: 'plant', desc: '', args: []);
+  String get plants {
+    return Intl.message('Plant', name: 'plants', desc: '', args: []);
   }
 
   /// `Profile`

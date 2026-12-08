@@ -8,6 +8,10 @@ list(APPEND FLUTTER_PLUGIN_LIST
   desktop_webview_window
   emoji_picker_flutter
   file_selector_windows
+  firebase_core
+  cloud_firestore
+  firebase_auth
+  geolocator_windows
   permission_handler_windows
   url_launcher_windows
   share_plus

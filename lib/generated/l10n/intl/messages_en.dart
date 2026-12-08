@@ -67,7 +67,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Invalid phone number format (10 digits required).",
     ),
     "italianLanguage": MessageLookupByLibrary.simpleMessage("Italian"),
-    "journal": MessageLookupByLibrary.simpleMessage("Journal"),
+    "journals": MessageLookupByLibrary.simpleMessage("Journal"),
     "languages": MessageLookupByLibrary.simpleMessage("Languages"),
     "light": MessageLookupByLibrary.simpleMessage("Light"),
     "lightNotify": MessageLookupByLibrary.simpleMessage("Light"),
@@ -108,7 +108,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "phoneNumberIsRequired": MessageLookupByLibrary.simpleMessage(
       "Phone number is required.",
     ),
-    "plant": MessageLookupByLibrary.simpleMessage("Plant"),
+    "plants": MessageLookupByLibrary.simpleMessage("Plant"),
     "portugueseLanguage": MessageLookupByLibrary.simpleMessage("Portuguese"),
     "problemDetected": MessageLookupByLibrary.simpleMessage("Problem detected"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),

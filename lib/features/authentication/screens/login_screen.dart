@@ -1,10 +1,12 @@
+import 'dart:developer';
+import 'package:lumi_home/core/services/authentication/user_firestore_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart';
 import 'package:get/get.dart';
 import 'package:lumi_home/features/authentication/screens/sign_in_screen.dart';
 import 'package:lumi_home/features/authentication/screens/sign_up_screen.dart';
 import '../../../api/apis.dart';
-import '../../../navigation_menu.dart';
+import '../../../common/widgets/navigations/navigation_menu.dart';
 import '../../../utils/constants/app_colors.dart';
 import '../../../utils/constants/app_images.dart';
 import '../../../utils/constants/app_sizes.dart';
@@ -40,17 +42,26 @@ class LoginScreen extends StatelessWidget {
               ElevatedButton.icon(
                 onPressed: () async {
                   final user = await APIs.signInWithGoogle();
-                  if (user != null) {
-                    final userController = Get.find<UserController>();
-                    userController.setUser(user);
 
-                    await DBHelper.insertUser(user);
-
-                    Get.offAll(() => const NavigationMenu());
-                    Get.snackbar('Успех', 'Привет, ${user.name}!');
-                  } else {
+                  if (user == null) {
                     Get.snackbar('Ошибка', 'Не удалось войти через Google');
+                    return;
                   }
+
+                  final userController = Get.find<UserController>();
+
+                  userController.setUser(user);
+
+                  await DBHelper.insertUser(user);
+
+                  try {
+                    await UserFirestoreService().syncUser(user);
+                  } catch (e, s) {
+                    log('Profile sync error: $e', stackTrace: s);
+                  }
+
+                  Get.offAll(() => const NavigationMenu());
+                  Get.snackbar('Успех', 'Привет, ${user.name}!');
                 },
                 icon: Image.asset(AppImages.googleLogo, color: AppColors.white, width: 28, height: 28),
                 label: const Text("Продолжить через Google", style: TextStyle(color: AppColors.white, fontWeight: FontWeight.w400)),

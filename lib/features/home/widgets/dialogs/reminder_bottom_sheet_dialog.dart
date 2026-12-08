@@ -1,6 +1,6 @@
-import 'package:lumi_home/features/utils/widgets/buttons/custom_radio_button.dart';
+import 'package:lumi_home/common/widgets/buttons/custom_radio_button.dart';
+import 'package:lumi_home/common/widgets/dividers/custom_divider.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:lumi_home/features/utils/widgets/dividers/custom_divider.dart';
 import 'package:lumi_home/utils/constants/app_colors.dart';
 import 'package:lumi_home/utils/constants/app_sizes.dart';
 

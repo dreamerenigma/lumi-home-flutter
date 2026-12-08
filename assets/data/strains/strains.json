@@ -31,7 +31,7 @@
     "image": "assets/images/brands/strains/barney-s-farm.png",
     "brandName": "Barney's Farm",
     "items": [
-      { "id": "strain_1", "name": "8 Ball Kush", "image": "...", "isPopular": true},
+      { "id": "strain_1", "name": "8 Ball Kush", "isPopular": true},
       { "id": "strain_2", "name": "Acapulco Gold"},
       { "id": "strain_3", "name": "Afgan Hash Plant Regular"},
       { "id": "strain_4", "name": "Amnesia Haze Auto"},

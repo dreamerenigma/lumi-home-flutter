@@ -1,11 +1,11 @@
-class JournalMention {
+class JournalMentionModel {
   final String userId;
   final String displayName;
   final String username;
   final int start;
   final int end;
 
-  const JournalMention({
+  const JournalMentionModel({
     required this.userId,
     required this.displayName,
     required this.username,
@@ -13,8 +13,8 @@ class JournalMention {
     required this.end,
   });
 
-  factory JournalMention.fromMap(Map<String, dynamic> data) {
-    return JournalMention(
+  factory JournalMentionModel.fromMap(Map<String, dynamic> data) {
+    return JournalMentionModel(
       userId: data['userId']?.toString() ?? '',
       displayName: data['displayName']?.toString() ?? '',
       username: data['username']?.toString() ?? '',

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -11,29 +12,48 @@ import '../config.dart';
 import '../features/personalization/models/user_model.dart';
 
 class APIs {
-  APIs._();
-
   ///******************* User Related APIs *******************
   /// ----------- Google Sign-In Mobile / Web ------------
   static Future<UserModel?> signInWithGoogle() async {
     try {
       final signIn = GoogleSignIn.instance;
-      await signIn.initialize(serverClientId: Config.googleClientId);
-      GoogleSignInAccount? user = await signIn.attemptLightweightAuthentication();
-      user ??= await signIn.authenticate();
 
-      return UserModel(
-        id: user.id,
-        email: user.email,
-        name: user.displayName ?? '',
-        profilePicture: user.photoUrl ?? '',
-      );
-    } on GoogleSignInException catch (e) {
+      await signIn.initialize(serverClientId: Config.googleClientId);
+
+      GoogleSignInAccount? googleUser = await signIn.attemptLightweightAuthentication();
+
+      googleUser ??= await signIn.authenticate();
+
+      final googleAuth = googleUser.authentication;
+      final idToken = googleAuth.idToken;
+
+      if (idToken == null) {
+        log('Google ID token is null');
+        return null;
+      }
+
+      final credential = GoogleAuthProvider.credential(idToken: idToken);
+      final userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
+      final firebaseUser = userCredential.user;
+
+      if (firebaseUser == null) {
+        log('Firebase user is null');
+        return null;
+      }
+
+      return UserModel(id: firebaseUser.uid, email: firebaseUser.email ?? '', name: firebaseUser.displayName ?? '', profilePicture: firebaseUser.photoURL ?? '');
+    } on GoogleSignInException catch (e, s) {
       if (e.code == GoogleSignInExceptionCode.canceled) {
         return null;
       }
+
+      log('Google Sign-In Error: $e', stackTrace: s);
       return null;
-    } catch (e) {
+    } on FirebaseAuthException catch (e, s) {
+      log('Firebase Auth Error: ${e.code} — ${e.message}', stackTrace: s);
+      return null;
+    } catch (e, s) {
+      log('Sign-In Error: $e', stackTrace: s);
       return null;
     }
   }
@@ -92,12 +112,7 @@ class APIs {
 
       final userData = json.decode(userInfoResp.body);
 
-      return UserModel(
-        id: userData['sub'] ?? '',
-        email: userData['email'] ?? '',
-        name: userData['name'] ?? '',
-        profilePicture: userData['picture'] ?? '',
-      );
+      return UserModel(id: userData['sub'] ?? '', email: userData['email'] ?? '', name: userData['name'] ?? '', profilePicture: userData['picture'] ?? '');
     } catch (e, s) {
       log('Google Sign-In Desktop Error: $e', stackTrace: s);
       return null;
@@ -107,7 +122,10 @@ class APIs {
   /// ----------- Выход из Google-аккаунта -----------
   static Future<void> signOutGoogle() async {
     final GoogleSignIn googleSignIn = GoogleSignIn.instance;
+
     await googleSignIn.signOut();
+    await FirebaseAuth.instance.signOut();
+    await GoogleSignIn.instance.signOut();
   }
 
   /// ----------- Очистка кэша приложения -----------

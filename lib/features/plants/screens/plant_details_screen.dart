@@ -1,5 +1,6 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
+import 'package:lumi_home/common/widgets/dividers/custom_divider.dart';
 import 'package:lumi_home/common/widgets/switches/custom_switch.dart';
 import 'package:lumi_home/core/enum/plant_timeline_event_type.dart';
 import 'package:lumi_home/features/personalization/widgets/dialogs/tools_bottom_dialog.dart';
@@ -11,9 +12,8 @@ import 'package:lumi_home/features/plants/widgets/bars/plant_details_bottom_bar.
 import 'package:lumi_home/features/plants/widgets/buttons/scale_on_tap_button.dart';
 import 'package:lumi_home/features/plants/widgets/dialogs/plant_info_bottom_sheet_dialog.dart';
 import 'package:lumi_home/features/plants/widgets/popups/plant_popup_menu.dart';
-import 'package:lumi_home/features/utils/widgets/dividers/custom_divider.dart';
-import 'package:lumi_home/features/utils/widgets/footers/logo_divider.dart';
-import 'package:lumi_home/features/utils/widgets/no_glow_scroll_behavior.dart';
+import 'package:lumi_home/features/utils/widgets/dividers/logo_divider.dart';
+import 'package:lumi_home/features/utils/widgets/scrolls/no_glow_scroll_behavior.dart';
 import 'package:lumi_home/utils/constants/app_colors.dart';
 import 'package:lumi_home/utils/constants/app_sizes.dart';
 import 'package:lumi_home/utils/constants/app_vectors.dart';

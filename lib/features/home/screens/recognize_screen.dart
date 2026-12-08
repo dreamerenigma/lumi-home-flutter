@@ -1,13 +1,22 @@
+import 'dart:developer';
+
 import 'package:camera/camera.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:lumi_home/core/enum/recognize_mode_type.dart';
+import 'package:lumi_home/features/home/widgets/clippers/zoom_track_clipper.dart';
 import 'package:lumi_home/features/home/widgets/painters/focus_corner_painter.dart';
 import 'package:lumi_home/utils/constants/app_sizes.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lumi_home/utils/constants/app_colors.dart';
 
 class RecognizeScreen extends StatefulWidget {
-  const RecognizeScreen({super.key});
+  final RecognizeModeType mode;
+
+  const RecognizeScreen({
+    super.key,
+    this.mode = RecognizeModeType.recognition,
+  });
 
   @override
   State<RecognizeScreen> createState() => _RecognizeScreenState();
@@ -15,11 +24,25 @@ class RecognizeScreen extends StatefulWidget {
 
 class _RecognizeScreenState extends State<RecognizeScreen> {
   CameraController? cameraController;
+  bool isZooming = false;
   bool isFlashOn = false;
   bool is360Mode = false;
   bool isFrontCamera = false;
   bool isCameraInitialized = false;
+  double minZoomLevel = 1.0;
+  double maxZoomLevel = 1.0;
+  double currentZoomLevel = 1.0;
+  double scaleStartZoom = 1.0;
   List<CameraDescription> cameras = [];
+
+  double get zoomProgress {
+    if (maxZoomLevel <= minZoomLevel) return 0.0;
+
+    return ((currentZoomLevel - minZoomLevel) / (maxZoomLevel - minZoomLevel)).clamp(0.0, 1.0);
+  }
+
+  bool get isDiagnosisMode => widget.mode == RecognizeModeType.diagnosis;
+  bool get showReadyLabel => isDiagnosisMode || is360Mode;
 
   @override
   void initState() {
@@ -57,7 +80,19 @@ class _RecognizeScreenState extends State<RecognizeScreen> {
 
       if (!mounted || cameraController != newController) return;
 
+      final minZoom = await newController.getMinZoomLevel();
+      final maxZoom = await newController.getMaxZoomLevel();
+
+      if (!mounted || cameraController != newController) return;
+
+      await newController.setZoomLevel(minZoom);
+
+      if (!mounted || cameraController != newController) return;
+
       setState(() {
+        minZoomLevel = minZoom;
+        maxZoomLevel = maxZoom;
+        currentZoomLevel = minZoom;
         isCameraInitialized = true;
         isFrontCamera = camera.lensDirection == CameraLensDirection.front;
       });
@@ -132,6 +167,44 @@ class _RecognizeScreenState extends State<RecognizeScreen> {
     }
   }
 
+  Future<void> _setZoom(double value) async {
+    final controller = cameraController;
+
+    if (controller == null || !controller.value.isInitialized || isZooming) {
+      return;
+    }
+
+    final zoom = value.clamp(minZoomLevel, maxZoomLevel).toDouble();
+
+    if ((zoom - currentZoomLevel).abs() < 0.01) return;
+
+    setState(() {
+      currentZoomLevel = zoom;
+    });
+
+    isZooming = true;
+
+    try {
+      await controller.setZoomLevel(zoom);
+    } catch (e) {
+      log('Zoom error: $e');
+    } finally {
+      isZooming = false;
+    }
+  }
+
+  void _onScaleStart(ScaleStartDetails details) {
+    scaleStartZoom = currentZoomLevel;
+  }
+
+  void _onScaleUpdate(ScaleUpdateDetails details) {
+    if (details.pointerCount < 2) return;
+
+    final newZoom = scaleStartZoom * details.scale;
+
+    _setZoom(newZoom);
+  }
+
   void _showHelp() {
     showDialog(
       context: context,
@@ -166,8 +239,9 @@ class _RecognizeScreenState extends State<RecognizeScreen> {
           children: [
             Positioned.fill(
               child: isCameraInitialized && cameraController != null
-                ? CameraPreview(cameraController!)
-                : const Center(child: CircularProgressIndicator(color: AppColors.white)),
+                ? GestureDetector(onScaleStart: _onScaleStart, onScaleUpdate: _onScaleUpdate, child: CameraPreview(cameraController!))
+                : const Center(child: CircularProgressIndicator(color: AppColors.white, strokeWidth: 2),
+              ),
             ),
             Positioned(top: MediaQuery.of(context).padding.top, left: 0, right: 0, child: _buildHeader()),
             Positioned.fill(
@@ -183,7 +257,11 @@ class _RecognizeScreenState extends State<RecognizeScreen> {
                     },
                     child: _buildFocusGuide(
                       key: ValueKey(is360Mode),
-                      text: is360Mode ? 'Сфотографируйте растение целиком с фронтальной стороны' : 'Убедитесь, что растение находится в центре кадра',
+                      text: isDiagnosisMode
+                        ? 'Сделайте фото растения в полный рост'
+                        : is360Mode
+                          ? 'Сфотографируйте растение целиком с фронтальной стороны'
+                          : 'Убедитесь, что растение находится в центре кадра',
                     ),
                   ),
                   const Spacer(),
@@ -206,6 +284,15 @@ class _RecognizeScreenState extends State<RecognizeScreen> {
                   },
                   child: is360Mode ? _build360Frames() : const SizedBox.shrink(),
                 ),
+              ),
+            ),
+            Positioned(
+              right: 6,
+              bottom: 250,
+              child: AnimatedOpacity(
+                opacity: isCameraInitialized && maxZoomLevel > minZoomLevel ? 1.0 : 0.0,
+                duration: const Duration(milliseconds: 250),
+                child: _buildZoomSlider(),
               ),
             ),
           ],
@@ -238,7 +325,7 @@ class _RecognizeScreenState extends State<RecognizeScreen> {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(30),
-        child: SizedBox(width: 42, height: 42, child: Icon(icon, color: AppColors.white, size: 25)),
+        child: SizedBox(width: 42, height: 42, child: Icon(icon, size: 25, color: AppColors.white)),
       ),
     );
   }
@@ -295,29 +382,30 @@ class _RecognizeScreenState extends State<RecognizeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                _buildModeButton(
-                  title: 'Распознать',
-                  isSelected: !is360Mode,
-                  onTap: () {
-                    setState(() {
-                      is360Mode = false;
-                    });
-                  },
-                ),
-                const SizedBox(width: 22),
-                _buildModeButton(
-                  title: 'Определить 360',
-                  isSelected: is360Mode,
-                  onTap: () {
-                    setState(() {
-                      is360Mode = true;
-                    });
-                  },
-                ),
-              ],
-            ),
+            if (!isDiagnosisMode)
+              Row(
+                children: [
+                  _buildModeButton(
+                    title: 'Распознать',
+                    isSelected: !is360Mode,
+                    onTap: () {
+                      setState(() {
+                        is360Mode = false;
+                      });
+                    },
+                  ),
+                  const SizedBox(width: 22),
+                  _buildModeButton(
+                    title: 'Определить 360',
+                    isSelected: is360Mode,
+                    onTap: () {
+                      setState(() {
+                        is360Mode = true;
+                      });
+                    },
+                  ),
+                ],
+              ),
             const Spacer(),
             SizedBox(
               height: 80,
@@ -332,10 +420,10 @@ class _RecognizeScreenState extends State<RecognizeScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 24),
+                  const SizedBox(width: 25),
                   _buildCaptureButton(),
-                  const SizedBox(width: 24),
-                  Expanded(child: Align(alignment: Alignment.centerLeft, child: is360Mode ? _buildReadyLabel() : const SizedBox(width: 90))),
+                  const SizedBox(width: 25),
+                  Expanded(child: Align(alignment: Alignment.centerLeft, child: showReadyLabel ? _buildReadyLabel() : const SizedBox(width: 90))),
                 ],
               ),
             ),
@@ -373,7 +461,13 @@ class _RecognizeScreenState extends State<RecognizeScreen> {
         width: 80,
         height: 80,
         padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: AppColors.blueGreen, width: 3)),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(color: AppColors.blueGreen, width: 3),
+          boxShadow: [
+            BoxShadow(color: AppColors.blueGreen.withAlpha(90), blurRadius: 12, spreadRadius: 0.5, offset: const Offset(0, 12)),
+          ],
+        ),
         child: Container(decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.blueGreen)),
       ),
     );
@@ -396,6 +490,72 @@ class _RecognizeScreenState extends State<RecognizeScreen> {
         margin: EdgeInsets.only(right: index == 2 ? 0 : 12),
         decoration: BoxDecoration(color: AppColors.black.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.grey, width: 1)),
       )),
+    );
+  }
+
+  Widget _buildZoomSlider() {
+    const sliderHeight = 130.0;
+    const trackHeight = 100.0;
+    const trackWidth = 13.0;
+    const thumbSize = 23.0;
+
+    return SizedBox(
+      width: 48,
+      height: sliderHeight,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final progress = zoomProgress;
+          final thumbCenterY = 12 + (1 - progress) * trackHeight;
+          final thumbTop = thumbCenterY - thumbSize / 2;
+
+          return GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onVerticalDragStart: (details) {
+              final progress = (1 - ((details.localPosition.dy - 12) / trackHeight)).clamp(0.0, 1.0);
+
+              _setZoom(minZoomLevel + (maxZoomLevel - minZoomLevel) * progress);
+            },
+            onVerticalDragUpdate: (details) {
+              final progress = (1 - ((details.localPosition.dy - 12) / trackHeight)).clamp(0.0, 1.0);
+
+              _setZoom(minZoomLevel + (maxZoomLevel - minZoomLevel) * progress);
+            },
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Positioned(
+                  top: 12,
+                  child: ClipPath(
+                    clipper: ZoomTrackClipper(),
+                    child: Container(width: trackWidth, height: trackHeight, color: AppColors.white.withAlpha(70)),
+                  ),
+                ),
+                Positioned(
+                  bottom: 12,
+                  child: ClipPath(
+                    clipper: ZoomTrackClipper(),
+                    child: Container(width: trackWidth, height: progress * trackHeight, color: AppColors.blueGreen),
+                  ),
+                ),
+                Positioned(
+                  top: thumbTop,
+                  child: Container(
+                    width: thumbSize,
+                    height: thumbSize,
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(color: AppColors.black.withAlpha(70), blurRadius: 8, spreadRadius: 1),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }

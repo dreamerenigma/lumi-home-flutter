@@ -67,7 +67,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Неверный формат номера телефона (требуется 10 цифр).",
     ),
     "italianLanguage": MessageLookupByLibrary.simpleMessage("Итальянский"),
-    "journal": MessageLookupByLibrary.simpleMessage("Дневник"),
+    "journals": MessageLookupByLibrary.simpleMessage("Дневники"),
     "languages": MessageLookupByLibrary.simpleMessage("Язык"),
     "light": MessageLookupByLibrary.simpleMessage("Светлая"),
     "lightNotify": MessageLookupByLibrary.simpleMessage("Свет"),
@@ -108,7 +108,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "phoneNumberIsRequired": MessageLookupByLibrary.simpleMessage(
       "Требуется номер телефона",
     ),
-    "plant": MessageLookupByLibrary.simpleMessage("Растения"),
+    "plants": MessageLookupByLibrary.simpleMessage("Растения"),
     "portugueseLanguage": MessageLookupByLibrary.simpleMessage("Португальский"),
     "problemDetected": MessageLookupByLibrary.simpleMessage(
       "Обнаружена проблема",

@@ -4,7 +4,7 @@ import 'package:get/get_utils/src/extensions/context_extensions.dart';
 import 'package:lumi_home/utils/constants/app_sizes.dart';
 import '../../../../data/tools_data.dart';
 import '../../../../utils/constants/app_colors.dart';
-import '../../../utils/widgets/scale_on_tap.dart';
+import '../../../../common/widgets/animations/scale_on_tap.dart';
 
 class GridCardWidget extends StatelessWidget {
   final GridCardItem item;

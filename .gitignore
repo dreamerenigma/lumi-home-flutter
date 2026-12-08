@@ -84,3 +84,6 @@ firebase_cpp_sdk_windows_*.zip
 ChatifySetup.exe
 *.zip
 *.exe
+
+android/key.properties
+android/app/keystore/

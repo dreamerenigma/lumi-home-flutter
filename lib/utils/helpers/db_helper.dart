@@ -113,12 +113,13 @@ class DBHelper {
   }
 
   /// ----------- Items DB -----------
-  static Future<void> insertItem(ItemModel item, String type) async {
+  static Future<void> insertItem(ItemModel item, String type, {String? idPrefix}) async {
     final db = await getDatabase();
+
     await db.insert(
       'items',
       {
-        'id': '${type}_${item.brandId}_${item.id}'.toLowerCase(),
+        'id': '${idPrefix ?? type}_${item.brandId}_${item.id}'.toLowerCase(),
         'name': item.name,
         'image': item.image,
         'brandId': item.brandId,

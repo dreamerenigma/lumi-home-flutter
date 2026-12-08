@@ -62,6 +62,7 @@ class TitleInputState extends State<TitleInput> {
               onChanged: (value) {
                 validate(value);
               },
+              textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(
                 filled: true,
                 fillColor: AppColors.blackGrey,
@@ -85,13 +86,13 @@ class TitleInputState extends State<TitleInput> {
                     )
                   : null,
               ),
-              style: TextStyle(color: context.isDarkMode ? AppColors.white : AppColors.black, fontSize: AppSizes.fontSizeMd),
+              style: TextStyle(color: context.isDarkMode ? AppColors.white : AppColors.black, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
             ),
           ),
         ),
         if (isError) ...[
           const SizedBox(height: 6),
-          Text(errorText!, style: TextStyle(color: AppColors.red, fontSize: AppSizes.fontSizeSm)),
+          Text(errorText!, style: TextStyle(color: AppColors.red, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w400)),
         ],
       ],
     );

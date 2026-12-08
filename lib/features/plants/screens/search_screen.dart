@@ -3,7 +3,7 @@ import 'package:lumi_home/features/plants/models/plant_model.dart';
 import 'package:lumi_home/features/plants/models/user_plant_model.dart';
 import 'package:lumi_home/features/plants/widgets/lists/plant_history_list.dart';
 import 'package:lumi_home/features/plants/widgets/lists/plant_suggestion_list.dart';
-import 'package:lumi_home/features/utils/widgets/no_glow_scroll_behavior.dart';
+import 'package:lumi_home/features/utils/widgets/scrolls/no_glow_scroll_behavior.dart';
 import 'package:lumi_home/utils/constants/app_colors.dart';
 import 'package:lumi_home/utils/constants/app_sizes.dart';
 import 'package:lumi_home/utils/constants/app_vectors.dart';

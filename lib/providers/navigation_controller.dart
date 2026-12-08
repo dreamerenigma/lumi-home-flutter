@@ -1,10 +1,10 @@
+import 'package:lumi_home/features/diagnosis/screens/diagnosis_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:lumi_home/features/plants/screens/plant_screen.dart';
-import '../features/add/screens/add_screen.dart';
+import 'package:lumi_home/features/plants/screens/plants_screen.dart';
 import '../features/home/screens/home_screen.dart';
-import '../features/journal/screens/journal_screen.dart';
+import '../features/journals/screens/journals_screen.dart';
 import '../features/personalization/screens/profile/profile_screen.dart';
 import '../features/utils/screens/internet_aware_screen.dart';
 
@@ -17,9 +17,9 @@ class NavigationController extends GetxController {
 
   List<Widget> screens = [
     const HomeScreen(insideShell: true),
-    const JournalScreen(),
-    const AddScreen(),
-    const PlantScreen(),
+    const JournalsScreen(),
+    const DiagnosisScreen(),
+    const PlantsScreen(),
     const ProfileScreen(),
   ];
 
@@ -59,11 +59,11 @@ class NavigationController extends GetxController {
       case 0:
         return 'Home';
       case 1:
-        return 'Journal';
+        return 'Journals';
       case 2:
         return 'Add';
       case 3:
-        return 'Plant';
+        return 'Plants';
       case 4:
         return 'Profile';
       default:

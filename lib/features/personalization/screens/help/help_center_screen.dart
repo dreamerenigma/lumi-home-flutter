@@ -1,8 +1,8 @@
+import 'package:lumi_home/features/utils/widgets/scrolls/no_glow_scroll_behavior.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_utils/src/extensions/context_extensions.dart';
-import 'package:lumi_home/features/utils/widgets/no_glow_scroll_behavior.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_sizes.dart';
 import '../../widgets/items/contact_item.dart';

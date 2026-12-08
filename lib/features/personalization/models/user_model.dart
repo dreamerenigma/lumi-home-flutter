@@ -29,19 +29,19 @@ class UserModel {
 
   factory UserModel.fromMap(Map<String, dynamic> map) {
     return UserModel(
-      id: map['id'],
-      email: map['email'],
-      name: map['name'],
-      profilePicture: map['profilePicture'],
+      id: map['id']?.toString() ?? '',
+      email: map['email']?.toString() ?? '',
+      name: map['name']?.toString() ?? '',
+      profilePicture: map['profilePicture']?.toString() ?? '',
     );
   }
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
-      id: json['id'] ?? '',
-      name: json['name'] ?? '',
-      email: json['email'] ?? '',
-      profilePicture: json['profilePicture'] ?? '',
+      id: json['id']?.toString() ?? json['uid']?.toString() ?? '',
+      name: json['name']?.toString() ?? '',
+      email: json['email']?.toString() ?? '',
+      profilePicture: json['profilePicture']?.toString() ?? '',
     );
   }
 

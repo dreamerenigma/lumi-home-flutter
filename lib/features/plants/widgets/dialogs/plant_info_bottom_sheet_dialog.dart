@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
+import 'package:lumi_home/common/widgets/dividers/custom_divider.dart';
 import 'package:lumi_home/features/plants/models/plant_botanical_info_model.dart';
 import 'package:lumi_home/features/plants/models/plant_model.dart';
-import 'package:lumi_home/features/utils/widgets/dividers/custom_divider.dart';
 import 'package:lumi_home/utils/constants/app_colors.dart';
 import 'package:lumi_home/utils/constants/app_sizes.dart';
 import 'package:material_ui/material_ui.dart';

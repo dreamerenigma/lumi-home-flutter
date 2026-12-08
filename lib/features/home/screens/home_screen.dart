@@ -1,14 +1,18 @@
+import 'dart:developer';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_utils/src/extensions/context_extensions.dart';
+import 'package:lumi_home/common/widgets/dividers/custom_divider.dart';
+import 'package:lumi_home/core/enum/recognize_mode_type.dart';
+import 'package:lumi_home/core/enum/weather_icon_position_type.dart';
 import 'package:lumi_home/data/mock_plants_data.dart';
 import 'package:lumi_home/data/mock_user_plants_data.dart';
 import 'package:lumi_home/features/home/screens/advice_screen.dart';
-import 'package:lumi_home/features/home/screens/diagnosis_screen.dart';
 import 'package:lumi_home/features/home/screens/home_search_screen.dart';
 import 'package:lumi_home/features/home/screens/recognize_screen.dart';
 import 'package:lumi_home/features/home/widgets/cards/home_action_card.dart';
+import 'package:lumi_home/features/home/widgets/dialogs/city_selection_bottom_sheet_dialog.dart';
 import 'package:lumi_home/features/home/widgets/dialogs/reminder_bottom_sheet_dialog.dart';
 import 'package:lumi_home/features/home/widgets/inputs/plant_search_field.dart';
 import 'package:lumi_home/features/home/widgets/painters/focus_corner_painter.dart';
@@ -16,9 +20,15 @@ import 'package:lumi_home/features/personalization/widgets/dialogs/tools_bottom_
 import 'package:lumi_home/features/plants/models/plant_model.dart';
 import 'package:lumi_home/features/plants/models/user_plant_model.dart';
 import 'package:lumi_home/features/plants/screens/all_plants_screen.dart';
-import 'package:lumi_home/features/utils/widgets/dividers/custom_divider.dart';
-import 'package:lumi_home/features/utils/widgets/footers/logo_divider.dart';
-import 'package:lumi_home/features/utils/widgets/no_glow_scroll_behavior.dart';
+import 'package:lumi_home/features/utils/widgets/dividers/logo_divider.dart';
+import 'package:lumi_home/features/utils/widgets/scrolls/no_glow_scroll_behavior.dart';
+import 'package:lumi_home/features/weather/models/city_model.dart';
+import 'package:lumi_home/features/weather/models/user_location_model.dart';
+import 'package:lumi_home/features/weather/models/weather_model.dart';
+import 'package:lumi_home/features/weather/services/city_storage_service.dart';
+import 'package:lumi_home/features/weather/services/location_service.dart';
+import 'package:lumi_home/features/weather/services/weather_service.dart';
+import 'package:lumi_home/features/weather/widgets/widget/weather_widget.dart';
 import 'package:lumi_home/providers/navigation_controller.dart';
 import 'package:lumi_home/utils/constants/app_images.dart';
 import 'package:lumi_home/utils/constants/app_sizes.dart';
@@ -46,53 +56,187 @@ class _HomeScreenState extends State<HomeScreen> {
   final Map<int, bool> _pressedCards = {};
   final List<PlantModel> plants = mockPlants;
   final List<UserPlantModel> userPlants = mockUserPlants;
+  final LocationService locationService = LocationService();
+  final WeatherService weatherService = WeatherService();
+  final CityStorageService cityStorage = CityStorageService();
+  bool isLoadingLocation = true;
+  bool isLoadingWeather = false;
   int selectedProtectIndex = 0;
+  String selectedCity = 'Определяем город...';
+  UserLocationModel? userLocation;
+  WeatherModel? weather;
+  CityModel? selectedCityModel;
 
   PlantModel get featuredPlant => mockPlants.first;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadUserLocation();
+  }
 
   @override
   void dispose() {
     scrollController.dispose();
     searchController.dispose();
+    weatherService.dispose();
     super.dispose();
+  }
+
+  Future<void> _loadUserLocation() async {
+    final savedCity = await cityStorage.getSavedCity();
+
+    if (!mounted) return;
+
+    if (savedCity != null) {
+      setState(() {
+        selectedCityModel = savedCity;
+        selectedCity = savedCity.name;
+
+        userLocation = UserLocationModel(
+          city: savedCity.name,
+          country: savedCity.country,
+          countryCode: savedCity.countryCode,
+          latitude: savedCity.latitude,
+          longitude: savedCity.longitude,
+          isFromGps: false,
+        );
+
+        isLoadingLocation = false;
+      });
+
+      await _loadWeather();
+      return;
+    }
+
+    final location = await locationService.getUserLocation();
+
+    if (!mounted) return;
+
+    setState(() {
+      userLocation = location;
+
+      if (location.city != null && location.city!.isNotEmpty) {
+        selectedCity = location.city!;
+      } else {
+        selectedCity = 'Выберите город';
+      }
+
+      isLoadingLocation = false;
+    });
+
+    await _loadWeather();
+  }
+
+  Future<void> _selectCity() async {
+    final city = await showCitySelection(context, countryCode: userLocation?.countryCode);
+
+    if (!mounted || city == null) return;
+
+    setState(() {
+      selectedCityModel = city;
+      selectedCity = city.name;
+    });
+
+    await cityStorage.saveCity(city);
+
+    await _loadWeather();
+  }
+
+  Future<void> _loadWeather() async {
+    final latitude = selectedCityModel?.latitude ?? userLocation?.latitude;
+    final longitude = selectedCityModel?.longitude ?? userLocation?.longitude;
+
+    if (latitude == null || longitude == null) return;
+
+    setState(() {
+      isLoadingWeather = true;
+    });
+
+    try {
+      final result = await weatherService.getWeather(latitude: latitude, longitude: longitude);
+
+      if (!mounted) return;
+
+      setState(() {
+        weather = result;
+        isLoadingWeather = false;
+      });
+    } catch (e) {
+      log('Weather error: $e');
+
+      if (!mounted) return;
+
+      setState(() {
+        isLoadingWeather = false;
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: ScrollConfiguration(
-          behavior: NoGlowScrollBehavior(),
-          child: SingleChildScrollView(
-            controller: scrollController,
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildWelcomeSection(),
-                const SizedBox(height: 25),
-                PlantSearchField(
-                  controller: searchController,
-                  onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => const HomeSearchScreen()));
-                  },
+        child: Stack(
+          children: [
+            ScrollConfiguration(
+              behavior: NoGlowScrollBehavior(),
+              child: SingleChildScrollView(
+                controller: scrollController,
+                padding: const EdgeInsets.only(left: 20, right: 20, top: 10, bottom: 20),
+                child: Stack(
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildWelcomeSection(),
+                        const SizedBox(height: 25),
+                        PlantSearchField(
+                          controller: searchController,
+                          onTap: () {
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => const HomeSearchScreen()));
+                          },
+                        ),
+                        const SizedBox(height: 25),
+                        _buildActions(),
+                        const SizedBox(height: 30),
+                        _buildDashboardSection(title: 'Уход на сегодня', child: _buildTasksCard()),
+                        const SizedBox(height: 25),
+                        _buildDashboardSection(title: 'Рекомендации для садоводов', child: _buildRecommendationsGardenersCard()),
+                        const SizedBox(height: 25),
+                        _buildDashboardSection(title: 'Определяй и защищай', child: _buildDefineProtectCard()),
+                        const SizedBox(height: 25),
+                        _buildDashboardSection(title: 'Всё о растениях', child: _buildPlantsCard(allPlants: mockPlants, userPlants: userPlants)),
+                        const SizedBox(height: 25),
+                        const LogoDivider(),
+                        const SizedBox(height: 80),
+                      ],
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 25),
-                _buildActions(),
-                const SizedBox(height: 30),
-                _buildDashboardSection(title: 'Уход на сегодня', child: _buildTasksCard()),
-                const SizedBox(height: 25),
-                _buildDashboardSection(title: 'Рекомендации для садоводов', child: _buildRecommendationsGardenersCard()),
-                const SizedBox(height: 25),
-                _buildDashboardSection(title: 'Определяй и защищай', child: _buildDefineProtectCard()),
-                const SizedBox(height: 25),
-                _buildDashboardSection(title: 'Всё о растениях', child: _buildPlantsCard(allPlants: mockPlants, userPlants: userPlants)),
-                const SizedBox(height: 25),
-                const LogoDivider(),
-                const SizedBox(height: 80),
-              ],
+              ),
             ),
-          ),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: 75,
+              child: IgnorePointer(
+                child: Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        AppColors.darkBackground.withValues(alpha: 0),
+                        AppColors.darkBackground.withValues(alpha: 0.85),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -102,6 +246,25 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            GestureDetector(
+              onTap: _selectCity,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(selectedCity, style: TextStyle(fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.w500)),
+                  const SizedBox(width: 2),
+                  const Icon(Icons.arrow_drop_down_rounded, size: 28),
+                ],
+              ),
+            ),
+            WeatherWidget(weather: weather, iconPosition: WeatherIconPositionType.inline),
+          ],
+        ),
+        CustomDivider(indent: 0, endIndent: 0, left: 0, right: 0, top: 10, bottom: 10, thickness: 2, color: AppColors.softNight),
         Text('Ваш зелёный уголок', style: TextStyle(color: AppColors.greenDark, fontSize: AppSizes.fontSizeMg, fontWeight: FontWeight.w600)),
         const SizedBox(height: 8),
         Text('Всё о ваших растениях в одном месте', style: TextStyle(color: AppColors.borderSecondary, fontSize: 15, fontWeight: FontWeight.w400)),
@@ -122,11 +285,11 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         const SizedBox(width: 12),
         HomeActionCard(
-          icon: AppVectors.diagnosis,
+          icon: AppVectors.diagnosisFilled,
           iconColor: AppColors.yellow,
           title: 'Диагноз',
           onTap: () {
-            Navigator.push(context, MaterialPageRoute(builder: (context) => DiagnosisScreen()));
+            Navigator.push(context, MaterialPageRoute(builder: (context) => const RecognizeScreen(mode: RecognizeModeType.diagnosis)));
           },
         ),
         const SizedBox(width: 12),
@@ -192,24 +355,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
               ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  SvgPicture.asset(AppVectors.cloudy, width: 36, height: 36, fit: BoxFit.contain),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SvgPicture.asset(AppVectors.sun, width: 21, height: 21),
-                      const SizedBox(width: 4),
-                      Text('-3°C', style: TextStyle(fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w500)),
-                      const SizedBox(width: 12),
-                      SvgPicture.asset(AppVectors.moon, width: 21, height: 21),
-                      const SizedBox(width: 4),
-                      Text('-6°C', style: TextStyle(fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w500)),
-                    ],
-                  ),
-                ],
-              ),
+              WeatherWidget(weather: weather, iconPosition: WeatherIconPositionType.top),
             ],
           ),
           const SizedBox(height: 16),

@@ -1,6 +1,6 @@
 [
   {
-    "brandId": "substrate_1",
+    "brandId": "brand_1",
     "image": "assets/images/brands/substrates/atami.png",
     "brandName": "ATAMI",
     "items": [
@@ -16,7 +16,7 @@
     ]
   },
   {
-    "brandId": "substrate_2",
+    "brandId": "brand_2",
     "image": "assets/images/brands/substrates/advances-nutrients.png",
     "brandName": "Advances Nutrients",
     "items": [
@@ -26,7 +26,7 @@
     ]
   },
   {
-    "brandId": "substrate_3",
+    "brandId": "brand_3",
     "image": "assets/images/brands/substrates/bac.png",
     "brandName": "B.A.C",
     "items": [
@@ -37,7 +37,7 @@
     ]
   },
   {
-    "brandId": "substrate_4",
+    "brandId": "brand_4",
     "image": "assets/images/brands/substrates/bio-nova.png",
     "brandName": "Bio Nova",
     "items": [
@@ -47,7 +47,7 @@
     ]
   },
   {
-    "brandId": "substrate_5",
+    "brandId": "brand_5",
     "image": "assets/images/brands/substrates/bio-bizz.png",
     "brandName": "BioBizz",
     "items": [
@@ -60,7 +60,7 @@
     ]
   },
   {
-    "brandId": "substrate_6",
+    "brandId": "brand_6",
     "image": "assets/images/brands/substrates/botanicare.png",
     "brandName": "Botanicare",
     "items": [
@@ -72,7 +72,7 @@
     ]
   },
   {
-    "brandId": "substrate_7",
+    "brandId": "brand_7",
     "image": "assets/images/brands/substrates/canna.png",
     "brandName": "Canna",
     "items": [
@@ -87,7 +87,7 @@
     ]
   },
   {
-    "brandId": "substrate_8",
+    "brandId": "brand_8",
     "image": "assets/images/brands/substrates/cultilene.png",
     "brandName": "Cultilene",
     "items": [
@@ -105,7 +105,7 @@
     ]
   },
   {
-    "brandId": "substrate_9",
+    "brandId": "brand_9",
     "image": "assets/images/brands/substrates/dr-earth.png",
     "brandName": "Dr. Earth",
     "items": [
@@ -122,7 +122,7 @@
     ]
   },
   {
-    "brandId": "substrate_10",
+    "brandId": "brand_10",
     "image": "assets/images/brands/substrates/eazy-plug.png",
     "brandName": "Eazy Plug",
     "items": [
@@ -132,7 +132,7 @@
     ]
   },
   {
-    "brandId": "substrate_11",
+    "brandId": "brand_11",
     "image": "assets/images/brands/substrates/fox-farm.png",
     "brandName": "FoxFarm",
     "items": [
@@ -151,7 +151,7 @@
     ]
   },
   {
-    "brandId": "substrate_12",
+    "brandId": "brand_12",
     "image": "assets/images/brands/substrates/grodan.png",
     "brandName": "Grodan",
     "items": [
@@ -167,7 +167,7 @@
     ]
   },
   {
-    "brandId": "substrate_13",
+    "brandId": "brand_13",
     "image": "assets/images/brands/substrates/herbi.png",
     "brandName": "Herbi",
     "items": [
@@ -177,7 +177,7 @@
     ]
   },
   {
-    "brandId": "substrate_14",
+    "brandId": "brand_14",
     "image": "assets/images/brands/substrates/hydra-unlimited.png",
     "brandName": "Hydra Unlimited",
     "items": [
@@ -185,7 +185,7 @@
     ]
   },
   {
-    "brandId": "substrate_15",
+    "brandId": "brand_15",
     "image": "assets/images/brands/substrates/mills.png",
     "brandName": "Mills",
     "items": [
@@ -199,7 +199,7 @@
     ]
   },
   {
-    "brandId": "substrate_16",
+    "brandId": "brand_16",
     "image": "assets/images/brands/substrates/plagron.png",
     "brandName": "PLAGRON.",
     "items": [
@@ -225,7 +225,7 @@
     ]
   },
   {
-    "brandId": "substrate_17",
+    "brandId": "brand_17",
     "image": "assets/images/brands/substrates/pro-mix.png",
     "brandName": "PRO-MIX",
     "items": [
@@ -261,7 +261,7 @@
     ]
   },
   {
-    "brandId": "substrate_18",
+    "brandId": "brand_18",
     "image": "assets/images/brands/substrates/red-rock.png",
     "brandName": "RedRock",
     "items": [
@@ -275,7 +275,7 @@
     ]
   },
   {
-    "brandId": "substrate_19",
+    "brandId": "brand_19",
     "image": "assets/images/brands/substrates/simply-organic.png",
     "brandName": "Simply Organic",
     "items": [
@@ -309,7 +309,7 @@
     ]
   },
   {
-    "brandId": "substrate_20",
+    "brandId": "brand_20",
     "image": "assets/images/brands/substrates/sonnenerde.png",
     "brandName": "Sonnenerde",
     "items": [
@@ -321,7 +321,7 @@
     ]
   },
   {
-    "brandId": "substrate_21",
+    "brandId": "brand_21",
     "image": "assets/images/brands/substrates/top-crop.png",
     "brandName": "Top Crop",
     "items": [

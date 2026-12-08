@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import '../../../../utils/constants/app_colors.dart';
-import '../../../utils/widgets/scale_on_tap.dart';
+import '../../../../common/widgets/animations/scale_on_tap.dart';
 
 class GridItemWidget extends StatelessWidget {
   final Widget icon;

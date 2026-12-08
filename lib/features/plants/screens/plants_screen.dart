@@ -5,20 +5,20 @@ import 'package:lumi_home/features/plants/models/user_plant_model.dart';
 import 'package:lumi_home/features/plants/screens/plant_details_screen.dart';
 import 'package:lumi_home/features/plants/screens/search_screen.dart';
 import 'package:lumi_home/features/plants/widgets/cards/plant_card.dart';
-import 'package:lumi_home/features/utils/widgets/footers/logo_divider.dart';
-import 'package:lumi_home/features/utils/widgets/no_glow_scroll_behavior.dart';
+import 'package:lumi_home/features/utils/widgets/dividers/logo_divider.dart';
+import 'package:lumi_home/features/utils/widgets/scrolls/no_glow_scroll_behavior.dart';
 import 'package:lumi_home/utils/constants/app_colors.dart';
 import 'package:lumi_home/utils/constants/app_sizes.dart';
 import 'package:material_ui/material_ui.dart';
 
-class PlantScreen extends StatefulWidget {
-  const PlantScreen({super.key});
+class PlantsScreen extends StatefulWidget {
+  const PlantsScreen({super.key});
 
   @override
-  State<PlantScreen> createState() => _PlantScreenState();
+  State<PlantsScreen> createState() => _PlantsScreenState();
 }
 
-class _PlantScreenState extends State<PlantScreen> with SingleTickerProviderStateMixin {
+class _PlantsScreenState extends State<PlantsScreen> with SingleTickerProviderStateMixin {
   late TabController tabController;
   final TextEditingController searchController = TextEditingController();
   final List<PlantModel> plants = mockPlants;

@@ -53,7 +53,8 @@ class AppVectors {
   static const String emptyPlant = "assets/vectors/empty_plant.svg";
   static const String share = "assets/vectors/share.svg";
   static const String speakerFilled = "assets/vectors/speaker_filled.svg";
-  static const String diagnosis = "assets/vectors/diagnosis.svg";
+  static const String diagnosisOutline = "assets/vectors/diagnosis_outline.svg";
+  static const String diagnosisFilled = "assets/vectors/diagnosis_filled.svg";
   static const String potPlant = "assets/vectors/pot_plant.svg";
   static const String sun = "assets/vectors/sun.svg";
   static const String moon = "assets/vectors/moon.svg";
@@ -63,9 +64,14 @@ class AppVectors {
   static const String time = "assets/vectors/time.svg";
   static const String fertilizers = "assets/vectors/fertilizers.svg";
   static const String scanClose = "assets/vectors/scan_close.svg";
+  static const String cup = "assets/vectors/cup.svg";
 
   /// -- Diary settings
-  static const String seed = "assets/vectors/diary/seed.svg";
+  static const String seeds = "assets/vectors/diary/seeds.svg";
+  static const String seedling = "assets/vectors/diary/seedling.svg";
+  static const String strain = "assets/vectors/diary/strain.svg";
+  static const String bulb = "assets/vectors/diary/bulb.svg";
+  static const String cutting = "assets/vectors/diary/cutting.svg";
   static const String indoor = "assets/vectors/diary/indoor.svg";
   static const String outdoor = "assets/vectors/diary/outdoor.svg";
   static const String greenhouse = "assets/vectors/diary/greenhouse.svg";
@@ -77,11 +83,14 @@ class AppVectors {
   static const String wateringManual = "assets/vectors/diary/watering_manual.svg";
   static const String wateringDrip = "assets/vectors/diary/watering_drip.svg";
   static const String wateringHydroponics = "assets/vectors/diary/watering_hydroponics.svg";
+  static const String hydroponicSystem = "assets/vectors/diary/hydroponic_system.svg";
+  static const String dripSystem = "assets/vectors/diary/drip_system.svg";
   static const String wateringAeroponics = "assets/vectors/diary/watering_aeroponics.svg";
   static const String controller = "assets/vectors/diary/controller.svg";
   static const String substrate = "assets/vectors/diary/substrate.svg";
   static const String co2Generator = "assets/vectors/diary/co2_generator.svg";
   static const String growBox = "assets/vectors/diary/grow_box.svg";
+  static const String additionalEquipment = "assets/vectors/diary/additional_equipment.svg";
 
   /// -- Flags country
   static const String abw = '${pathFlags}abw$format';

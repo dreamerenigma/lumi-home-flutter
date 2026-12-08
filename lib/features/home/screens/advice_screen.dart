@@ -2,7 +2,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get_utils/src/extensions/context_extensions.dart';
 import 'package:lumi_home/data/advice_data.dart';
 import 'package:lumi_home/features/personalization/widgets/dialogs/tools_bottom_dialog.dart';
-import 'package:lumi_home/features/utils/widgets/no_glow_scroll_behavior.dart';
+import 'package:lumi_home/features/utils/widgets/scrolls/no_glow_scroll_behavior.dart';
 import 'package:lumi_home/utils/constants/app_vectors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lumi_home/utils/constants/app_colors.dart';
