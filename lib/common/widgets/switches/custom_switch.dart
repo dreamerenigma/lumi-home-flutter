@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import '../../../features/personalization/widgets/dialogs/light_dialog.dart';
 import '../../../utils/constants/app_colors.dart';
 
 class CustomSwitch extends StatefulWidget {
@@ -18,7 +17,7 @@ class CustomSwitch extends StatefulWidget {
     super.key,
     required this.value,
     required this.onChanged,
-    this.activeColor = AppColors.primary,
+    this.activeColor = AppColors.blue,
     this.inactiveColor = AppColors.transparent,
     this.borderColor = AppColors.darkerGrey,
     this.switchWidth = 41.0,
@@ -40,7 +39,6 @@ class CustomSwitchState extends State<CustomSwitch> {
     final isOn = widget.value;
     final isDisabled = widget.onChanged == null;
     final maxDrag = widget.switchWidth - widget.thumbSize - (widget.thumbPadding * 2);
-    final activeColor = colorsController.getColor(colorsController.selectedColorScheme.value);
 
     return Opacity(
       opacity: isDisabled ? 0.4 : 1.0,
@@ -52,7 +50,7 @@ class CustomSwitchState extends State<CustomSwitch> {
           padding: EdgeInsets.symmetric(horizontal: widget.thumbPadding),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(widget.switchHeight / 2),
-            color: isOn ? activeColor : widget.inactiveColor,
+            color: isOn ? widget.activeColor : widget.inactiveColor,
             border: isOn ? null : Border.all(color: widget.borderColor, width: 1.2),
           ),
           child: Stack(

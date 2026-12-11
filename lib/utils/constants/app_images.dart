@@ -38,6 +38,7 @@ class AppImages {
   static const String weed = "assets/images/weed.png";
   static const String toxic = "assets/images/toxic.png";
   static const String allergen = "assets/images/allergen.png";
+  static const String diagnosis = "assets/images/diagnosis.png";
 
   /// -- Plants
   static const String monstera = "assets/images/plants/monstera.png";
@@ -62,8 +63,21 @@ class AppImages {
   static const String euphorbiaPulcherrima = "assets/images/plants/euphorbia_pulcherrima.png";
   static const String chrysanthemumMorifolium = "assets/images/plants/chrysanthemum_morifolium.png";
 
+  /// -- Tips
+  static const String tip01Before = "assets/images/tips/tip_01_before.png";
+  static const String tip01After = "assets/images/tips/tip_01_after.png";
+  static const String tip02Before = "assets/images/tips/tip_02_before.png";
+  static const String tip02After = "assets/images/tips/tip_02_after.png";
+  static const String tip03Before = "assets/images/tips/tip_03_before.png";
+  static const String tip03After = "assets/images/tips/tip_03_after.png";
+  static const String tip04Before = "assets/images/tips/tip_04_before.png";
+  static const String tip04After = "assets/images/tips/tip_04_after.png";
+  static const String tip05Before = "assets/images/tips/tip_05_before.png";
+  static const String tip05After = "assets/images/tips/tip_05_after.png";
+
   /// -- Placeholders
   static const String strain = "assets/images/placeholders/strain.png";
+  static const String plant = "assets/images/placeholders/plant.png";
 
   /// -- OnBoarding Texts
   static const String noInternetConnection = "assets/animations/sammy-line-no-connection.gif";

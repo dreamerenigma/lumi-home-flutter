@@ -104,7 +104,11 @@ class _NavigationMenuState extends State<NavigationMenu> {
     final items = [
       NavItemData(icon: const HeroIcon(HeroIcons.home), activeIcon: const Icon(Icons.home), label: 'Главная'),
       NavItemData(icon: const Icon(BootstrapIcons.journal, size: 20), activeIcon: const Icon(BootstrapIcons.journal_text, size: 20), label: S.of(context).journals),
-      NavItemData(icon: SvgPicture.asset(AppVectors.diagnosisOutline), activeIcon: SvgPicture.asset(AppVectors.diagnosisFilled), label: 'Диагноз'),
+      NavItemData(
+        icon: SvgPicture.asset(AppVectors.diagnosisOutline, width: 30, height: 30, colorFilter: ColorFilter.mode(context.isDarkMode ? AppColors.white : AppColors.black, BlendMode.srcIn)),
+        activeIcon: SvgPicture.asset(AppVectors.diagnosisFilled, width: 30, height: 30, colorFilter: ColorFilter.mode(AppColors.primary, BlendMode.srcIn)),
+        label: 'Диагноз',
+      ),
       NavItemData(icon: Icon(PhosphorIcons.plant(PhosphorIconsStyle.regular)), activeIcon: Icon(PhosphorIcons.plant(PhosphorIconsStyle.fill)), label: S.of(context).plants),
       NavItemData(
         icon: Obx(() {
@@ -139,13 +143,7 @@ class _NavigationMenuState extends State<NavigationMenu> {
 
     return Container(
         padding: const EdgeInsets.symmetric(vertical: 5),
-        decoration: BoxDecoration(
-          color: darkMode ? AppColors.youngNight : AppColors.white,
-          borderRadius: BorderRadius.circular(35),
-          boxShadow: [
-            BoxShadow(color: AppColors.black.withAlpha((0.15 * 255).toInt()), blurRadius: 20, offset: const Offset(0, 8)),
-          ],
-        ),
+        decoration: BoxDecoration(color: darkMode ? AppColors.greenCardDark : AppColors.white, borderRadius: BorderRadius.circular(35)),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: List.generate(items.length, (index) => NavItemWidget(item: items[index], index: index, itemCount: items.length)),

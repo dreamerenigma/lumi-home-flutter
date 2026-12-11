@@ -3,6 +3,7 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
+  ambient_light
   camera_windows
   connectivity_plus
   desktop_webview_window

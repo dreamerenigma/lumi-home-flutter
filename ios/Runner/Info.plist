@@ -49,5 +49,7 @@
 		<false/>
 		<key>NSLocationWhenInUseUsageDescription</key>
         <string>Местоположение необходимо для определения города и отображения актуальной погоды.</string>
+        <key>NSCameraUsageDescription</key>
+        <string>Камера используется для измерения освещённости.</string>
 	</dict>
 </plist>

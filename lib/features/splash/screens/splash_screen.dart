@@ -67,7 +67,7 @@ class SplashScreenState extends State<SplashScreen> {
     final mq = MediaQuery.of(context);
 
     return Scaffold(
-      backgroundColor: context.isDarkMode ? AppColors.blackGrey : AppColors.grey.withAlpha((0.7 * 255).toInt()),
+      backgroundColor: context.isDarkMode ? AppColors.backgroundGreenDark : AppColors.grey.withAlpha((0.7 * 255).toInt()),
       body: Stack(
         children: [
           if (isWebOrWindows) Center(child: Image.asset(AppImages.appLogo, width: mq.size.width * .15))
@@ -85,7 +85,10 @@ class SplashScreenState extends State<SplashScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(S.of(context).createIn, style: TextStyle(fontSize: AppSizes.fontSizeSm, color: context.isDarkMode ? AppColors.darkGrey : AppColors.darkerGrey)),
+                  Text(
+                    S.of(context).createIn,
+                    style: TextStyle(color: context.isDarkMode ? AppColors.darkGrey : AppColors.darkerGrey, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w400),
+                  ),
                   Image.asset(AppImages.logoIS, width: 150),
                 ],
               ),

@@ -17,7 +17,7 @@ class AppTheme {
   static ThemeData getLightTheme() {
     return ThemeData(
       useMaterial3: true,
-      fontFamily: 'Poppins',
+      fontFamily: 'Roboto',
       disabledColor: AppColors.grey,
       brightness: Brightness.light,
       primaryColor: AppColors.primary,
@@ -36,13 +36,13 @@ class AppTheme {
   static ThemeData getDarkTheme() {
     return ThemeData(
       useMaterial3: true,
-      fontFamily: 'Poppins',
+      fontFamily: 'Roboto',
       disabledColor: AppColors.grey,
       brightness: Brightness.dark,
       primaryColor: AppColors.primary,
       textTheme: AppTextTheme.darkTextTheme,
       chipTheme: AppChipTheme.darkChipTheme,
-      scaffoldBackgroundColor: kIsWeb || Platform.isWindows ? AppColors.transparent : AppColors.blackGrey,
+      scaffoldBackgroundColor: kIsWeb || Platform.isWindows ? AppColors.transparent : AppColors.backgroundGreenDark,
       appBarTheme: AppAppBarTheme.darkAppBarTheme,
       checkboxTheme: AppCheckboxTheme.darkCheckboxTheme,
       bottomSheetTheme: AppBottomSheetTheme.darkBottomSheetTheme,

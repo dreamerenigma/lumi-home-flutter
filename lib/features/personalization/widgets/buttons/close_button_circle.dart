@@ -16,7 +16,7 @@ class _CloseButtonCircleState extends State<CloseButtonCircle> {
 
   @override
   Widget build(BuildContext context) {
-    Color backgroundColor = _isPressed ? (context.isDarkMode ? Colors.grey[700]! : Colors.grey[400]!) : (context.isDarkMode ? AppColors.softNight : AppColors.grey);
+    Color backgroundColor = _isPressed ? (context.isDarkMode ? Colors.grey[700]! : Colors.grey[400]!) : (context.isDarkMode ? AppColors.backgroundGreenDark : AppColors.grey);
 
     return GestureDetector(
       onTap: widget.onTap,
@@ -25,7 +25,7 @@ class _CloseButtonCircleState extends State<CloseButtonCircle> {
       onTapCancel: () => setState(() => _isPressed = false),
       child: Container(decoration: BoxDecoration(color: backgroundColor, shape: BoxShape.circle),
         padding: const EdgeInsets.all(6),
-        child: const Icon(Icons.close_rounded, size: 20, color: AppColors.white),
+        child: const Icon(Icons.close_rounded, size: 20, color: AppColors.iconGrey),
       ),
     );
   }

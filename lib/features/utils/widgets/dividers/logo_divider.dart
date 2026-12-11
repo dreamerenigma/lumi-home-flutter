@@ -10,14 +10,14 @@ class LogoDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
         children: [
-          Expanded(child: Container(height: 1, color: AppColors.darkerGrey)),
+          Expanded(child: Container(height: 1, color: AppColors.dividerGreenDark)),
           const SizedBox(width: 16),
-          SvgPicture.asset(context.isDarkMode ? AppVectors.logoDark : AppVectors.logoLight, width: 38, height: 38),
+          SvgPicture.asset(context.isDarkMode ? AppVectors.logoGreen : AppVectors.logoLight, width: 38, height: 38),
           const SizedBox(width: 20),
-          Expanded(child: Container(height: 1, color: AppColors.darkerGrey)),
+          Expanded(child: Container(height: 1, color: AppColors.dividerGreenDark)),
         ],
       ),
     );

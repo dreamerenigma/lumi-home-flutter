@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Скачано с сайта svg4.ru / Downloaded from svg4.ru -->
+
+<svg
+   width="800"
+   height="800"
+   viewBox="0 0 25 25"
+   fill="#000000"
+   class="bi bi-eye-fill"
+   version="1.1"
+   id="svg2"
+   sodipodi:docname="eye_filled.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs2" />
+  <sodipodi:namedview
+     id="namedview2"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.19702148"
+     inkscape:cx="-185.25898"
+     inkscape:cy="667.4399"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg2" />
+  <path
+     d="m 15.852617,12.316828 a 3.3411679,3.3411679 0 1 1 -6.6823351,0 3.3411679,3.3411679 0 0 1 6.6823351,0 z"
+     id="path1"
+     style="stroke-width:1.33647" />
+  <path
+     d="m 1.8197125,12.316828 c 0,0 4.0094015,-7.3505694 10.6917365,-7.3505694 6.682336,0 10.691738,7.3505694 10.691738,7.3505694 0,0 -4.009402,7.350569 -10.691738,7.350569 -6.682335,0 -10.6917365,-7.350569 -10.6917365,-7.350569 z m 10.6917365,4.677635 a 4.6776353,4.6776353 0 1 0 0,-9.3552701 4.6776353,4.6776353 0 0 0 0,9.3552701 z"
+     id="path2"
+     style="stroke-width:1.33647" />
+</svg>

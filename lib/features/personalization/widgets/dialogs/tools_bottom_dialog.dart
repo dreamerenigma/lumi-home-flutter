@@ -14,7 +14,7 @@ void showToolsBottomDialog(BuildContext context, {bool showIncorrectIdentificati
     isScrollControlled: true,
     showDragHandle: false,
     useRootNavigator: true,
-    backgroundColor: context.isDarkMode ? AppColors.youngNight : AppColors.white,
+    backgroundColor: context.isDarkMode ? AppColors.bottomDialogGreenDark : AppColors.white,
     barrierColor: AppColors.black.withAlpha((0.5 * 255).toInt()),
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
     builder: (context) {
@@ -57,9 +57,7 @@ void showToolsBottomDialog(BuildContext context, {bool showIncorrectIdentificati
             Positioned(
               top: 15,
               right: 16,
-              child: CloseButtonCircle(
-                onTap: () => Navigator.pop(context),
-              ),
+              child: CloseButtonCircle(onTap: () => Navigator.pop(context)),
             ),
           ],
         ),
@@ -74,7 +72,7 @@ Widget _buildOption(BuildContext context, {required Widget icon, required String
     child: Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      decoration: BoxDecoration(color: context.isDarkMode ? AppColors.softNight : AppColors.lightGrey, borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(color: context.isDarkMode ? AppColors.dialogGreenDark : AppColors.lightGrey, borderRadius: BorderRadius.circular(12)),
       child: Row(
         children: [
           icon,

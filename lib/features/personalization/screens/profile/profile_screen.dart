@@ -1,11 +1,11 @@
 import 'package:feather_icons/feather_icons.dart';
+import 'package:lumi_home/common/widgets/overlays/bottom_blur_overlay.dart';
+import 'package:lumi_home/features/utils/widgets/dividers/logo_divider.dart';
 import 'package:lumi_home/features/utils/widgets/scrolls/no_glow_scroll_behavior.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:lumi_home/utils/constants/app_sizes.dart';
-import 'package:lumi_home/utils/constants/app_vectors.dart';
 import '../../../../data/tools_data.dart';
 import '../../../../utils/constants/app_colors.dart';
 import '../../../../utils/constants/app_images.dart';
@@ -182,56 +182,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           physics: const NeverScrollableScrollPhysics(),
                           padding: const EdgeInsets.all(16),
                           itemCount: gridItems.length,
-                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            mainAxisSpacing: 12,
-                            crossAxisSpacing: 12,
-                            childAspectRatio: 1.4,
-                          ),
+                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 1.4),
                           itemBuilder: (context, index) {
                             final item = gridItems[index];
 
                             return GridCardWidget(item: item, onTap: () {});
                           },
                         ),
-                        SizedBox(height: 24),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Row(
-                            children: [
-                              Expanded(child: Container(height: 1, color: AppColors.darkerGrey)),
-                              const SizedBox(width: 16),
-                              SvgPicture.asset(context.isDarkMode ? AppVectors.logoDark: AppVectors.logoLight, width: 38, height: 38),
-                              const SizedBox(width: 20),
-                              Expanded(child: Container(height: 1, color: AppColors.darkerGrey)),
-                            ],
-                          ),
-                        ),
-                        SizedBox(height: 100),
+                        const SizedBox(height: 25),
+                        const LogoDivider(),
+                        const SizedBox(height: 100),
                       ],
                     ),
                   ),
                 ),
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  height: 75,
-                  child: IgnorePointer(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            AppColors.darkBackground.withValues(alpha: 0),
-                            AppColors.darkBackground.withValues(alpha: 0.85),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+                const BottomBlurOverlay(),
               ],
             ),
           ),

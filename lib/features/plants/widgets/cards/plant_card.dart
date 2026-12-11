@@ -30,12 +30,12 @@ class PlantCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       elevation: 1,
       margin: EdgeInsets.zero,
-      color: AppColors.deepNight,
+      color: AppColors.greenCardDark,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: InkWell(
         splashFactory: NoSplash.splashFactory,
-        splashColor: context.isDarkMode ? AppColors.youngNight : AppColors.grey,
-        highlightColor: context.isDarkMode ? AppColors.youngNight : AppColors.grey,
+        splashColor: context.isDarkMode ? AppColors.foregroundPrimaryDark : AppColors.grey,
+        highlightColor: context.isDarkMode ? AppColors.foregroundPrimaryDark : AppColors.grey,
         onTap: onTap,
         child: SizedBox(
           height: 125,
@@ -65,12 +65,7 @@ class PlantCard extends StatelessWidget {
                       Row(
                         children: [
                           Expanded(
-                            child: Text(
-                              plant.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w500),
-                            ),
+                            child: Text(plant.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w500)),
                           ),
                           GestureDetector(
                             onTap: () {

@@ -1,8 +1,14 @@
+import 'dart:developer';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:lumi_home/common/widgets/overlays/bottom_blur_overlay.dart';
 import 'package:lumi_home/core/enum/planting_material_type.dart';
 import 'package:lumi_home/core/enum/progress_item_position_type.dart';
+import 'package:lumi_home/core/services/journals/journal_firestore_service.dart';
 import 'package:lumi_home/features/add/models/add_item_selection_model.dart';
 import 'package:lumi_home/features/add/models/add_plant_entry.dart';
 import 'package:lumi_home/features/add/widgets/tiles/selected_item_tile.dart';
+import 'package:lumi_home/features/journals/screens/journal_details_screen.dart';
 import 'package:lumi_home/features/utils/widgets/dividers/logo_divider.dart';
 import 'package:lumi_home/features/utils/widgets/scrolls/no_glow_scroll_behavior.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,8 +41,10 @@ class _AddScreenState extends State<AddScreen> {
   final GlobalKey roomSectionKey = GlobalKey();
   final GlobalKey lampSectionKey = GlobalKey();
   final GlobalKey substrateSectionKey = GlobalKey();
+  final JournalFirestoreService journalService = JournalFirestoreService();
   int? selectedRoomType;
   int? selectedWateringType;
+  bool isSaving = false;
 
   bool get hasDiaryTitle {
     return titleController.text.trim().isNotEmpty;
@@ -68,6 +76,37 @@ class _AddScreenState extends State<AddScreen> {
 
   String getItemKey(AddItemType type, AddItemSelectionModel item) {
     return '${type.name}_${item.id}';
+  }
+
+  Map<String, dynamic> _serializePlantEntry(AddPlantEntryModel entry) {
+    return {
+      'id': entry.id,
+      'plantName': entry.plantName,
+      'variety': entry.variety,
+      'image': entry.image,
+      'materialType': entry.materialType.name,
+      'quantity': entry.quantity,
+      'description': entry.description,
+    };
+  }
+
+  Map<String, dynamic> _serializeSelectedItems() {
+    return selectedCatalogItems.map((type, items) {
+      return MapEntry(
+        type.name,
+        items.map((item) {
+          return {
+            'id': item.id,
+            'name': item.name,
+            'type': item.type,
+            'subtitle': item.subtitle,
+            'image': item.image,
+            'brandName': item.brandName,
+            'quantity': itemQuantities[getItemKey(type, item)] ?? 1,
+          };
+        }).toList(),
+      );
+    });
   }
 
   @override
@@ -116,6 +155,84 @@ class _AddScreenState extends State<AddScreen> {
     await Scrollable.ensureVisible(targetContext, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut, alignment: 0.05);
   }
 
+  Future<void> _saveDiary() async {
+    if (isSaving) return;
+
+    titleKey.currentState?.showError = true;
+
+    final isTitleValid = titleKey.currentState?.validate(null, true) ?? false;
+
+    if (!isTitleValid) {
+      await scrollToSection(titleSectionKey);
+      return;
+    }
+
+    if (!hasPlantingMaterial) {
+      await scrollToSection(plantingSectionKey);
+      return;
+    }
+
+    if (!hasRoomType) {
+      await scrollToSection(roomSectionKey);
+      return;
+    }
+
+    if (!hasLamp) {
+      await scrollToSection(lampSectionKey);
+      return;
+    }
+
+    if (!hasSubstrate) {
+      await scrollToSection(substrateSectionKey);
+      return;
+    }
+
+    final String plantName;
+
+    if (plantEntries.isNotEmpty) {
+      plantName = plantEntries.first.plantName;
+    } else if (selectedCatalogItems[AddItemType.strain]?.isNotEmpty ?? false) {
+      plantName = selectedCatalogItems[AddItemType.strain]!.first.name;
+    } else if (selectedCatalogItems[AddItemType.seeds]?.isNotEmpty ?? false) {
+      plantName = selectedCatalogItems[AddItemType.seeds]!.first.name;
+    } else {
+      plantName = '';
+    }
+
+    final description = plantEntries.map((entry) => entry.description?.trim() ?? '').where((text) => text.isNotEmpty).join('\n\n');
+
+    setState(() => isSaving = true);
+
+    try {
+      final createdJournal = await journalService.createJournal(
+        title: titleController.text.trim(),
+        plant: plantName,
+        description: description,
+        plantEntries: plantEntries.map(_serializePlantEntry).toList(),
+        selectedItems: _serializeSelectedItems(),
+        roomType: selectedRoomType!,
+        wateringType: selectedWateringType,
+        manufacturer: "Doctor's Choice",
+      );
+
+      if (!mounted) return;
+
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => JournalDetailsScreen(journal: createdJournal)));
+
+      Get.snackbar('Успешно', 'Дневник успешно создан');
+    } catch (error) {
+      if (!mounted) return;
+
+      Get.snackbar('Ошибка', 'Не удалось создать дневник. Попробуйте ещё раз.');
+
+      log('Journal creation error: $error');
+    } finally {
+      if (mounted) {
+        setState(() => isSaving = false);
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -123,8 +240,29 @@ class _AddScreenState extends State<AddScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(left: 8, right: 16, top: 40, bottom: 10),
-            child: Center(child: Text('Новый дневник', style: TextStyle(color: context.isDarkMode ? AppColors.white : AppColors.black, fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.w500))),
+            padding: const EdgeInsets.only(left: 8, right: 16, top: 40),
+            child: Row(
+              children: [
+                Material(
+                  type: MaterialType.circle,
+                  color: AppColors.transparent,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(30),
+                    splashColor: context.isDarkMode ? AppColors.softNight : AppColors.grey,
+                    highlightColor: context.isDarkMode ? AppColors.softNight : AppColors.grey,
+                    onTap: () => Navigator.pop(context),
+                    child: Padding(padding: const EdgeInsets.all(8), child: Icon(Icons.arrow_back_ios_new_rounded, size: 24)),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Center(
+                    child: Text('Новый дневник', style: TextStyle(color: context.isDarkMode ? AppColors.white : AppColors.black, fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.w500)),
+                  ),
+                ),
+                const SizedBox(width: 44),
+              ],
+            ),
           ),
           Expanded(
             child: Stack(
@@ -345,16 +483,13 @@ class _AddScreenState extends State<AddScreen> {
                                 SizedBox(
                                   width: double.infinity,
                                   child: ElevatedButton(
-                                    onPressed: () {
-                                      titleKey.currentState?.showError = true;
-                                      final isValid = titleKey.currentState?.validate(null, true) ?? false;
-                                      if (!isValid) return;
-                                    },
+                                    onPressed: isSaving ? null : _saveDiary,
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: AppColors.primary,
                                       foregroundColor: AppColors.primaryDark,
-                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
                                       padding: const EdgeInsets.symmetric(vertical: 14),
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                                      side: BorderSide.none,
                                     ),
                                     child: Text('Сохранить', style: TextStyle(color: context.isDarkMode ? AppColors.white : AppColors.black, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w500)),
                                   ),
@@ -369,32 +504,13 @@ class _AddScreenState extends State<AddScreen> {
                           ),
                           const SizedBox(height: 25),
                           const LogoDivider(),
-                          const SizedBox(height: 80),
+                          const SizedBox(height: 25),
                         ],
                       ),
                     ),
                   ),
                 ),
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  height: 75,
-                  child: IgnorePointer(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            AppColors.darkBackground.withValues(alpha: 0),
-                            AppColors.darkBackground.withValues(alpha: 0.85),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+                const BottomBlurOverlay(),
               ],
             ),
           ),

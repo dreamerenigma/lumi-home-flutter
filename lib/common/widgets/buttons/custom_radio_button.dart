@@ -17,6 +17,10 @@ class CustomRadioButton extends StatefulWidget {
   final bool showVerticalMargin;
   final double radioTextSpacing;
   final bool radioOnly;
+  final double radioSize;
+  final double radioIndicatorSize;
+  final double radioDotSize;
+  final Color? radioSelectedColor;
 
   const CustomRadioButton({
     super.key,
@@ -31,6 +35,10 @@ class CustomRadioButton extends StatefulWidget {
     this.showVerticalMargin = true,
     this.radioTextSpacing = 14,
     this.radioOnly = false,
+    this.radioIndicatorSize = 20,
+    this.radioSize = 40,
+    this.radioDotSize = 11,
+    this.radioSelectedColor,
   });
 
   @override
@@ -46,6 +54,8 @@ class _CustomRadioButtonState extends State<CustomRadioButton> {
     final double textSize = widget.fontSize ?? (isWebOrWindows ? 15 : AppSizes.fontSizeMd);
 
     if (widget.radioOnly) {
+      final selectedColor = widget.radioSelectedColor ?? AppColors.greenColor;
+
       return Material(
         color: AppColors.transparent,
         child: InkWell(
@@ -56,15 +66,15 @@ class _CustomRadioButtonState extends State<CustomRadioButton> {
           onTap: () => widget.onChanged(widget.value),
           customBorder: const CircleBorder(),
           child: SizedBox(
-            width: 40,
-            height: 40,
+            width: widget.radioSize,
+            height: widget.radioSize,
             child: Center(
               child: Container(
-                width: 20,
-                height: 20,
-                decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: isSelected ? AppColors.greenColor : AppColors.darkGrey, width: 1.5)),
+                width: widget.radioIndicatorSize,
+                height: widget.radioIndicatorSize,
+                decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: isSelected ? selectedColor : AppColors.darkGrey, width: 1.5)),
                 child: Center(
-                  child: Container(width: 11, height: 11, decoration: BoxDecoration(shape: BoxShape.circle, color: isSelected ? AppColors.greenColor : AppColors.transparent)),
+                  child: Container(width: widget.radioDotSize, height: widget.radioDotSize, decoration: BoxDecoration(shape: BoxShape.circle, color: isSelected ? selectedColor: AppColors.transparent)),
                 ),
               ),
             ),

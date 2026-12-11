@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Скачано с сайта svg4.ru / Downloaded from svg4.ru -->
+
+<svg
+   width="800"
+   height="800"
+   viewBox="0 0 37.5 37.5"
+   fill="none"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="message_dot.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showguides="true"
+     inkscape:zoom="0.19702148"
+     inkscape:cx="-276.61958"
+     inkscape:cy="-307.07311"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1" />
+  <path
+     d="m 14.778989,28.562955 c 0,0 1.588904,2.564635 2.47905,3.866467 0.284776,0.416483 0.665868,1.167857 0.918655,1.167525 0.29067,-3.32e-4 0.561255,-0.414448 0.94709,-1.156368 0.572013,-0.950954 2.294258,-3.89152 2.294258,-3.89152 1.718623,0.02088 3.121998,0.01389 4.84071,0.01389 2.789335,0 3.499822,0 4.565287,-0.54286 0.937138,-0.47745 1.698968,-1.23928 2.176418,-2.176418 0.54286,-1.065465 0.54286,-2.459967 0.54286,-5.249302 v -8.964652 c 0,-2.7892679 0,-4.1839021 -0.54286,-5.2492514 C 32.523007,5.44335 31.761177,4.6814542 30.824039,4.2039703 29.758574,3.6611441 28.364072,3.6611441 25.574737,3.6611441 H 11.629723 c -2.7892679,0 -4.1839021,0 -5.2492514,0.5428262 C 5.44335,4.6814542 4.6814542,5.44335 4.2039703,6.3804716 3.6611441,7.4458209 3.6611441,8.8404551 3.6611441,11.629723 v 10.292749 c 0,1.543912 0,2.315868 0.1696975,2.949204 0.4605175,1.718557 1.8029741,3.061097 3.5216473,3.521614 0.633336,0.169665 5.8826381,0.169665 7.4265001,0.169665 z"
+     stroke="#000000"
+     stroke-width="3.32024"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="path1"
+     style="stroke-width:2.19525;stroke-dasharray:none"
+     sodipodi:nodetypes="cccccsccssccssccssccc" />
+  <circle
+     style="display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:4.0712;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;paint-order:fill markers stroke"
+     id="path3"
+     cx="10.631971"
+     cy="16.10409"
+     r="2.2750928" />
+  <circle
+     style="display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:4.0712;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;paint-order:fill markers stroke"
+     id="path3-8"
+     cx="18.546618"
+     cy="16.07983"
+     r="2.2750928" />
+  <circle
+     style="display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:4.0712;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;paint-order:fill markers stroke"
+     id="path3-8-5"
+     cx="26.382915"
+     cy="16.081308"
+     r="2.2750928" />
+</svg>

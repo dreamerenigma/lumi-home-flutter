@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'light_dialog.dart';
+import '../dialogs/light_dialog.dart';
 
 class CustomRadioListTile extends StatefulWidget {
   final IconData? icon;

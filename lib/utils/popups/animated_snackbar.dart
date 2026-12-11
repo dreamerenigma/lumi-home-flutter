@@ -1,4 +1,5 @@
 import 'dart:ui';
+import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_sizes.dart';
@@ -52,7 +53,6 @@ class AnimatedSnackBarState extends State<AnimatedSnackBar> with TickerProviderS
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final bgColor = widget.backgroundColor ?? AppColors.red;
 
     return SlideTransition(
@@ -64,14 +64,7 @@ class AnimatedSnackBarState extends State<AnimatedSnackBar> with TickerProviderS
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             color: bgColor,
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.black.withAlpha((0.3 * 255).toInt()),
-                offset: Offset(0, 4),
-                blurRadius: 15,
-                spreadRadius: 0,
-              ),
-            ],
+            boxShadow: [BoxShadow(color: AppColors.black.withAlpha((0.3 * 255).toInt()), offset: Offset(0, 4), blurRadius: 15, spreadRadius: 0)],
           ),
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
@@ -94,10 +87,9 @@ class AnimatedSnackBarState extends State<AnimatedSnackBar> with TickerProviderS
                   child: Text(
                     widget.message,
                     style: TextStyle(
-                      color: theme.brightness == Brightness.dark ? AppColors.white.withAlpha((0.85 * 255).toInt()) : AppColors.black.withAlpha((0.85 * 255).toInt()),
+                      color: context.isDarkMode ? AppColors.white.withValues(alpha: 0.85) : AppColors.black.withValues(alpha: 0.85),
                       fontSize: AppSizes.fontSizeMd,
                       fontWeight: FontWeight.w400,
-                      fontFamily: 'Roboto',
                       decoration: TextDecoration.none,
                     ),
                     textAlign: widget.icon != null ? TextAlign.start : TextAlign.center,

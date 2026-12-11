@@ -1,21 +1,42 @@
+import 'dart:developer';
+import 'package:camera/camera.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_utils/src/extensions/context_extensions.dart';
 import 'package:lumi_home/features/journals/widgets/images/asset_thumbnail.dart';
 import 'package:lumi_home/features/utils/widgets/scrolls/no_glow_scroll_behavior.dart';
 import 'package:lumi_home/utils/constants/app_colors.dart';
+import 'package:lumi_home/utils/constants/app_keys.dart';
 import 'package:lumi_home/utils/constants/app_sizes.dart';
+import 'package:lumi_home/utils/constants/app_vectors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:photo_manager/photo_manager.dart';
 
-Future<List<AssetEntity>?> showGalleryBottomSheetDialog(BuildContext context, {required List<AssetPathEntity> albums, required List<AssetEntity> initialSelection}) {
-  return showModalBottomSheet<List<AssetEntity>>(
+class GalleryBottomSheetResult {
+  final List<AssetEntity> selectedImages;
+  final XFile? capturedFile;
+
+  const GalleryBottomSheetResult({
+    required this.selectedImages,
+    this.capturedFile,
+  });
+}
+
+Future<GalleryBottomSheetResult?> showGalleryBottomSheetDialog(
+  BuildContext context, {
+    required List<AssetPathEntity> albums,
+    required List<AssetEntity> initialSelection,
+    bool singleSelection = false,
+    bool enableCamera = false,
+  }) {
+  return showModalBottomSheet<GalleryBottomSheetResult>(
     context: context,
     isScrollControlled: true,
     showDragHandle: false,
     backgroundColor: Colors.transparent,
     builder: (context) {
-      return GalleryBottomSheetDialog(albums: albums, initialSelection: initialSelection);
+      return GalleryBottomSheetDialog(albums: albums, initialSelection: initialSelection, singleSelection: singleSelection, enableCamera: enableCamera);
     },
   );
 }
@@ -23,11 +44,15 @@ Future<List<AssetEntity>?> showGalleryBottomSheetDialog(BuildContext context, {r
 class GalleryBottomSheetDialog extends StatefulWidget {
   final List<AssetPathEntity> albums;
   final List<AssetEntity> initialSelection;
+  final bool singleSelection;
+  final bool enableCamera;
 
   const GalleryBottomSheetDialog({
     super.key,
     required this.albums,
     required this.initialSelection,
+    this.singleSelection = false,
+    this.enableCamera = false,
   });
 
   @override
@@ -37,10 +62,12 @@ class GalleryBottomSheetDialog extends StatefulWidget {
 class _GalleryBottomSheetDialogState extends State<GalleryBottomSheetDialog> {
   late List<AssetEntity> selectedImages;
   late AssetPathEntity currentAlbum;
-  bool isLoading = true;
   List<AssetEntity> images = [];
+  bool isLoading = true;
+  CameraController? _cameraController;
+  XFile? capturedFile;
 
-  static const int maxSelection = 10;
+  bool get singleSelection => widget.singleSelection;
 
   @override
   void initState() {
@@ -48,6 +75,15 @@ class _GalleryBottomSheetDialogState extends State<GalleryBottomSheetDialog> {
     selectedImages = List.from(widget.initialSelection);
     currentAlbum = widget.albums.first;
     _loadImages();
+    if (widget.enableCamera) {
+      _initializeCamera();
+    }
+  }
+
+  @override
+  void dispose() {
+    _cameraController?.dispose();
+    super.dispose();
   }
 
   Future<void> _loadImages() async {
@@ -65,10 +101,17 @@ class _GalleryBottomSheetDialogState extends State<GalleryBottomSheetDialog> {
 
   void _toggleImage(AssetEntity image) {
     setState(() {
+      capturedFile = null;
+
+      if (widget.singleSelection) {
+        selectedImages = [image];
+        return;
+      }
+
       if (selectedImages.any((item) => item.id == image.id)) {
         selectedImages.removeWhere((item) => item.id == image.id);
       } else {
-        if (selectedImages.length >= maxSelection) {
+        if (selectedImages.length >= AppKeys.maxSelection) {
           Get.snackbar('Предупреждение', 'Можно выбрать не более 10 фотографий');
           return;
         }
@@ -78,8 +121,57 @@ class _GalleryBottomSheetDialogState extends State<GalleryBottomSheetDialog> {
     });
   }
 
+  Future<void> _initializeCamera() async {
+    try {
+      final cameras = await availableCameras();
+
+      final backCameras = cameras.where((camera) => camera.lensDirection == CameraLensDirection.back);
+
+      if (backCameras.isEmpty) return;
+
+      final controller = CameraController(backCameras.first, ResolutionPreset.medium, enableAudio: false);
+
+      await controller.initialize();
+
+      if (!mounted) {
+        await controller.dispose();
+        return;
+      }
+
+      setState(() {
+        _cameraController = controller;
+      });
+    } on CameraException catch (error) {
+      log('Camera error: ${error.description}');
+    }
+  }
+
+  Future<void> _takePicture() async {
+    final controller = _cameraController;
+
+    if (controller == null || !controller.value.isInitialized || controller.value.isTakingPicture) {
+      return;
+    }
+
+    try {
+      final image = await controller.takePicture();
+
+      if (!mounted) return;
+
+      setState(() {
+        capturedFile = image;
+        selectedImages.clear();
+      });
+    } on CameraException catch (error) {
+      log('Camera capture error: ${error.description}');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final selectionCount = capturedFile != null ? 1 : selectedImages.length;
+    final selectionLimit = widget.singleSelection ? 1 : AppKeys.maxSelection;
+
     return DraggableScrollableSheet(
       initialChildSize: 0.85,
       minChildSize: 0.5,
@@ -99,7 +191,7 @@ class _GalleryBottomSheetDialogState extends State<GalleryBottomSheetDialog> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('Добавить фотографии', style: TextStyle(color: context.isDarkMode ? AppColors.white : AppColors.black, fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.w600)),
-                    Text('${selectedImages.length}/$maxSelection', style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600)),
+                    Text('$selectionCount/$selectionLimit', style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600)),
                   ],
                 ),
               ),
@@ -139,9 +231,14 @@ class _GalleryBottomSheetDialogState extends State<GalleryBottomSheetDialog> {
                         controller: scrollController,
                         padding: const EdgeInsets.all(2),
                         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 4, crossAxisSpacing: 2, mainAxisSpacing: 2),
-                        itemCount: images.length,
+                        itemCount: images.length + (widget.enableCamera ? 1 : 0),
                         itemBuilder: (context, index) {
-                          final image = images[index];
+                          if (widget.enableCamera && index == 0) {
+                            return _buildCameraTile();
+                          }
+
+                          final imageIndex = index - (widget.enableCamera ? 1 : 0);
+                          final image = images[imageIndex];
                           final isSelected = selectedImages.any((item) => item.id == image.id);
 
                           return GestureDetector(
@@ -161,7 +258,7 @@ class _GalleryBottomSheetDialogState extends State<GalleryBottomSheetDialog> {
                                     decoration: BoxDecoration(color: isSelected ? AppColors.greenColorDark : AppColors.black.withAlpha(100), shape: BoxShape.circle),
                                     alignment: Alignment.center,
                                     child: isSelected
-                                      ? Text('${selectedImages.indexWhere((item) => item.id == image.id) + 1}', style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w500, fontFamily: 'Roboto'))
+                                      ? Text('${selectedImages.indexWhere((item) => item.id == image.id) + 1}', style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w500))
                                       : null,
                                   ),
                                 ),
@@ -180,11 +277,9 @@ class _GalleryBottomSheetDialogState extends State<GalleryBottomSheetDialog> {
                     width: double.infinity,
                     height: 48,
                     child: ElevatedButton(
-                      onPressed: selectedImages.isEmpty
-                        ? null
-                        : () {
-                          Navigator.pop(context, selectedImages);
-                        },
+                      onPressed: selectionCount == 0 ? null : () {
+                        Navigator.pop(context, GalleryBottomSheetResult(selectedImages: selectedImages, capturedFile: capturedFile));
+                      },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.greenColorDark,
                         foregroundColor: AppColors.black,
@@ -193,7 +288,7 @@ class _GalleryBottomSheetDialogState extends State<GalleryBottomSheetDialog> {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(35)),
                         side: BorderSide.none,
                       ),
-                      child: Text('Добавить (${selectedImages.length})', style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w600)),
+                      child: Text('Добавить ($selectionCount)', style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w600)),
                     ),
                   ),
                 ),
@@ -202,6 +297,31 @@ class _GalleryBottomSheetDialogState extends State<GalleryBottomSheetDialog> {
           ),
         );
       },
+    );
+  }
+
+  Widget _buildCameraTile() {
+    final controller = _cameraController;
+
+    return GestureDetector(
+      onTap: _takePicture,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (controller != null && controller.value.isInitialized)
+              CameraPreview(controller)
+            else
+              Container(
+                color: AppColors.softNight,
+                child: Center(child: SvgPicture.asset(AppVectors.camera, width: 30, height: 30, colorFilter: ColorFilter.mode(AppColors.iconGrey, BlendMode.srcIn))),
+              ),
+            Container(color: AppColors.black.withAlpha(65)),
+            const Center(child: Icon(Icons.camera_alt, color: AppColors.white, size: 32)),
+          ],
+        ),
+      ),
     );
   }
 }

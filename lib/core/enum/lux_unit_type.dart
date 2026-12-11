@@ -1,0 +1,1 @@
+enum LuxUnitType { lux, fc }

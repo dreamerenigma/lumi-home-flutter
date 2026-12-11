@@ -18,7 +18,7 @@ class GridCardWidget extends StatelessWidget {
       onTap: () => Navigator.pop(context),
       child: Container(
         clipBehavior: Clip.hardEdge,
-        decoration: BoxDecoration(color: context.isDarkMode ? AppColors.softNight : AppColors.grey, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: context.isDarkMode ? AppColors.greenCardDark : AppColors.grey, borderRadius: BorderRadius.circular(16)),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
           onTap: onTap,

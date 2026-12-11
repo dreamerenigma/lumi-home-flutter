@@ -1,0 +1,1 @@
+enum QuestionStatusType { open, resolved }

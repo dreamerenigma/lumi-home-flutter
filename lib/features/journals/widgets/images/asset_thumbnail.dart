@@ -22,13 +22,7 @@ class AssetThumbnail extends StatelessWidget {
 
         return Container(
           color: AppColors.darkerGrey,
-          child: const Center(
-            child: SizedBox(
-              width: 18,
-              height: 18,
-              child: CircularProgressIndicator(color: AppColors.white, strokeWidth: 1.5),
-            ),
-          ),
+          child: const Center(child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(color: AppColors.white, strokeWidth: 1.5))),
         );
       },
     );

@@ -38,7 +38,7 @@ class _HomeActionCardState extends State<HomeActionCard> {
           child: Container(
             width: 100,
             height: 100,
-            decoration: BoxDecoration(color: AppColors.youngNight, borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(color: AppColors.greenCardDark, borderRadius: BorderRadius.circular(12)),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

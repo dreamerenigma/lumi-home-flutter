@@ -18,9 +18,11 @@ class PlantsScreen extends StatefulWidget {
   State<PlantsScreen> createState() => _PlantsScreenState();
 }
 
-class _PlantsScreenState extends State<PlantsScreen> with SingleTickerProviderStateMixin {
+class _PlantsScreenState extends State<PlantsScreen> with TickerProviderStateMixin {
+  late TabController mainTabController;
   late TabController tabController;
   final TextEditingController searchController = TextEditingController();
+  final TextEditingController diagnosisSearchController = TextEditingController();
   final List<PlantModel> plants = mockPlants;
   final List<UserPlantModel> userPlants = mockUserPlants;
   String selectedFilter = 'Все';
@@ -44,19 +46,27 @@ class _PlantsScreenState extends State<PlantsScreen> with SingleTickerProviderSt
   @override
   void initState() {
     super.initState();
+    mainTabController = TabController(length: 2, vsync: this);
     tabController = TabController(length: 2, vsync: this);
-    _previousNeedsAttention = _needsAttention;
+    mainTabController.addListener(() {
+      if (!mainTabController.indexIsChanging) {
+        setState(() {});
+      }
+    });
     tabController.addListener(() {
       if (!tabController.indexIsChanging) {
         setState(() {});
       }
     });
+    _previousNeedsAttention = _needsAttention;
   }
 
   @override
   void dispose() {
     searchController.dispose();
+    mainTabController.dispose();
     tabController.dispose();
+    diagnosisSearchController.dispose();
     super.dispose();
   }
 
@@ -79,15 +89,54 @@ class _PlantsScreenState extends State<PlantsScreen> with SingleTickerProviderSt
           behavior: NoGlowScrollBehavior(),
           child: Column(
             children: [
-              _buildHeader(),
-              _buildSearchBar(),
-              _buildBanner(),
-              _buildTabs(),
-              Expanded(child: _buildPlantList()),
-              const SizedBox(height: 50),
+              _buildMainTabs(),
+              Expanded(
+                child: TabBarView(
+                  controller: mainTabController,
+                  children: [
+                    _buildMyPlantsTab(),
+                    _buildDiagnosisHistoryTab(),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildMyPlantsTab() {
+    return Column(
+      children: [
+        _buildHeader(),
+        _buildSearchBar(),
+        _buildBanner(),
+        _buildTabs(),
+        Expanded(child: _buildPlantList()),
+      ],
+    );
+  }
+
+  Widget _buildMainTabs() {
+    return Padding(
+      padding: const EdgeInsets.only(left: 20, right: 20, top: 12, bottom: 12),
+      child: TabBar(
+        controller: mainTabController,
+        dividerColor: Colors.transparent,
+        indicatorColor: AppColors.primary,
+        indicatorWeight: 3,
+        indicatorSize: TabBarIndicatorSize.tab,
+        labelColor: AppColors.primary,
+        unselectedLabelColor: AppColors.darkGrey,
+        splashFactory: NoSplash.splashFactory,
+        labelStyle: TextStyle(fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w600),
+        unselectedLabelStyle: TextStyle(fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
+        overlayColor: WidgetStateProperty.all(AppColors.transparent),
+        tabs: const [
+          Tab(text: 'Мои растения'),
+          Tab(text: 'История фото'),
+        ],
       ),
     );
   }
@@ -103,28 +152,96 @@ class _PlantsScreenState extends State<PlantsScreen> with SingleTickerProviderSt
               children: [
                 Text('Мои растения', style: TextStyle(fontSize: AppSizes.fontSizeXl, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 5),
-                Text('Твой маленький зелёный мир 🌱', style: TextStyle(fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w400)),
+                Text('Твой маленький зелёный мир 🌱', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w400)),
               ],
             ),
           ),
           IconButton.filled(
-            style: IconButton.styleFrom(backgroundColor: AppColors.primary, foregroundColor: AppColors.black, side: BorderSide.none),
-            onPressed: () {}, icon: const Icon(Icons.add_rounded, size: 25, color: AppColors.black),
+            style: IconButton.styleFrom(backgroundColor: AppColors.greenColor, foregroundColor: AppColors.white, side: BorderSide.none),
+            icon: const Icon(Icons.add_rounded, size: 25, color: AppColors.white),
+            onPressed: () {},
           ),
         ],
       ),
     );
   }
 
+  Widget _buildDiagnosisHistoryTab() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      child: Row(
+        children: [
+          Expanded(
+            child: Container(
+              height: 42,
+              decoration: BoxDecoration(color: AppColors.greenCardDark, borderRadius: BorderRadius.circular(35)),
+              child: TextSelectionTheme(
+                data: TextSelectionThemeData(
+                  cursorColor: AppColors.primary,
+                  selectionColor: AppColors.primary.withAlpha((0.3 * 255).toInt()),
+                  selectionHandleColor: AppColors.primary,
+                ),
+                child: TextField(
+                  controller: diagnosisSearchController,
+                  onChanged: (_) {
+                    setState(() {});
+                  },
+                  style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w400),
+                  decoration: InputDecoration(
+                    hintText: 'Поиск по истории',
+                    hintStyle: TextStyle(color: AppColors.darkGrey, fontSize: AppSizes.fontSizeSm),
+                    prefixIcon: Icon(Icons.search_rounded, size: 22, color: AppColors.darkGrey),
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    contentPadding: const EdgeInsets.only(right: 10, top: 8),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          _buildHistoryActionButton(
+            icon: Icons.calendar_month_outlined,
+            onPressed: () {},
+          ),
+          const SizedBox(width: 7),
+          _buildHistoryActionButton(
+            icon: Icons.tune_rounded,
+            onPressed: () {},
+          ),
+          const SizedBox(width: 7),
+          _buildHistoryActionButton(
+            icon: Icons.sort_rounded,
+            onPressed: () {},
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHistoryActionButton({required IconData icon, required VoidCallback onPressed}) {
+    return Material(
+      color: AppColors.greenCardDark,
+      borderRadius: BorderRadius.circular(35),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(35),
+        splashFactory: NoSplash.splashFactory,
+        onTap: onPressed,
+        child: SizedBox(width: 40, height: 42, child: Icon(icon, size: 21, color: AppColors.white)),
+      ),
+    );
+  }
+
   Widget _buildSearchBar() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       child: Row(
         children: [
           Expanded(
             child: Container(
               height: 40,
-              decoration: BoxDecoration(color: AppColors.youngNight, borderRadius: BorderRadius.circular(35)),
+              decoration: BoxDecoration(color: AppColors.greenCardDark, borderRadius: BorderRadius.circular(35)),
               child: TextSelectionTheme(
                 data: TextSelectionThemeData(
                   cursorColor: AppColors.primary,
@@ -162,7 +279,7 @@ class _PlantsScreenState extends State<PlantsScreen> with SingleTickerProviderSt
                     disabledBorder: InputBorder.none,
                     errorBorder: InputBorder.none,
                     focusedErrorBorder: InputBorder.none,
-                    contentPadding: const EdgeInsets.only(top: 4),
+                    contentPadding: const EdgeInsets.only(right: 8, top: 6),
                   ),
                 ),
               ),
@@ -174,7 +291,7 @@ class _PlantsScreenState extends State<PlantsScreen> with SingleTickerProviderSt
             child: ElevatedButton(
               onPressed: () {},
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.youngNight,
+                backgroundColor: AppColors.greenCardDark,
                 foregroundColor: AppColors.darkerGrey,
                 elevation: 0,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -191,7 +308,7 @@ class _PlantsScreenState extends State<PlantsScreen> with SingleTickerProviderSt
             child: IconButton(
               onPressed: () {},
               style: IconButton.styleFrom(
-                backgroundColor: AppColors.youngNight,
+                backgroundColor: AppColors.greenCardDark,
                 foregroundColor: AppColors.darkerGrey,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(35)),
               ),
@@ -267,22 +384,25 @@ class _PlantsScreenState extends State<PlantsScreen> with SingleTickerProviderSt
   Widget _buildTabs() {
     return Padding(
       padding: const EdgeInsets.only(left: 20, right: 20, bottom: 12),
-      child: TabBar(
-        controller: tabController,
-        dividerColor: Colors.transparent,
-        indicatorColor: AppColors.primary,
-        indicatorWeight: 3,
-        indicatorSize: TabBarIndicatorSize.tab,
-        labelColor: AppColors.primary,
-        unselectedLabelColor: AppColors.darkGrey,
-        splashFactory: NoSplash.splashFactory,
-        labelStyle: TextStyle(fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w600),
-        unselectedLabelStyle: TextStyle(fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
-        overlayColor: WidgetStateProperty.all(AppColors.transparent),
-        tabs: const [
-          Tab(text: 'Все'),
-          Tab(text: 'Требуют ухода'),
-        ],
+      child: Container(
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(color: AppColors.greenCardDark, borderRadius: BorderRadius.circular(35)),
+        child: TabBar(
+          controller: tabController,
+          dividerColor: Colors.transparent,
+          indicatorSize: TabBarIndicatorSize.tab,
+          indicator: BoxDecoration(color: AppColors.greenColorDark, borderRadius: BorderRadius.circular(30)),
+          labelColor: AppColors.white,
+          unselectedLabelColor: AppColors.darkGrey,
+          splashFactory: NoSplash.splashFactory,
+          overlayColor: WidgetStateProperty.all(AppColors.transparent),
+          labelStyle: TextStyle(fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w600),
+          unselectedLabelStyle: TextStyle(fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
+          tabs: const [
+            Tab(height: 42, text: 'Все'),
+            Tab(height: 42, text: 'Требуют ухода'),
+          ],
+        ),
       ),
     );
   }
@@ -291,7 +411,7 @@ class _PlantsScreenState extends State<PlantsScreen> with SingleTickerProviderSt
     return ScrollConfiguration(
       behavior: NoGlowScrollBehavior(),
       child: ListView.builder(
-        padding: const EdgeInsets.only(left: 20, right: 20, top: 8, bottom: 50),
+        padding: const EdgeInsets.only(top: 8, bottom: 50),
         itemCount: filteredPlants.length + 2,
         itemBuilder: (context, index) {
           if (index == filteredPlants.length) {
@@ -304,12 +424,16 @@ class _PlantsScreenState extends State<PlantsScreen> with SingleTickerProviderSt
           final plant = plants.firstWhere((plant) => plant.id == userPlant.plantId);
 
           return Padding(
-            padding: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.only(left: 20, right: 20, bottom: 12),
             child: PlantCard(
               plant: plant,
               userPlant: userPlant,
-              onTap: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => PlantDetailsScreen(plant: plant, userPlant: userPlant)));
+              onTap: () async {
+                await Navigator.push(context, MaterialPageRoute(builder: (context) => PlantDetailsScreen(plant: plant, userPlant: userPlant)));
+
+                if (!mounted) return;
+
+                _updateBannerState();
               },
             ),
           );

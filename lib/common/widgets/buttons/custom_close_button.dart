@@ -67,11 +67,7 @@ class CustomCloseButtonState extends State<CustomCloseButton> {
           hoverColor: widget.hoverColor,
           child: Padding(
             padding: const EdgeInsets.only(left: 14, right: 14, top: 8, bottom: 10),
-            child: Icon(
-              Ionicons.closeOutline,
-              size: 21,
-              color: isHovered ? AppColors.white : (isWindowActive ? widget.iconColor : AppColors.darkGrey),
-            ),
+            child: Icon(Ionicons.closeOutline, size: 21, color: isHovered ? AppColors.white : (isWindowActive ? widget.iconColor : AppColors.darkGrey)),
           ),
         ),
       ),

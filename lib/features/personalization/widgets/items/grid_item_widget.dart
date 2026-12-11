@@ -15,7 +15,7 @@ class GridItemWidget extends StatelessWidget {
     return ScaleOnTap(
       onTap: () => Navigator.pop(context),
       child: Container(
-        decoration: BoxDecoration(color: context.isDarkMode ? AppColors.softNight : AppColors.grey, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: context.isDarkMode ? AppColors.greenCardDark : AppColors.grey, borderRadius: BorderRadius.circular(16)),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
           onTap: onTap,

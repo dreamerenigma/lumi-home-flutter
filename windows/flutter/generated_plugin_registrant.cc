@@ -6,6 +6,7 @@
 
 #include "generated_plugin_registrant.h"
 
+#include <ambient_light/ambient_light_plugin_c_api.h>
 #include <camera_windows/camera_windows.h>
 #include <connectivity_plus/connectivity_plus_windows_plugin.h>
 #include <desktop_webview_window/desktop_webview_window_plugin.h>
@@ -21,6 +22,8 @@
 #include <window_to_front/window_to_front_plugin.h>
 
 void RegisterPlugins(flutter::PluginRegistry* registry) {
+  AmbientLightPluginCApiRegisterWithRegistrar(
+      registry->GetRegistrarForPlugin("AmbientLightPluginCApi"));
   CameraWindowsRegisterWithRegistrar(
       registry->GetRegistrarForPlugin("CameraWindows"));
   ConnectivityPlusWindowsPluginRegisterWithRegistrar(

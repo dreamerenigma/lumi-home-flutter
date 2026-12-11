@@ -134,7 +134,7 @@ class _CitySelectionBottomSheetState extends State<CitySelectionBottomSheet> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Container(
-        constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.95),
+        constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.96),
         decoration: BoxDecoration(color: AppColors.youngNight, borderRadius: const BorderRadius.vertical(top: Radius.circular(25))),
         child: Padding(
           padding: const EdgeInsets.all(20),

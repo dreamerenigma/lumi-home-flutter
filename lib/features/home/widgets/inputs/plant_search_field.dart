@@ -40,7 +40,7 @@ class PlantSearchField extends StatelessWidget {
                   hintStyle: TextStyle(color: AppColors.buttonDisabled, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
                   prefixIcon: Icon(Icons.search, size: 23, color: AppColors.buttonDisabled),
                   filled: true,
-                  fillColor: AppColors.darkBackground,
+                  fillColor: AppColors.circleGreenDark,
                   contentPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 2),
                   enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: BorderSide(color: AppColors.greenDark, width: 1.5)),
                   focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: BorderSide(color: AppColors.greenDark, width: 1.5)),

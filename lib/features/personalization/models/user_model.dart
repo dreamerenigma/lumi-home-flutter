@@ -11,12 +11,7 @@ class UserModel {
     required this.profilePicture,
   });
 
-  static UserModel empty() => UserModel(
-    id: '',
-    name: '',
-    email: '',
-    profilePicture: '',
-  );
+  static UserModel empty() => UserModel(id: '', name: '', email: '', profilePicture: '');
 
   Map<String, dynamic> toMap() {
     return {

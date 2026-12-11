@@ -3,6 +3,7 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
+  ambient_light
   desktop_webview_window
   emoji_picker_flutter
   file_selector_linux

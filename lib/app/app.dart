@@ -11,7 +11,6 @@ import 'package:lumi_home/utils/constants/app_colors.dart';
 import 'package:lumi_home/utils/devices/device_utility.dart';
 import 'package:lumi_home/utils/platforms/platform_utils.dart';
 import 'package:lumi_home/utils/theme/theme.dart';
-import '../bindings/general_bindings.dart';
 import '../features/personalization/controllers/language_controller.dart';
 import '../features/personalization/controllers/themes_controller.dart';
 import '../features/splash/screens/main_window_screen.dart';
@@ -35,19 +34,44 @@ Future<void> initApp() async {
   setupWindow();
 }
 
-class App extends StatelessWidget {
+class App extends StatefulWidget {
   const App({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final LanguageController languageController = Get.find<LanguageController>();
-    final ThemesController themesController = Get.find<ThemesController>();
-    final backButtonNotifier = ValueNotifier<bool>(false);
-    final currentRouteNotifier = ValueNotifier<String?>(null);
-    final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+  State<App> createState() => _AppState();
+}
 
+class _AppState extends State<App> {
+  late final ValueNotifier<bool> backButtonNotifier;
+  late final ValueNotifier<String?> currentRouteNotifier;
+  late final GlobalKey<NavigatorState> navigatorKey;
+  late final RouteNotifierObserver routeNotifierObserver;
+  late final BackButtonObserver backButtonObserver;
+  late final LanguageController languageController;
+  late final ThemesController themesController;
+
+  @override
+  void initState() {
+    super.initState();
+    backButtonNotifier = ValueNotifier<bool>(false);
+    currentRouteNotifier = ValueNotifier<String?>(null);
+    navigatorKey = GlobalKey<NavigatorState>();
+    routeNotifierObserver = RouteNotifierObserver(currentRouteNotifier);
+    backButtonObserver = BackButtonObserver(backButtonNotifier);
+    languageController = Get.find<LanguageController>();
+    themesController = Get.find<ThemesController>();
+  }
+
+  @override
+  void dispose() {
+    backButtonNotifier.dispose();
+    currentRouteNotifier.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return GetMaterialApp(
-      initialBinding: GeneralBindings(),
       initialRoute: Routes.splash,
       debugShowCheckedModeBanner: false,
       themeMode: themesController.themeMode.value,

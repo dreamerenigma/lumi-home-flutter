@@ -10,14 +10,12 @@ Future<bool?> showConfirmClearCashDialog(BuildContext context) {
     barrierDismissible: true,
     barrierLabel: 'Dismiss',
     pageBuilder: (context, animation1, animation2) {
-      final horizontalPadding = 24.0;
-
       return SafeArea(
         child: Center(
           child: FractionallySizedBox(
             widthFactor: 1.0,
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+              padding: EdgeInsets.symmetric(horizontal: 20),
               child: Material(
                 borderRadius: BorderRadius.circular(16),
                 color: context.isDarkMode ? AppColors.mildNight : AppColors.white,

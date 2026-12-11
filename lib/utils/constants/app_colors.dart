@@ -10,6 +10,14 @@ class AppColors {
   static const Color blueAccent = Color(0xFF90CAF9);
   static const Color accent = Color(0xFFB0C7FF);
   static const Color secondary = Color(0xFFFFE24B);
+  static const Color backgroundGreenDark = Color(0xFF111D19);
+  static const Color circleGreenDark = Color(0xFF13221E);
+  static const Color greenCardDark = Color(0xFF212E26);
+  static const Color bottomDialogGreenDark = Color(0xFF192B24);
+  static const Color dialogGreenDark = Color(0xFF203730);
+  static const Color dividerGreenDark = Color(0xFF2E3E35);
+  static const Color foregroundPrimary = Color(0xFF435A4E);
+  static const Color foregroundPrimaryDark = Color(0xFF324338);
 
   // Error and validation colors
   static const Color error = Color(0xffFF5151);
@@ -81,6 +89,7 @@ class AppColors {
   static const Color greenColorDark = Color(0xFF2EBF83);
   static const Color ascentGreen = Color(0xFFDCEDC8);
   static const Color ascentBlue = Color(0xFF155E93);
+  static const Color amber = Color(0xFFFFB300);
   static const Color yellow = Color(0xFFF7CC76);
   static const Color yellowDark = Color(0xFFDD9942);
   static const Color accentYellow = Color(0xFF7F6100);
