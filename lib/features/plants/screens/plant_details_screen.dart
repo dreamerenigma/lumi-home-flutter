@@ -1,5 +1,7 @@
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:lumi_home/common/widgets/animations/scale_on_tap.dart';
 import 'package:lumi_home/common/widgets/dividers/custom_divider.dart';
 import 'package:lumi_home/common/widgets/switches/custom_switch.dart';
 import 'package:lumi_home/core/enum/plant_timeline_event_type.dart';
@@ -315,7 +317,7 @@ class _PlantDetailsScreenState extends State<PlantDetailsScreen> with SingleTick
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: AppColors.youngNight, borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(color: AppColors.greenCardDark, borderRadius: BorderRadius.circular(14)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -339,7 +341,7 @@ class _PlantDetailsScreenState extends State<PlantDetailsScreen> with SingleTick
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
-      decoration: BoxDecoration(color: AppColors.youngNight, borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(color: AppColors.greenCardDark, borderRadius: BorderRadius.circular(14)),
       child: Row(
         children: [
           if (event.type == PlantTimelineEventType.watered) ...[
@@ -361,7 +363,7 @@ class _PlantDetailsScreenState extends State<PlantDetailsScreen> with SingleTick
     return Container(
       height: 80,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-      decoration: BoxDecoration(color: AppColors.youngNight),
+      decoration: BoxDecoration(color: AppColors.bottomDialogGreenDark),
       child: Row(
         children: [
           Expanded(
@@ -374,8 +376,9 @@ class _PlantDetailsScreenState extends State<PlantDetailsScreen> with SingleTick
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.greenColorDark,
                     foregroundColor: AppColors.transparent,
+                    splashFactory: NoSplash.splashFactory,
                     elevation: 0,
-                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(35)),
                     side: BorderSide.none,
                   ),
@@ -393,10 +396,11 @@ class _PlantDetailsScreenState extends State<PlantDetailsScreen> with SingleTick
                 child: OutlinedButton(
                   onPressed: () {},
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.transparent,
                     backgroundColor: AppColors.transparent,
+                    foregroundColor: AppColors.bottomDialogGreenDark,
+                    splashFactory: NoSplash.splashFactory,
                     elevation: 0,
-                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                     side: const BorderSide(color: AppColors.greenColor, width: 1),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(35)),
                   ),
@@ -507,7 +511,7 @@ class _PlantDetailsScreenState extends State<PlantDetailsScreen> with SingleTick
             children: [
               Expanded(child: Text('График ухода', style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.w500))),
               GestureDetector(
-                child: const Icon(Icons.more_horiz, color: AppColors.grey, size: 28),
+                child: const Icon(Icons.more_horiz, size: 28, color: AppColors.grey),
                 onTap: () {
                   showToolsBottomDialog(context, showIncorrectIdentification: true);
                 },
@@ -518,7 +522,7 @@ class _PlantDetailsScreenState extends State<PlantDetailsScreen> with SingleTick
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            decoration: BoxDecoration(color: AppColors.youngNight, borderRadius: BorderRadius.circular(14)),
+            decoration: BoxDecoration(color: AppColors.greenCardDark, borderRadius: BorderRadius.circular(14)),
             child: Column(
               children: [
                 _buildCareOption(
@@ -559,8 +563,10 @@ class _PlantDetailsScreenState extends State<PlantDetailsScreen> with SingleTick
               ),
             ],
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 20),
           _buildCareTools(),
+          const SizedBox(height: 20),
+          _buildGuide()
         ],
       ),
     );
@@ -596,7 +602,7 @@ class _PlantDetailsScreenState extends State<PlantDetailsScreen> with SingleTick
             ),
           ),
           const SizedBox(width: 8),
-          CustomSwitch(value: switchValue, onChanged: onSwitchChanged, switchWidth: 46, switchHeight: 30, thumbSize: 23, thumbPadding: 3)
+          CustomSwitch(value: switchValue, onChanged: onSwitchChanged, activeColor: AppColors.greenColorDark, switchWidth: 46, switchHeight: 30, thumbSize: 23, thumbPadding: 3),
         ],
       ),
     );
@@ -671,7 +677,7 @@ class _PlantDetailsScreenState extends State<PlantDetailsScreen> with SingleTick
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: AppColors.youngNight, borderRadius: BorderRadius.circular(8)),
+          decoration: BoxDecoration(color: AppColors.greenCardDark, borderRadius: BorderRadius.circular(8)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -684,7 +690,7 @@ class _PlantDetailsScreenState extends State<PlantDetailsScreen> with SingleTick
                   Container(
                     width: 28,
                     height: 28,
-                    decoration: BoxDecoration(color: AppColors.softNight, borderRadius: BorderRadius.circular(30)),
+                    decoration: BoxDecoration(color: AppColors.circleGreenDark, borderRadius: BorderRadius.circular(30)),
                     child: Icon(Icons.arrow_forward_ios_rounded, size: 16, color: AppColors.darkGrey),
                   ),
                 ],
@@ -700,7 +706,7 @@ class _PlantDetailsScreenState extends State<PlantDetailsScreen> with SingleTick
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: AppColors.youngNight, borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(color: AppColors.greenCardDark, borderRadius: BorderRadius.circular(14)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -719,12 +725,140 @@ class _PlantDetailsScreenState extends State<PlantDetailsScreen> with SingleTick
           const SizedBox(width: 10),
           GestureDetector(
             onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-              child: Text(buttonText, style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w500)),
+            child: ScaleOnTap(
+              onTap: () {},
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                decoration: BoxDecoration(color: AppColors.greenColor, borderRadius: BorderRadius.circular(35)),
+                child: Text(buttonText, style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w500)),
+              ),
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildGuide() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(child: Text('Гиды', style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.w500))),
+            GestureDetector(
+              onTap: () {},
+              child: const Icon(Icons.more_horiz, size: 28, color: AppColors.grey),
+            ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        Row(
+          children: [
+            Expanded(
+              child: _buildSmallCareCard(
+                icon: AppVectors.waterCalculator,
+                title: 'Полив в декабре',
+                subtitle: 'Каждые 30 дней',
+                onTap: () {},
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _buildSmallCareCard(
+                icon: AppVectors.fertilizers,
+                iconColor: AppColors.blueGreen,
+                iconSize: 30,
+                title: 'Удобрение',
+                subtitle: 'Один раз весной',
+                onTap: () {},
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        _buildWideCareCard(
+          icon: AppVectors.flower,
+          iconColor: AppColors.greenColorDark,
+          iconSize: 30,
+          title: 'Распространение',
+          subtitle: 'Порезы',
+          onTap: () {},
+        ),
+        const SizedBox(height: 12),
+        _buildWideCareCard(
+          icon: AppVectors.reproduction,
+          iconColor: AppColors.buttonRed,
+          iconSize: 30,
+          title: 'Размножение',
+          subtitle: 'Рання весна, осень',
+          onTap: () {},
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSmallCareCard({required String icon, required String title, required String subtitle, required VoidCallback onTap, Color? iconColor, double iconSize = 25}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(color: AppColors.greenCardDark, borderRadius: BorderRadius.circular(14)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                SvgPicture.asset(icon, width: iconSize, height: iconSize, colorFilter: iconColor != null ? ColorFilter.mode(iconColor, BlendMode.srcIn) : null),
+                Container(
+                  width: 30,
+                  height: 30,
+                  decoration: BoxDecoration(color: AppColors.circleGreenDark, shape: BoxShape.circle),
+                  child: const Icon(Icons.keyboard_arrow_right_rounded, size: 23, color: AppColors.white),
+                ),
+              ],
+            ),
+            const SizedBox(height: 18),
+            Text(title, style: TextStyle(color: AppColors.buttonDisabled, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w500)),
+            const SizedBox(height: 2),
+            Text(subtitle, style: TextStyle(color: context.isDarkMode ? AppColors.white : AppColors.black, fontSize: 17, fontWeight: FontWeight.w400, height: 1.3)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildWideCareCard({required String icon, required String title, required String subtitle, required VoidCallback onTap, Color? iconColor, double iconSize = 25}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(color: AppColors.greenCardDark, borderRadius: BorderRadius.circular(14)),
+        child: Row(
+          children: [
+            SvgPicture.asset(icon, width: iconSize, height: iconSize, colorFilter: iconColor != null ? ColorFilter.mode(iconColor, BlendMode.srcIn) : null),
+            const SizedBox(width: 13),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: TextStyle(color: AppColors.white, fontSize: 17, fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 5),
+                  Text(subtitle, style: TextStyle(color: AppColors.grey, fontSize: 15, fontWeight: FontWeight.w400, height: 1.3)),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            Container(
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(color: AppColors.circleGreenDark, shape: BoxShape.circle),
+              child: const Icon(Icons.keyboard_arrow_right_rounded, size: 23, color: AppColors.white),
+            ),
+          ],
+        ),
       ),
     );
   }

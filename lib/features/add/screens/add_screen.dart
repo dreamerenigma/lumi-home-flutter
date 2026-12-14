@@ -1,7 +1,6 @@
 import 'dart:developer';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:lumi_home/common/widgets/overlays/bottom_blur_overlay.dart';
 import 'package:lumi_home/core/enum/planting_material_type.dart';
 import 'package:lumi_home/core/enum/progress_item_position_type.dart';
 import 'package:lumi_home/core/services/journals/journal_firestore_service.dart';
@@ -447,7 +446,7 @@ class _AddScreenState extends State<AddScreen> {
                                 ),
                                 Row(
                                   children: [
-                                    buildProgressItem(title: 'Название Дневника', isCompleted: hasDiaryTitle, position: ProgressItemPositionType.first, onTap: () => scrollToSection(titleSectionKey)),
+                                    buildProgressItem(title: 'Название дневника', isCompleted: hasDiaryTitle, position: ProgressItemPositionType.first, onTap: () => scrollToSection(titleSectionKey)),
                                     const SizedBox(width: 1.5),
                                     buildProgressItem(title: 'Сорта', isCompleted: hasPlantingMaterial, position: ProgressItemPositionType.middle, onTap: () => scrollToSection(plantingSectionKey)),
                                     const SizedBox(width: 1.5),
@@ -510,7 +509,6 @@ class _AddScreenState extends State<AddScreen> {
                     ),
                   ),
                 ),
-                const BottomBlurOverlay(),
               ],
             ),
           ),

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Скачано с сайта svg4.ru / Downloaded from svg4.ru -->
+
+<svg
+   width="800"
+   height="800"
+   viewBox="0 0 800 800"
+   version="1.1"
+   id="svg4"
+   sodipodi:docname="wc.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs4" />
+  <sodipodi:namedview
+     id="namedview4"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.13931523"
+     inkscape:cx="-319.4195"
+     inkscape:cy="735.74154"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg4" />
+  <path
+     fill="var(--ci-primary-color, #000000)"
+     d="m 207.4135,224.83499 a 94.54779,94.54779 0 1 0 -94.54779,-94.54779 94.653162,94.653162 0 0 0 94.54779,94.54779 z m 0,-140.227362 A 45.67957,45.67957 0 1 1 161.73393,130.2872 45.733019,45.733019 0 0 1 207.4135,84.607628 Z"
+     class="ci-primary"
+     id="path1"
+     style="stroke-width:0;stroke-dasharray:none" />
+  <path
+     fill="var(--ci-primary-color, #000000)"
+     d="M 274.60731,243.42935 H 140.2197 A 73.383269,73.383269 0 0 0 66.917373,316.73168 V 548.85573 H 115.78559 V 768.76272 H 299.04142 V 548.85573 h 48.86822 V 316.73168 a 73.383269,73.383269 0 0 0 -73.30233,-73.30233 z m 24.43411,256.55815 h -48.86823 v 219.907 H 164.65382 V 499.9875 H 115.78559 V 316.73168 a 24.463126,24.463126 0 0 1 24.43411,-24.43411 h 134.38761 a 24.463126,24.463126 0 0 1 24.43411,24.43411 z"
+     class="ci-primary"
+     id="path2"
+     style="stroke-width:0;stroke-dasharray:none" />
+  <path
+     fill="var(--ci-primary-color, #000000)"
+     d="m 571.00529,224.83499 a 94.54779,94.54779 0 1 0 -94.54779,-94.54779 94.653162,94.653162 0 0 0 94.54779,94.54779 z m 0,-140.227362 A 45.67957,45.67957 0 1 1 525.32571,130.2872 45.733019,45.733019 0 0 1 571.00529,84.607628 Z"
+     class="ci-primary"
+     id="path3"
+     style="stroke-width:0;stroke-dasharray:none" />
+  <path
+     fill="var(--ci-primary-color, #000000)"
+     d="M 656.02224,306.58236 A 94.049945,94.049945 0 0 0 479.12997,304.45659 L 384.56081,556.6441 v 65.51396 h 97.73643 V 768.76272 H 641.11897 V 622.15806 h 97.73643 v -77.42559 z m 33.96495,266.70748 H 592.25074 V 719.8945 H 531.16546 V 573.28984 h -97.73643 v -7.78837 l 91.4584,-243.88297 a 45.180197,45.180197 0 0 1 84.97725,1.02165 l 80.12251,230.33884 z"
+     class="ci-primary"
+     id="path4"
+     style="stroke-width:0;stroke-dasharray:none" />
+</svg>

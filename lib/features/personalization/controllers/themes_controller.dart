@@ -71,12 +71,11 @@ class ThemesController extends GetxController {
       builder: (dialogContext) {
         return StatefulBuilder(
           builder: (context, setDialogState) {
-            final isDark = context.isDarkMode;
-            final iconColor = isDark ? AppColors.white : AppColors.black;
+            final iconColor = context.isDarkMode ? AppColors.white : AppColors.black;
             final accentColor = colorsController.getColor(colorsController.selectedColorScheme.value,);
 
             return AlertDialog(
-              backgroundColor: isDark ? AppColors.blackGrey : AppColors.white,
+              backgroundColor: context.isDarkMode ? AppColors.blackGrey : AppColors.white,
               title: Text(S.of(context).selectTheme),
               contentPadding: EdgeInsets.zero,
               titlePadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -132,7 +131,7 @@ class ThemesController extends GetxController {
                     backgroundColor: accentColor.withAlpha(26),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                   ),
-                  child: Text(S.of(context).cancel, style: TextStyle(color: accentColor, fontSize: AppSizes.fontSizeSm)),
+                  child: Text(S.of(context).cancel, style: TextStyle(color: accentColor, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w400)),
                 ),
                 TextButton(
                   onPressed: () {
@@ -144,7 +143,7 @@ class ThemesController extends GetxController {
                     backgroundColor: accentColor.withAlpha(26),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                   ),
-                  child: Text(S.of(context).ok, style: TextStyle(color: accentColor, fontSize: AppSizes.fontSizeSm)),
+                  child: Text(S.of(context).ok, style: TextStyle(color: accentColor, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w400)),
                 ),
               ],
             );

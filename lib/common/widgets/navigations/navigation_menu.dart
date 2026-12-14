@@ -7,7 +7,6 @@ import 'package:lumi_home/utils/constants/app_vectors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:heroicons/heroicons.dart';
-import 'package:iconsax/iconsax.dart';
 import 'package:lumi_home/routes/custom_page_route.dart';
 import 'package:lumi_home/utils/constants/app_colors.dart';
 import 'package:lumi_home/utils/helpers/helper_functions.dart';
@@ -26,8 +25,15 @@ class NavigationMenu extends StatefulWidget {
 }
 
 class _NavigationMenuState extends State<NavigationMenu> {
+  late final NavigationController navigationController;
   final GlobalKey<NavigatorState> innerNavigatorKey = GlobalKey<NavigatorState>();
   final RxBool _showBottomNavigation = true.obs;
+
+  @override
+  void initState() {
+    super.initState();
+    navigationController = Get.put(NavigationController(), permanent: true);
+  }
 
   void _updateBottomNavigation() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -110,6 +116,11 @@ class _NavigationMenuState extends State<NavigationMenu> {
         label: 'Диагноз',
       ),
       NavItemData(icon: Icon(PhosphorIcons.plant(PhosphorIconsStyle.regular)), activeIcon: Icon(PhosphorIcons.plant(PhosphorIconsStyle.fill)), label: S.of(context).plants),
+      // NavItemData(
+      //   icon: SvgPicture.asset(AppVectors.forumOutline, width: 30, height: 30, colorFilter: ColorFilter.mode(context.isDarkMode ? AppColors.white : AppColors.black, BlendMode.srcIn)),
+      //   activeIcon: SvgPicture.asset(AppVectors.forumFilled, width: 30, height: 30, colorFilter: ColorFilter.mode(AppColors.primary, BlendMode.srcIn)),
+      //   label: 'Форум',
+      // ),
       NavItemData(
         icon: Obx(() {
           final userController = Get.find<UserController>();
@@ -123,31 +134,44 @@ class _NavigationMenuState extends State<NavigationMenu> {
             width: 22,
             height: 22,
             decoration: BoxDecoration(shape: BoxShape.circle, image: networkImage.isNotEmpty ? DecorationImage(image: NetworkImage(networkImage), fit: BoxFit.cover) : null),
-            child: networkImage.isEmpty ? const Icon(Iconsax.user) : null,
+            child: networkImage.isEmpty
+              ? SvgPicture.asset(AppVectors.user, width: 30, height: 30, colorFilter: ColorFilter.mode(context.isDarkMode ? AppColors.white : AppColors.black, BlendMode.srcIn))
+              : null,
           );
         }),
-        activeIcon: Obx(() {
-          final userController = Get.find<UserController>();
-          final networkImage = userController.user.value.profilePicture;
-
-          return Container(
-            width: 22,
-            height: 22,
-            decoration: BoxDecoration(shape: BoxShape.circle, image: networkImage.isNotEmpty ? DecorationImage(image: NetworkImage(networkImage), fit: BoxFit.cover) : null),
-            child: networkImage.isEmpty ? const Icon(Iconsax.user) : null,
-          );
-        }),
+        activeIcon: buildProfileIcon(),
         label: S.of(context).profile,
       ),
     ];
 
     return Container(
-        padding: const EdgeInsets.symmetric(vertical: 5),
-        decoration: BoxDecoration(color: darkMode ? AppColors.greenCardDark : AppColors.white, borderRadius: BorderRadius.circular(35)),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: List.generate(items.length, (index) => NavItemWidget(item: items[index], index: index, itemCount: items.length)),
-        )
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      decoration: BoxDecoration(color: darkMode ? AppColors.greenCardDark : AppColors.white, borderRadius: BorderRadius.circular(35)),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: List.generate(items.length, (index) => NavItemWidget(item: items[index], index: index, itemCount: items.length)),
+      ),
     );
+  }
+
+  Widget buildProfileIcon() {
+    return Obx(() {
+      final userController = Get.find<UserController>();
+
+      if (userController.imageUploading.value) {
+        return const ShimmerEffect(width: 30, height: 30, radius: 30);
+      }
+
+      final imageUrl = userController.user.value.profilePicture;
+
+      return Container(
+        width: 22,
+        height: 22,
+        decoration: BoxDecoration(shape: BoxShape.circle, image: imageUrl.isNotEmpty ? DecorationImage(image: NetworkImage(imageUrl), fit: BoxFit.cover) : null),
+        child: imageUrl.isEmpty
+          ? SvgPicture.asset(AppVectors.user, width: 30, height: 30, colorFilter: ColorFilter.mode(AppColors.primary, BlendMode.srcIn))
+          : null,
+      );
+    });
   }
 }

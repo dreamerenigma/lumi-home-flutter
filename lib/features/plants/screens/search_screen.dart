@@ -1,4 +1,5 @@
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get_utils/src/extensions/context_extensions.dart';
 import 'package:lumi_home/features/plants/models/plant_model.dart';
 import 'package:lumi_home/features/plants/models/user_plant_model.dart';
 import 'package:lumi_home/features/plants/widgets/lists/plant_history_list.dart';
@@ -82,7 +83,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   Expanded(
                     child: Container(
                       height: 40,
-                      decoration: BoxDecoration(color: AppColors.youngNight, borderRadius: BorderRadius.circular(35)),
+                      decoration: BoxDecoration(color: AppColors.greenCardDark, borderRadius: BorderRadius.circular(35)),
                       child: TextSelectionTheme(
                         data: TextSelectionThemeData(
                           cursorColor: AppColors.primary,
@@ -95,15 +96,17 @@ class _SearchScreenState extends State<SearchScreen> {
                           onChanged: _onSearchChanged,
                           textInputAction: TextInputAction.search,
                           textCapitalization: TextCapitalization.sentences,
+                          style: TextStyle(color: context.isDarkMode ? AppColors.white : AppColors.black, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
                           decoration: InputDecoration(
                             hintText: 'Поиск растений',
-                            hintStyle: TextStyle(color: AppColors.darkGrey, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w400),
+                            hintStyle: TextStyle(color: AppColors.darkGrey, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
                             prefixIcon: Icon(Icons.search, size: 23, color: AppColors.darkGrey),
                             suffixIcon: query.isNotEmpty ? IconButton(onPressed: _clearSearch, icon: Icon(Icons.close, size: 20, color: AppColors.darkGrey)) : null,
                             border: InputBorder.none,
                             enabledBorder: InputBorder.none,
                             focusedBorder: InputBorder.none,
-                            contentPadding: const EdgeInsets.only(top: 4),
+                            contentPadding: const EdgeInsets.only(left: 8, right: 8, top: 6),
+                            prefixIconConstraints: const BoxConstraints(minWidth: 40, minHeight: 40),
                           ),
                         ),
                       ),
@@ -114,7 +117,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     onTap: () {
                       Navigator.pop(context);
                     },
-                    child: Text('Отмена', style: TextStyle(color: AppColors.primary, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w600)),
+                    child: Text('Отмена', style: TextStyle(color: AppColors.primary, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w500)),
                   ),
                 ],
               ),

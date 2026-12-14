@@ -45,11 +45,16 @@ class _JournalDetailsScreenState extends State<JournalDetailsScreen> {
   bool isSending = false;
   bool isEmojiPickerVisible = false;
   bool isEquipmentExpanded = true;
+  bool isCommentExpanded = true;
   List<AssetEntity> selectedImages = [];
   JournalCommentModel? replyingToComment;
+  String? _expandedReactionCommentId;
 
   String get journalId => widget.journal['id']?.toString() ?? '';
   String get journalAuthorId => widget.journal['authorId']?.toString() ?? '';
+  String? get currentUserId => FirebaseAuth.instance.currentUser?.uid;
+
+  static const List<String> _availableReactions = ['💚', '👏', '🌱', '😂'];
 
   String _formatCommentDate(DateTime date) {
     final day = date.day.toString().padLeft(2, '0');
@@ -92,6 +97,7 @@ class _JournalDetailsScreenState extends State<JournalDetailsScreen> {
     super.initState();
     commentsStream = journalService.getComments(journalId);
     _loadEquipmentState();
+    _loadCommentsState();
   }
 
   @override
@@ -159,6 +165,30 @@ class _JournalDetailsScreenState extends State<JournalDetailsScreen> {
 
   void _hideJournal() {}
 
+  void _toggleReactionPanel(JournalCommentModel comment) {
+    if (comment.authorId == currentUserId) return;
+
+    setState(() {
+      _expandedReactionCommentId = _expandedReactionCommentId == comment.id ? null : comment.id;
+    });
+  }
+
+  Future<void> _selectReaction(JournalCommentModel comment, String emoji) async {
+    try {
+      await journalService.toggleCommentReaction(journalId: journalId, commentId: comment.id, emoji: emoji);
+
+      if (!mounted) return;
+
+      setState(() {
+        _expandedReactionCommentId = null;
+      });
+    } catch (error) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Не удалось сохранить реакцию')));
+    }
+  }
+
   Future<void> _deleteJournal() async {
     try {
       await journalService.deleteJournal(journalId);
@@ -173,6 +203,10 @@ class _JournalDetailsScreenState extends State<JournalDetailsScreen> {
   }
 
   Future<void> _deleteComment(JournalCommentModel comment) async {}
+
+  void _toggleBookmark() async {}
+
+  void _reportJournal() async {}
 
   Future<void> _sendComment() async {
     final text = commentController.text.trim();
@@ -249,6 +283,27 @@ class _JournalDetailsScreenState extends State<JournalDetailsScreen> {
     });
   }
 
+  Future<void> _loadCommentsState() async {
+    final prefs = await SharedPreferences.getInstance();
+    final savedState = prefs.getBool('comments_expanded_$journalId');
+
+    if (!mounted || savedState == null) return;
+
+    setState(() {
+      isCommentExpanded = savedState;
+    });
+  }
+
+  Future<void> _toggleCommentsExpanded() async {
+    setState(() {
+      isCommentExpanded = !isCommentExpanded;
+    });
+
+    final prefs = await SharedPreferences.getInstance();
+
+    await prefs.setBool('comments_expanded_$journalId', isCommentExpanded);
+  }
+
   Future<void> _saveEquipmentState(bool value) async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -260,6 +315,8 @@ class _JournalDetailsScreenState extends State<JournalDetailsScreen> {
     final title = widget.journal['title']?.toString() ?? 'Без названия';
     final description = widget.journal['description']?.toString() ?? '';
     final images = (widget.journal['images'] as List?)?.whereType<String>().where((image) => image.isNotEmpty).toList() ?? [];
+    final currentUserId = FirebaseAuth.instance.currentUser?.uid;
+    final isOwner = currentUserId != null && currentUserId == journalAuthorId;
 
     return Scaffold(
       appBar: AppBar(
@@ -274,36 +331,62 @@ class _JournalDetailsScreenState extends State<JournalDetailsScreen> {
           icon: SvgPicture.asset(AppVectors.arrowLeft, width: 24, height: 24, colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn)),
         ),
         actions: [
-          AppPopupMenuButton(
-            menuWidth: 230,
-            icon: Icons.settings_outlined,
-            iconSize: 26,
-            offset: const Offset(0, 40),
-            menuColor: AppColors.bottomDialogGreenDark,
-            iconColor: context.isDarkMode ? AppColors.white : AppColors.black,
-            items: [
-              AppPopupMenuItem(
-                text: 'Редактировать',
-                icon: const Icon(Icons.edit_outlined),
-                onTap: _editJournal,
-              ),
-              AppPopupMenuItem(
-                text: 'Склонировать сетап',
-                icon: const Icon(Icons.copy_outlined),
-                onTap: _cloneSetup,
-              ),
-              AppPopupMenuItem(
-                text: 'Скрыть',
-                icon: const Icon(Icons.visibility_off_outlined),
-                onTap: _hideJournal,
-              ),
-              AppPopupMenuItem(
-                text: 'Удалить',
-                icon: const Icon(Icons.delete_outline, size: 25, color: AppColors.buttonRed),
-                color: AppColors.buttonRed,
-                onTap: _deleteJournal,
-              ),
-            ],
+          StreamBuilder<bool>(
+            stream: journalService.isBookmarked(journalId),
+            builder: (context, snapshot) {
+              final isBookmarked = snapshot.data ?? false;
+
+              return AppPopupMenuButton(
+                menuWidth: isOwner ? 230 : 250,
+                icon: Icons.settings_outlined,
+                iconSize: 26,
+                offset: const Offset(0, 40),
+                menuColor: AppColors.bottomDialogGreenDark,
+                iconColor: context.isDarkMode ? AppColors.white : AppColors.black,
+                items: isOwner
+                  ? [
+                      AppPopupMenuItem(
+                        text: 'Редактировать',
+                        icon: const Icon(Icons.edit_outlined),
+                        onTap: _editJournal,
+                      ),
+                      AppPopupMenuItem(
+                        text: 'Склонировать сетап',
+                        icon: const Icon(Icons.copy_outlined),
+                        onTap: _cloneSetup,
+                      ),
+                      AppPopupMenuItem(
+                        text: 'Скрыть',
+                        icon: const Icon(Icons.visibility_off_outlined),
+                        onTap: _hideJournal,
+                      ),
+                      AppPopupMenuItem(
+                        text: 'Удалить',
+                        icon: const Icon(Icons.delete_outline, size: 25, color: AppColors.buttonRed),
+                        color: AppColors.buttonRed,
+                        onTap: _deleteJournal,
+                      ),
+                    ]
+                  : [
+                      AppPopupMenuItem(
+                        text: isBookmarked ? 'В избранном' : 'Сохранить в избранное',
+                        icon: Icon(isBookmarked ? Icons.bookmark : Icons.bookmark_border, color: isBookmarked ? AppColors.white : null),
+                        onTap: _toggleBookmark,
+                      ),
+                      AppPopupMenuItem(
+                        text: 'Склонировать сетап',
+                        icon: const Icon(Icons.copy_outlined),
+                        onTap: _cloneSetup,
+                      ),
+                      AppPopupMenuItem(
+                        text: 'Пожаловаться',
+                        icon: const Icon(Icons.flag_outlined, color: AppColors.buttonRed),
+                        color: AppColors.buttonRed,
+                        onTap: _reportJournal,
+                      ),
+                    ],
+              );
+            }
           ),
         ],
       ),
@@ -390,37 +473,59 @@ class _JournalDetailsScreenState extends State<JournalDetailsScreen> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
-              children: [
-                Text('Комментарии', style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.w600)),
-                if (mainComments.isNotEmpty) ...[
-                  const SizedBox(width: 8),
-                  Text('${mainComments.length}', style: TextStyle(color: AppColors.grey, fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.w600)),
-                ],
-              ],
-            ),
-            const SizedBox(height: 16),
-            if (mainComments.isEmpty)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 20),
-                child: Center(
-                  child: Text(
-                    'Пока нет комментариев.\nБудьте первым!',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: AppColors.grey, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _toggleCommentsExpanded,
+              child: Row(
+                children: [
+                  Text('Комментарии', style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.w600)),
+                  if (mainComments.isNotEmpty) ...[
+                    const SizedBox(width: 8),
+                    Text('${mainComments.length}', style: TextStyle(color: AppColors.grey, fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.w600)),
+                  ],
+                  const Spacer(),
+                  AnimatedRotation(
+                    turns: isCommentExpanded ? 0 : 0.5,
+                    duration: const Duration(milliseconds: 250),
+                    curve: Curves.easeInOut,
+                    child: const Icon(Icons.keyboard_arrow_up_rounded, size: 26, color: AppColors.grey),
                   ),
-                ),
-              )
-            else
-              Column(
-                children: mainComments.map((comment) {
-                  final replies = comments.where((reply) => reply.parentCommentId == comment.id).toList();
-
-                  return _buildCommentCard(comment, replies);
-                }).toList(),
+                ],
               ),
+            ),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeInOut,
+              alignment: Alignment.topCenter,
+              child: isCommentExpanded
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 16),
+
+                      if (mainComments.isEmpty)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 20),
+                          child: Center(
+                            child: Text(
+                              'Пока нет комментариев.\nБудьте первым!',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(color: AppColors.grey, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
+                            ),
+                          ),
+                        )
+                      else
+                        Column(
+                          children: mainComments.map((comment) {
+                            final replies = comments.where((reply) => reply.parentCommentId == comment.id).toList();
+
+                            return _buildCommentCard(comment, replies);
+                          }).toList(),
+                        ),
+                    ],
+                  )
+                : const SizedBox.shrink(),
+            ),
           ],
         );
       },
@@ -478,10 +583,20 @@ class _JournalDetailsScreenState extends State<JournalDetailsScreen> {
                 const SizedBox(height: 6),
                 Text(_formatCommentDate(comment.createdAt), style: TextStyle(color: AppColors.darkGrey, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w400)),
                 const SizedBox(height: 10),
-                GestureDetector(
-                  child: Text('Ответить', style: TextStyle(color: AppColors.greenColor, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w500)),
-                  onTap: () => _replyToComment(comment),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => _replyToComment(comment),
+                      child: Text('Ответить', style: TextStyle(color: AppColors.greenColor, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w500)),
+                    ),
+                    const SizedBox(width: 2),
+                    _buildReactionButton(comment),
+                  ],
                 ),
+                _buildReactionPicker(comment),
+                _buildCommentReactionCounts(comment),
                 if (replies.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(left: 16, right: 16, bottom: 12),
@@ -509,6 +624,77 @@ class _JournalDetailsScreenState extends State<JournalDetailsScreen> {
           TextSpan(text: comment.text),
         ],
       ),
+    );
+  }
+
+  Widget _buildReactionPicker(JournalCommentModel comment) {
+    final isExpanded = _expandedReactionCommentId == comment.id;
+
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeInOut,
+      child: isExpanded
+        ? Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: _availableReactions.map((emoji) {
+                return GestureDetector(
+                  onTap: () => _selectReaction(comment, emoji),
+                  child: Container(
+                    width: 40,
+                    height: 40,
+                    margin: const EdgeInsets.only(right: 8),
+                    decoration: BoxDecoration(color: AppColors.dialogGreenDark, borderRadius: BorderRadius.circular(12)),
+                    alignment: Alignment.center,
+                    child: Text(emoji, style: const TextStyle(fontSize: 22)),
+                  ),
+                );
+              }).toList(),
+            ),
+          )
+        : const SizedBox.shrink(),
+    );
+  }
+
+  Widget _buildCommentReactionCounts(JournalCommentModel comment) {
+    return StreamBuilder<Map<String, int>>(
+      stream: journalService.getCommentReactions(journalId, comment.id),
+      builder: (context, snapshot) {
+        final reactions = snapshot.data;
+
+        if (reactions == null) {
+          return const SizedBox.shrink();
+        }
+
+        final activeReactions = reactions.entries.where((entry) => entry.value > 0).toList();
+
+        if (activeReactions.isEmpty) {
+          return const SizedBox.shrink();
+        }
+
+        return Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: activeReactions.map((entry) {
+              return Container(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                decoration: BoxDecoration(color: AppColors.dialogGreenDark, borderRadius: BorderRadius.circular(20)),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(entry.key, style: const TextStyle(fontSize: 15)),
+                    const SizedBox(width: 5),
+                    Text(entry.value.toString(), style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeXs)),
+                  ],
+                ),
+              );
+            }).toList(),
+          ),
+        );
+      },
     );
   }
 
@@ -611,14 +797,14 @@ class _JournalDetailsScreenState extends State<JournalDetailsScreen> {
                   : null,
               ),
               const SizedBox(width: 8),
-              Expanded(child: Text(reply.authorName, style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w600))),
+              Expanded(child: Text(reply.authorName, style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w600))),
               _buildCommentMenu(reply),
             ],
           ),
           const SizedBox(height: 8),
           _buildCommentText(reply),
           const SizedBox(height: 6),
-          Text(_formatCommentDate(reply.createdAt), style: TextStyle(color: AppColors.darkGrey, fontSize: AppSizes.fontSizeXs, fontWeight: FontWeight.w400)),
+          Text(_formatCommentDate(reply.createdAt), style: TextStyle(color: AppColors.darkGrey, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w400)),
           const SizedBox(height: 8),
           GestureDetector(
             child: Text('Ответить', style: TextStyle(color: AppColors.greenColor, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w500)),
@@ -784,6 +970,30 @@ class _JournalDetailsScreenState extends State<JournalDetailsScreen> {
         const SizedBox(width: 5),
         Text(count.toString(), style: TextStyle(color: AppColors.grey, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w400)),
       ],
+    );
+  }
+
+  Widget _buildReactionButton(JournalCommentModel comment) {
+    final isExpanded = _expandedReactionCommentId == comment.id;
+
+    if (comment.authorId == FirebaseAuth.instance.currentUser?.uid) {
+      return const SizedBox.shrink();
+    }
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => _toggleReactionPanel(comment),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.add_reaction_outlined, size: 17, color: isExpanded ? AppColors.greenColor : AppColors.grey),
+            const SizedBox(width: 8),
+            Text('Реакция', style: TextStyle(color: isExpanded ? AppColors.greenColor : AppColors.grey, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w500)),
+          ],
+        ),
+      ),
     );
   }
 

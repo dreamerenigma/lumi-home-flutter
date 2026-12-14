@@ -22,7 +22,7 @@ class ActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final baseColor = context.isDarkMode ? AppColors.mildNight : AppColors.lightGrey;
+    final baseColor = context.isDarkMode ? AppColors.greenCardDark : AppColors.lightGrey;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -30,8 +30,9 @@ class ActionTile extends StatelessWidget {
         color: AppColors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
-          splashColor: context.isDarkMode ? AppColors.lightSoftNight : AppColors.grey,
-          highlightColor: context.isDarkMode ? AppColors.lightSoftNight : AppColors.grey,
+          splashColor: context.isDarkMode ? AppColors.foregroundPrimaryDark : AppColors.grey,
+          highlightColor: context.isDarkMode ? AppColors.foregroundPrimaryDark : AppColors.grey,
+          hoverColor: context.isDarkMode ? AppColors.foregroundPrimaryDark : AppColors.grey,
           onTap: onTap,
           child: Ink(
             decoration: BoxDecoration(
@@ -46,7 +47,7 @@ class ActionTile extends StatelessWidget {
                   const SizedBox(width: 24),
                   Expanded(child: Text(title, style: TextStyle(color: AppColors.primary, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.bold))),
                   if (!isAddButton)
-                    Icon(isSelected ? Icons.check_circle_rounded : Icons.radio_button_unchecked, size: 25, color: isSelected ? AppColors.primary : (context.isDarkMode ? AppColors.darkerGrey : AppColors.softGrey)),
+                    Icon(isSelected ? Icons.check_circle_rounded : Icons.radio_button_unchecked, size: 25, color: isSelected ? AppColors.primary : (context.isDarkMode ? AppColors.dividerGreenDark : AppColors.softGrey)),
                 ],
               ),
             ),

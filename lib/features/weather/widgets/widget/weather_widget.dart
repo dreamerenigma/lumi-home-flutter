@@ -19,19 +19,46 @@ class WeatherWidget extends StatelessWidget {
   String get weatherIcon {
     if (weather == null) return AppVectors.cloudy;
 
-    final code = weather!.weatherCode;
-
-    if (code == 0) return AppVectors.sun;
-
-    if ([1, 2, 3].contains(code)) {
-      return AppVectors.cloudy;
+    switch (weather!.weatherCode) {
+      case 0:
+        return AppVectors.sun;
+      case 1:
+      case 2:
+        return AppVectors.cloudySun;
+      case 3:
+        return AppVectors.cloudy;
+      case 45:
+      case 48:
+        return AppVectors.fog;
+      case 51:
+      case 53:
+      case 55:
+      case 56:
+      case 57:
+      case 61:
+      case 63:
+      case 65:
+      case 66:
+      case 67:
+      case 80:
+      case 81:
+      case 82:
+        return AppVectors.cloudRain;
+      case 71:
+      case 73:
+      case 75:
+      case 77:
+      case 85:
+      case 86:
+        return AppVectors.cloudSnow;
+      case 95:
+      case 96:
+      case 97:
+      case 99:
+        return AppVectors.thunderstormsHail;
+      default:
+        return AppVectors.cloudy;
     }
-
-    if ([45, 48].contains(code)) {
-      return AppVectors.cloudy;
-    }
-
-    return AppVectors.cloudy;
   }
 
   @override

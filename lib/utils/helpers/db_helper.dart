@@ -11,11 +11,10 @@ class DBHelper {
     if (_db != null) return _db!;
 
     final path = join(await getDatabasesPath(), 'app.db');
-    // await deleteDatabase(path);
 
     _db = await openDatabase(
       path,
-      version: 2,
+      version: 3,
       onCreate: (db, version) async {
         await db.execute('''
           CREATE TABLE user(
@@ -23,6 +22,7 @@ class DBHelper {
             email TEXT,
             name TEXT,
             profilePicture TEXT
+            gender TEXT
           )
         ''');
 
@@ -50,19 +50,8 @@ class DBHelper {
       },
 
       onUpgrade: (db, oldVersion, newVersion) async {
-        if (oldVersion < 2) {
-          await db.execute('DROP TABLE IF EXISTS brands');
-
-          await db.execute('''
-          CREATE TABLE brands(
-            id TEXT NOT NULL,
-            name TEXT,
-            image TEXT,
-            type TEXT NOT NULL,
-            isPopular INTEGER,
-            PRIMARY KEY (id, type)
-          )
-        ''');
+        if (oldVersion < 3) {
+          await db.execute('ALTER TABLE user ADD COLUMN gender TEXT');
         }
       },
     );

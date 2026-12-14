@@ -75,6 +75,11 @@ class AppImages {
   static const String tip05Before = "assets/images/tips/tip_05_before.png";
   static const String tip05After = "assets/images/tips/tip_05_after.png";
 
+  /// -- Avatars
+  static const String man = "assets/images/avatars/man.png";
+  static const String oldMan = "assets/images/avatars/old_man.png";
+  static const String woman = "assets/images/avatars/woman.png";
+
   /// -- Placeholders
   static const String strain = "assets/images/placeholders/strain.png";
   static const String plant = "assets/images/placeholders/plant.png";

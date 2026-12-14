@@ -66,7 +66,8 @@ class SettingsSection extends StatelessWidget {
                               children: [
                                 SvgPicture.asset(
                                   option.iconPath,
-                                  width: 20, height: 20,
+                                  width: 20,
+                                  height: 20,
                                   colorFilter: ColorFilter.mode(context.isDarkMode ? AppColors.white : AppColors.black, BlendMode.srcIn),
                                 ),
                                 const SizedBox(width: 8),

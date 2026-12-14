@@ -150,7 +150,7 @@ class _HomeSearchScreenState extends State<HomeSearchScreen> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-      decoration: BoxDecoration(color: AppColors.youngNight, borderRadius: BorderRadius.circular(10)),
+      decoration: BoxDecoration(color: AppColors.greenCardDark, borderRadius: BorderRadius.circular(12)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -166,7 +166,7 @@ class _HomeSearchScreenState extends State<HomeSearchScreen> {
                 const SizedBox(height: 4),
                 GestureDetector(
                   onTap: widget.onStart,
-                  child: Text('Начать', style: TextStyle(color: AppColors.green, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w600)),
+                  child: Text('Начать', style: TextStyle(color: AppColors.green, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w500)),
                 ),
               ],
             ),

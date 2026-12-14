@@ -8,12 +8,12 @@ class AppVectors {
   static const String format = '.svg';
 
   /// -- Social
-  static const String telegram = "assets/vectors/telegram.svg";
-  static const String instagram = "assets/vectors/instagram.svg";
-  static const String youtube = "assets/vectors/youtube.svg";
-  static const String facebook = "assets/vectors/facebook.svg";
-  static const String x = "assets/vectors/x.svg";
-  static const String mail = "assets/vectors/mail.svg";
+  static const String telegram = "assets/vectors/social/telegram.svg";
+  static const String instagram = "assets/vectors/social/instagram.svg";
+  static const String youtube = "assets/vectors/social/youtube.svg";
+  static const String facebook = "assets/vectors/social/facebook.svg";
+  static const String x = "assets/vectors/social/x.svg";
+  static const String mail = "assets/vectors/social/mail.svg";
 
   /// -- Vectors
   static const String logoLight = "assets/vectors/lumi_home_logo_light.svg";
@@ -63,17 +63,26 @@ class AppVectors {
   static const String arrowLeft = "assets/vectors/arrow_left.svg";
   static const String potPlantAdd = "assets/vectors/pot_plant_add.svg";
   static const String emptyPlant = "assets/vectors/empty_plant.svg";
+  static const String emptyWishlist = "assets/vectors/empty_wishlist.svg";
   static const String share = "assets/vectors/share.svg";
   static const String speakerFilled = "assets/vectors/speaker_filled.svg";
   static const String diagnosisOutline = "assets/vectors/diagnosis_outline.svg";
   static const String diagnosisFilled = "assets/vectors/diagnosis_filled.svg";
   static const String potPlant = "assets/vectors/pot_plant.svg";
   static const String sun = "assets/vectors/sun.svg";
+  static const String cloudySun = "assets/vectors/cloudy_sun.svg";
+  static const String cloudSnow = "assets/vectors/cloud_snow.svg";
+  static const String cloudRain = "assets/vectors/cloud_rain.svg";
+  static const String thunderstormsHail = "assets/vectors/thunderstorms_hail.svg";
+  static const String fog = "assets/vectors/fog.svg";
   static const String moon = "assets/vectors/moon.svg";
   static const String alarm = "assets/vectors/alarm.svg";
   static const String cloudy = "assets/vectors/cloudy.svg";
   static const String lampBulb = "assets/vectors/lamp_bulb.svg";
   static const String time = "assets/vectors/time.svg";
+  static const String clock = "assets/vectors/clock.svg";
+  static const String clockFilled = "assets/vectors/clock_filled.svg";
+  static const String clockAdd = "assets/vectors/clock_add.svg";
   static const String fertilizers = "assets/vectors/fertilizers.svg";
   static const String scanClose = "assets/vectors/scan_close.svg";
   static const String cup = "assets/vectors/cup.svg";
@@ -89,6 +98,19 @@ class AppVectors {
   static const String defaultPlant = "assets/vectors/default_plant.svg";
   static const String bookOpen = "assets/vectors/book_open.svg";
   static const String dog = "assets/vectors/dog.svg";
+  static const String deleteUser = "assets/vectors/delete_user.svg";
+  static const String themes = "assets/vectors/themes.svg";
+  static const String user = "assets/vectors/user.svg";
+  static const String articleAddOutline = "assets/vectors/article_add_outline.svg";
+  static const String reminder = "assets/vectors/reminder.svg";
+  static const String calendar = "assets/vectors/calendar.svg";
+  static const String calendarAi = "assets/vectors/calendar_ai.svg";
+  static const String link = "assets/vectors/link.svg";
+  static const String wc = "assets/vectors/wc.svg";
+  static const String forumOutline = "assets/vectors/forum_outline.svg";
+  static const String forumFilled = "assets/vectors/forum_filled.svg";
+  static const String flower = "assets/vectors/flower.svg";
+  static const String reproduction = "assets/vectors/reproduction.svg";
 
   /// -- Diary settings
   static const String seeds = "assets/vectors/diary/seeds.svg";

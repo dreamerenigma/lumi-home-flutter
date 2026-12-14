@@ -1,11 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:lumi_home/core/enum/user_gender_type.dart';
 import 'package:lumi_home/features/personalization/models/user_model.dart';
+import 'package:lumi_home/features/personalization/models/user_profile_model.dart';
 
 class UserFirestoreService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  Future<void> syncUser(UserModel user) async {
+  Future<void> syncUser(UserModel user, {UserGenderType? gender}) async {
     final firebaseUser = FirebaseAuth.instance.currentUser;
 
     if (firebaseUser == null) {
@@ -25,6 +27,7 @@ class UserFirestoreService {
         'uid': user.id,
         'email': user.email,
         'name': user.name,
+        'gender': gender?.name,
         'profilePicture': user.profilePicture,
         'updatedAt': FieldValue.serverTimestamp(),
       };

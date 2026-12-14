@@ -6,13 +6,19 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:lumi_home/common/widgets/headers/app_screen_header.dart';
 import 'package:lumi_home/core/services/personalizations/care_notification_storage_service.dart';
+import 'package:lumi_home/features/personalization/controllers/user_controller.dart';
 import 'package:lumi_home/features/personalization/models/care_notification_settings_model.dart';
 import 'package:lumi_home/features/personalization/models/settings_option_model.dart';
+import 'package:lumi_home/features/personalization/screens/profile/user_profile_screen.dart';
 import 'package:lumi_home/features/personalization/screens/settings/delete_account_screen.dart';
 import 'package:lumi_home/features/personalization/screens/settings/photography_tips_screen.dart';
+import 'package:lumi_home/features/personalization/screens/settings/themes_screen.dart';
 import 'package:lumi_home/features/personalization/widgets/dialogs/care_notification_bottom_sheet.dart';
+import 'package:lumi_home/features/personalization/widgets/dialogs/logout_dialog.dart';
 import 'package:lumi_home/features/personalization/widgets/items/plan_feature_item.dart';
 import 'package:lumi_home/features/utils/widgets/scrolls/no_glow_scroll_behavior.dart';
+import 'package:lumi_home/routes/routes.dart';
+import 'package:lumi_home/utils/helpers/db_helper.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:lumi_home/features/personalization/screens/settings/plan_management_screen.dart';
@@ -38,6 +44,7 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   late final CareNotificationStorageService notificationStorage;
+  late final UserController userController;
   CareNotificationSettingsModel? notificationSettings;
   String cacheSize = '751K';
   bool isAutoSaveEnabled = true;
@@ -46,6 +53,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   void initState() {
     super.initState();
+    userController = Get.find<UserController>();
     notificationStorage = CareNotificationStorageService();
     notificationSettings = notificationStorage.getSettings();
     _loadUserCreatedAt();
@@ -156,6 +164,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             },
                           ),
                           SettingsOptionModel(
+                            iconPath: AppVectors.themes,
+                            title: 'Темы приложения',
+                            onTap: () {
+                              Get.to(() => const ThemesScreen());
+                            },
+                          ),
+                          SettingsOptionModel(
                             iconPath: AppVectors.notification,
                             title: 'Уведомление об уходе',
                             onTap: _openCareNotificationSettings,
@@ -245,14 +260,45 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ],
                       ),
                       const SizedBox(height: 32),
-                      Text('Счет', style: TextStyle(fontSize: AppSizes.fontSizeBg, fontWeight: FontWeight.bold)),
+                      Text('Аккаунт', style: TextStyle(fontSize: AppSizes.fontSizeBg, fontWeight: FontWeight.bold)),
                       const SizedBox(height: 14),
                       SettingsSection(
                         context: context,
                         options: [
-                          SettingsOptionModel(iconPath: AppVectors.entry, title: ' Удалить аккаунт', onTap: () {
+                          SettingsOptionModel(iconPath: AppVectors.user, title: ' Профиль',
+                            onTap: () {
+                              final userId = userController.user.value.id;
+
+                              if (userId.isEmpty) {
+                                Get.snackbar('Ошибка', 'Не удалось определить пользователя');
+                                return;
+                              }
+
+                              Get.to(() => UserProfileScreen(userId: userId));
+                            },
+                          ),
+                          SettingsOptionModel(iconPath: AppVectors.deleteUser, title: ' Удалить аккаунт', onTap: () {
                             Get.to(() => const DeleteAccountScreen());
                           }),
+                          SettingsOptionModel(
+                            iconPath: AppVectors.entry,
+                            title: 'Выйти из аккаунта',
+                            onTap: () async {
+                              final confirmed = await LogoutDialog.showLogoutDialog(
+                                context,
+                                onConfirm: () async {
+                                  await APIs.signOut();
+                                  await DBHelper.clearUser();
+
+                                  Get.find<UserController>().logout();
+                                },
+                              );
+
+                              if (!confirmed || !context.mounted) return;
+
+                              Get.offAllNamed(Routes.signIn);
+                            },
+                          ),
                         ],
                       ),
                       const SizedBox(height: 32),

@@ -1,18 +1,29 @@
+import 'dart:developer';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:lumi_home/common/widgets/overlays/bottom_blur_overlay.dart';
+import 'package:lumi_home/core/services/journals/journal_firestore_service.dart';
 import 'package:lumi_home/features/add/screens/add_screen.dart';
 import 'package:lumi_home/features/journals/screens/journal_details_screen.dart';
 import 'package:lumi_home/features/personalization/widgets/dialogs/tools_bottom_dialog.dart';
 import 'package:lumi_home/features/utils/widgets/dividers/logo_divider.dart';
 import 'package:lumi_home/features/utils/widgets/scrolls/no_glow_scroll_behavior.dart';
+import 'package:lumi_home/providers/navigation_controller.dart';
 import 'package:lumi_home/utils/constants/app_colors.dart';
 import 'package:lumi_home/utils/constants/app_sizes.dart';
 import 'package:lumi_home/utils/constants/app_images.dart';
 import 'package:material_ui/material_ui.dart';
 
 class JournalsScreen extends StatefulWidget {
-  const JournalsScreen({super.key});
+  final int initialTab;
+
+  const JournalsScreen({
+    super.key,
+    this.initialTab = 0,
+  });
 
   @override
   State<JournalsScreen> createState() => _JournalsScreenState();
@@ -22,7 +33,9 @@ class _JournalsScreenState extends State<JournalsScreen> {
   final TextEditingController searchController = TextEditingController();
   late final Stream<QuerySnapshot<Map<String, dynamic>>> myJournalsStream;
   late final Stream<QuerySnapshot<Map<String, dynamic>>> communityJournalsStream;
-  int selectedTab = 0;
+  late final JournalFirestoreService _journalService;
+  final NavigationController navigationController = Get.find<NavigationController>();
+  late int selectedTab;
   String searchQuery = '';
 
   String formatEntriesCount(int count) {
@@ -56,6 +69,8 @@ class _JournalsScreenState extends State<JournalsScreen> {
       myJournalsStream = const Stream<QuerySnapshot<Map<String, dynamic>>>.empty();
       communityJournalsStream = const Stream<QuerySnapshot<Map<String, dynamic>>>.empty();
     }
+    _journalService = JournalFirestoreService();
+    selectedTab = widget.initialTab;
   }
 
   List<Map<String, dynamic>> _mapJournalDocuments(List<QueryDocumentSnapshot<Map<String, dynamic>>> documents) {
@@ -146,12 +161,17 @@ class _JournalsScreenState extends State<JournalsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           _buildTabs(),
-                          if (selectedTab == 1)
-                            _buildMyJournalsSection()
-                          else if (selectedTab == 0)
-                            _buildFeedSection()
-                          else
-                            _buildSubscriptionsPlaceholder(),
+                          Obx(() {
+                            final selectedTab = navigationController.journalsTabIndex.value;
+
+                            if (selectedTab == 1) {
+                              return _buildMyJournalsSection();
+                            } else if (selectedTab == 0) {
+                              return _buildFeedSection();
+                            } else {
+                              return _buildSubscriptionsPlaceholder();
+                            }
+                          }),
                           const SizedBox(height: 25),
                           const LogoDivider(),
                           const SizedBox(height: 100),
@@ -243,33 +263,37 @@ class _JournalsScreenState extends State<JournalsScreen> {
   Widget _buildTabs() {
     final tabs = ['Для вас', 'Мои дневники', 'Подписки'];
 
-    return Padding(
-      padding: const EdgeInsets.only(left: 20, right: 20, top: 10, bottom: 20),
-      child: Row(
-        children: List.generate(tabs.length, (index) {
-          final isSelected = selectedTab == index;
+    return Obx(() {
+      final selectedTab = navigationController.journalsTabIndex.value;
 
-          return Expanded(
-            child: GestureDetector(
-              onTap: () {
-                setState(() => selectedTab = index);
-              },
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                margin: EdgeInsets.only(right: index == tabs.length - 1 ? 0 : 10),
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-                decoration: BoxDecoration(color: isSelected ? AppColors.greenColor : AppColors.greenCardDark, borderRadius: BorderRadius.circular(12)),
-                alignment: Alignment.center,
-                child: Text(
-                  tabs[index],
-                  style: TextStyle(color: AppColors.white, fontSize: 15, fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400), overflow: TextOverflow.ellipsis, maxLines: 1, softWrap: false, textAlign: TextAlign.center,
+      return Padding(
+        padding: const EdgeInsets.only(left: 20, right: 20, top: 10, bottom: 20),
+        child: Row(
+          children: List.generate(tabs.length, (index) {
+            final isSelected = selectedTab == index;
+
+            return Expanded(
+              child: GestureDetector(
+                onTap: () {
+                  navigationController.journalsTabIndex.value = index;
+                },
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  margin: EdgeInsets.only(right: index == tabs.length - 1 ? 0 : 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                  decoration: BoxDecoration(color: isSelected ? AppColors.greenColor : AppColors.greenCardDark, borderRadius: BorderRadius.circular(12)),
+                  alignment: Alignment.center,
+                  child: Text(
+                    tabs[index],
+                    style: TextStyle(color: AppColors.white, fontSize: 15, fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400), overflow: TextOverflow.ellipsis, maxLines: 1, softWrap: false, textAlign: TextAlign.center,
+                  ),
                 ),
               ),
-            ),
-          );
-        }),
-      ),
-    );
+            );
+          }),
+        ),
+      );
+    });
   }
 
   Widget _buildMyJournalsSection() {
@@ -289,13 +313,15 @@ class _JournalsScreenState extends State<JournalsScreen> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _buildSectionTitle('Мои дневники')),
-            const SizedBox(height: 14),
+            if (journals.isNotEmpty) ...[
+              Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: _buildSectionTitle('Мои дневники')),
+              const SizedBox(height: 14),
+            ],
             if (journals.isEmpty)
               _buildEmptyState()
             else
               SizedBox(
-                height: 190,
+                height: 205,
                 child: ScrollConfiguration(
                   behavior: NoGlowScrollBehavior(),
                   child: ListView.separated(
@@ -309,7 +335,6 @@ class _JournalsScreenState extends State<JournalsScreen> {
                   ),
                 ),
               ),
-            const SizedBox(height: 25),
           ],
         );
       },
@@ -323,38 +348,41 @@ class _JournalsScreenState extends State<JournalsScreen> {
       },
       child: Container(
         width: 170,
+        height: 190,
         decoration: BoxDecoration(color: AppColors.greenCardDark, borderRadius: BorderRadius.circular(14)),
         clipBehavior: Clip.antiAlias,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(child: Image.asset(journal['image']?.toString() ?? AppImages.plant, width: double.infinity, fit: BoxFit.cover)),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    width: 131,
-                    child: Text(
-                      journal['title'],
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                  const SizedBox(height: 5),
-                  Row(
-                    children: [
-                      const Icon(Icons.article_outlined, size: 18, color: AppColors.darkGrey),
-                      const SizedBox(width: 5),
-                      Text(
-                        formatEntriesCount((journal['entries'] as num?)?.toInt() ?? 0),
-                        style: TextStyle(color: AppColors.darkGrey, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
+            SizedBox(width: double.infinity, height: 105, child: Image.asset(journal['image']?.toString() ?? AppImages.plant, fit: BoxFit.cover)),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: 131,
+                      child: Text(
+                        journal['title']?.toString() ?? '',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.w500, height: 1.4),
                       ),
-                    ],
-                  ),
-                ],
+                    ),
+                    const SizedBox(height: 5),
+                    Row(
+                      children: [
+                        const Icon(Icons.article_outlined, size: 18, color: AppColors.darkGrey),
+                        const SizedBox(width: 5),
+                        Text(
+                          formatEntriesCount((journal['entries'] as num?)?.toInt() ?? 0),
+                          style: TextStyle(color: AppColors.darkGrey, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
@@ -391,10 +419,7 @@ class _JournalsScreenState extends State<JournalsScreen> {
                 children: [
                   _buildSectionTitle('Дневники сообщества'),
                   if (selectedTab == 0)
-                    GestureDetector(
-                      child: const Icon(Icons.more_horiz, size: 25, color: AppColors.darkGrey),
-                      onTap: () => showToolsBottomDialog(context),
-                    ),
+                    GestureDetector(child: const Icon(Icons.more_horiz, size: 28, color: AppColors.darkGrey), onTap: () => showToolsBottomDialog(context)),
                 ],
               ),
             ),
@@ -422,9 +447,7 @@ class _JournalsScreenState extends State<JournalsScreen> {
     final title = journal['title']?.toString() ?? 'Без названия';
     final description = journal['description']?.toString() ?? '';
     final image = journal['image']?.toString();
-    final entries = journal['entries']?.toString() ?? '0';
-    final likes = journal['likes']?.toString() ?? '0';
-    final comments = journal['comments']?.toString() ?? '0';
+    final journalId = journal['id']?.toString() ?? '';
 
     return GestureDetector(
       onTap: () {
@@ -432,7 +455,7 @@ class _JournalsScreenState extends State<JournalsScreen> {
       },
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 20),
-        decoration: BoxDecoration(color: AppColors.youngNight, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: AppColors.greenCardDark, borderRadius: BorderRadius.circular(16)),
         clipBehavior: Clip.antiAlias,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -442,7 +465,7 @@ class _JournalsScreenState extends State<JournalsScreen> {
               child: Row(
                 children: [
                   CircleAvatar(
-                    radius: 19,
+                    radius: 20,
                     backgroundColor: AppColors.greenDark,
                     backgroundImage: authorAvatar != null && authorAvatar.isNotEmpty ? NetworkImage(authorAvatar) : null,
                     child: authorAvatar == null || authorAvatar.isEmpty ? Text(avatar, style: const TextStyle(color: AppColors.white, fontWeight: FontWeight.w600)) : null,
@@ -452,8 +475,8 @@ class _JournalsScreenState extends State<JournalsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(author, style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w600)),
-                        Text(date, style: TextStyle(color: AppColors.grey, fontSize: 15, fontWeight: FontWeight.w400)),
+                        Text(author, style: TextStyle(color: AppColors.white, fontSize: 17, fontWeight: FontWeight.w500)),
+                        Text(date, style: TextStyle(color: AppColors.buttonDisabled, fontSize: 15, fontWeight: FontWeight.w400)),
                       ],
                     ),
                   ),
@@ -463,15 +486,15 @@ class _JournalsScreenState extends State<JournalsScreen> {
             if (image != null && image.isNotEmpty)
               Image.asset(image, width: double.infinity, height: 205, fit: BoxFit.cover)
             else
-              Image.asset(AppImages.monstera, width: double.infinity, height: 205, fit: BoxFit.cover),
+              Image.asset(AppImages.plant, width: double.infinity, height: 205, fit: BoxFit.cover),
             Padding(
               padding: const EdgeInsets.all(14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(plant, style: TextStyle(color: AppColors.greenColor, fontSize: AppSizes.fontSizeMg, fontWeight: FontWeight.w500)),
-                  const SizedBox(height: 7),
-                  Text(title, style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w600)),
+                  Text(title, style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeXl, fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 2),
+                  Text(plant, style: TextStyle(color: AppColors.greenColor, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w500)),
                   const SizedBox(height: 8),
                   Text(
                     description,
@@ -482,16 +505,36 @@ class _JournalsScreenState extends State<JournalsScreen> {
                   const SizedBox(height: 16),
                   Row(
                     children: [
-                      _buildStatistic(Icons.article_outlined, entries),
-                      const SizedBox(width: 17),
-                      _buildStatistic(Icons.favorite_border_rounded, likes),
-                      const SizedBox(width: 17),
-                      _buildStatistic(Icons.chat_bubble_outline_rounded, comments),
+                      _buildJournalStatistics(journalId),
                       const Spacer(),
-                      GestureDetector(
-                        child: const Icon(Icons.bookmark_border_rounded, size: 25, color: AppColors.grey),
-                        onTap: () {},
-                      ),
+                      if (journalId.isNotEmpty)
+                        StreamBuilder<bool>(
+                          stream: _journalService.isBookmarked(journalId),
+                          builder: (context, snapshot) {
+                            final isBookmarked = snapshot.data ?? false;
+
+                            return GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () async {
+                                try {
+                                  await _journalService.toggleBookmark(journalId);
+                                } catch (error) {
+                                  if (!context.mounted) return;
+
+                                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Не удалось изменить закладки')));
+                                }
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.all(4),
+                                child: Icon(
+                                  isBookmarked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+                                  size: 25,
+                                  color: isBookmarked ? AppColors.greenColor : AppColors.grey,
+                                ),
+                              ),
+                            );
+                          },
+                        ),
                     ],
                   ),
                 ],
@@ -510,6 +553,69 @@ class _JournalsScreenState extends State<JournalsScreen> {
         const SizedBox(width: 5),
         Text(value, style: TextStyle(color: AppColors.grey, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400)),
       ],
+    );
+  }
+
+  Widget _buildJournalStatistics(String journalId) {
+    return StreamBuilder<int>(
+      stream: _journalService.getLikesCount(journalId),
+      builder: (context, likesSnapshot) {
+        return StreamBuilder<int>(
+          stream: _journalService.getCommentsCount(journalId),
+          builder: (context, commentsSnapshot) {
+            final likes = likesSnapshot.data ?? 0;
+            final comments = commentsSnapshot.data ?? 0;
+
+            return Row(
+              children: [
+                _buildStatistic(Icons.article_outlined, '0'),
+                const SizedBox(width: 14),
+                _buildLikeButton(journalId),
+                const SizedBox(width: 2),
+                Text(likes.toString(), style: TextStyle(color: AppColors.grey, fontSize: AppSizes.fontSizeMd)),
+                const SizedBox(width: 17),
+                _buildStatistic(Icons.chat_bubble_outline_rounded, comments.toString()),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildLikeButton(String journalId) {
+    return StreamBuilder<bool>(
+      stream: _journalService.isLiked(journalId),
+      builder: (context, snapshot) {
+        final isLiked = snapshot.data ?? false;
+
+        return Material(
+          color: AppColors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: () async {
+              try {
+                await _journalService.toggleLike(journalId);
+              } catch (error, stackTrace) {
+                log('LIKE ERROR: $error');
+                debugPrintStack(stackTrace: stackTrace);
+
+                if (!context.mounted) return;
+
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('Ошибка лайка: $error'),
+                  ),
+                );
+              }
+            },
+            child: Padding(
+              padding: const EdgeInsets.all(4),
+              child: Icon(isLiked ? Icons.favorite_rounded : Icons.favorite_border_rounded, size: 25, color: isLiked ? AppColors.greenColor : AppColors.grey),
+            ),
+          ),
+        );
+      },
     );
   }
 

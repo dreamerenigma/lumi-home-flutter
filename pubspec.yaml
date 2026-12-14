@@ -1,7 +1,7 @@
 name: lumi_home
-description: "A new Flutter project."
+description: "LumiHome is a smart smart companion for plant care, growth tracking, and gardening"
 publish_to: 'none'
-version: 1.0.4+485
+version: 1.0.6+32
 repository: https://github.com/dreamerenigma/lumi-home
 
 environment:
@@ -123,6 +123,7 @@ flutter:
     - assets/fonts/
     - assets/images/logos/
     - assets/images/
+    - assets/images/avatars/
     - assets/images/brands/air_conditioners/
     - assets/images/brands/co2/
     - assets/images/brands/controllers/
@@ -139,6 +140,7 @@ flutter:
     - assets/sounds/
     - assets/vectors/
     - assets/vectors/diary/
+    - assets/vectors/social/
     - assets/vectors/flags/
     - lib/localization/l10n/
 

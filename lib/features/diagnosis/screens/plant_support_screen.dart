@@ -84,7 +84,7 @@ class _PlantSupportScreenState extends State<PlantSupportScreen> {
               child: ScrollConfiguration(
                 behavior: NoGlowScrollBehavior(),
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.only(bottom: 20),
+                  padding: const EdgeInsets.only(top: 20, bottom: 20),
                   child: Column(
                     children: [
                       Padding(

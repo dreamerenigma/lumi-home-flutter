@@ -1,4 +1,13 @@
+import 'dart:developer';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
+import 'package:lumi_home/api/apis.dart';
+import 'package:lumi_home/common/widgets/navigations/navigation_menu.dart';
+import 'package:lumi_home/core/services/authentication/user_firestore_service.dart';
+import 'package:lumi_home/features/authentication/screens/email_verification_screen.dart';
+import 'package:lumi_home/features/personalization/controllers/user_controller.dart';
+import 'package:lumi_home/features/personalization/models/user_model.dart';
+import 'package:lumi_home/utils/helpers/db_helper.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../utils/constants/app_colors.dart';
 import '../../../utils/constants/app_sizes.dart';
@@ -15,13 +24,113 @@ class SignInScreen extends StatefulWidget {
 class _SignInScreenState extends State<SignInScreen> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+  bool isLoading = false;
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _signIn() async {
+    final email = emailController.text.trim();
+    final password = passwordController.text;
+
+    if (email.isEmpty) {
+      Get.snackbar('Ошибка', 'Введите электронную почту');
+      return;
+    }
+
+    final emailRegex = RegExp(r'^[\w\.-]+@([\w-]+\.)+[\w-]{2,}$');
+
+    if (!emailRegex.hasMatch(email)) {
+      Get.snackbar('Ошибка', 'Введите корректный адрес электронной почты');
+      return;
+    }
+
+    if (password.isEmpty) {
+      Get.snackbar('Ошибка', 'Введите пароль');
+      return;
+    }
+
+    setState(() => isLoading = true);
+
+    try {
+      final credential = await APIs.signInWithEmail(email: email, password: password);
+
+      final firebaseUser = credential.user;
+
+      if (firebaseUser == null) {
+        Get.snackbar('Ошибка', 'Не удалось получить данные пользователя');
+        return;
+      }
+
+      await firebaseUser.reload();
+
+      final currentUser = FirebaseAuth.instance.currentUser;
+
+      if (currentUser == null) {
+        Get.snackbar('Ошибка', 'Не удалось получить пользователя');
+        return;
+      }
+
+      if (!currentUser.emailVerified) {
+        Get.offAll(() => EmailVerificationScreen(email: currentUser.email ?? email));
+        return;
+      }
+
+      final user = UserModel(id: currentUser.uid, name: currentUser.displayName ?? '', email: currentUser.email ?? email, profilePicture: currentUser.photoURL ?? '');
+
+      await UserFirestoreService().syncUser(user);
+
+      await DBHelper.clearUser();
+      await DBHelper.insertUser(user);
+
+      Get.find<UserController>().setUser(user);
+      Get.offAll(() => const NavigationMenu());
+
+      Get.snackbar('Успех', 'С возвращением!');
+    } on FirebaseAuthException catch (e) {
+      String message;
+
+      switch (e.code) {
+        case 'invalid-email':
+          message = 'Некорректный адрес электронной почты';
+          break;
+        case 'user-not-found':
+        case 'wrong-password':
+        case 'invalid-credential':
+          message = 'Неверная электронная почта или пароль';
+          break;
+        case 'user-disabled':
+          message = 'Этот аккаунт заблокирован';
+          break;
+        case 'too-many-requests':
+          message = 'Слишком много попыток. Попробуйте позже';
+          break;
+        case 'network-request-failed':
+          message = 'Проверьте подключение к интернету';
+          break;
+        default:
+          message = 'Не удалось войти. Попробуйте ещё раз';
+      }
+
+      Get.snackbar('Ошибка входа', message);
+    } catch (e, s) {
+      log('Email sign-in error: $e', stackTrace: s);
+      Get.snackbar('Ошибка', 'Произошла непредвиденная ошибка');
+    } finally {
+      if (mounted) {
+        setState(() => isLoading = false);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final mediaQuery = MediaQuery.of(context);
-
     return MediaQuery(
-      data: mediaQuery.copyWith(viewInsets: EdgeInsets.zero, padding: EdgeInsets.zero, viewPadding: EdgeInsets.zero),
+      data: MediaQuery.of(context).copyWith(viewInsets: EdgeInsets.zero, padding: EdgeInsets.zero, viewPadding: EdgeInsets.zero),
       child: Scaffold(
         resizeToAvoidBottomInset: false,
         body: Stack(
@@ -43,9 +152,9 @@ class _SignInScreenState extends State<SignInScreen> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.arrow_back_ios_new_rounded, color: AppColors.primary),
+                        Icon(Icons.arrow_back_ios_new_rounded, size: 25, color: AppColors.primary),
                         SizedBox(width: 6),
-                        Text("Назад", style: TextStyle(fontSize: AppSizes.fontSizeMd, color: AppColors.primary)),
+                        Text("Назад", style: TextStyle(color: AppColors.primary, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400)),
                       ],
                     ),
                   ),
@@ -60,7 +169,7 @@ class _SignInScreenState extends State<SignInScreen> {
                         RichText(
                           textAlign: TextAlign.center,
                           text: TextSpan(
-                            style: TextStyle(fontSize: AppSizes.fontSizeGl, color: context.isDarkMode ? AppColors.white : AppColors.black),
+                            style: TextStyle(color: context.isDarkMode ? AppColors.white : AppColors.black, fontSize: AppSizes.fontSizeGl, fontWeight: FontWeight.w400),
                             children: [
                               const TextSpan(text: "Вход в "),
                               TextSpan(text: "LumiHome", style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary)),
@@ -84,9 +193,9 @@ class _SignInScreenState extends State<SignInScreen> {
                               textAlign: TextAlign.center,
                               decoration: InputDecoration(
                                 hintText: "Электронная почта",
-                                hintStyle: TextStyle(color: context.isDarkMode ? AppColors.darkGrey : AppColors.grey, fontSize: AppSizes.fontSizeMd),
+                                hintStyle: TextStyle(color: context.isDarkMode ? AppColors.darkGrey : AppColors.grey, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
                                 filled: true,
-                                fillColor: AppColors.grey.withAlpha(50),
+                                fillColor: AppColors.greenCardDark,
                                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
                                 enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
                                 focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
@@ -112,9 +221,9 @@ class _SignInScreenState extends State<SignInScreen> {
                               obscuringCharacter: '*',
                               decoration: InputDecoration(
                                 hintText: "Пароль",
-                                hintStyle: TextStyle(color: context.isDarkMode ? AppColors.darkGrey : AppColors.grey, fontSize: AppSizes.fontSizeMd),
+                                hintStyle: TextStyle(color: context.isDarkMode ? AppColors.darkGrey : AppColors.grey, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
                                 filled: true,
-                                fillColor: AppColors.grey.withAlpha(50),
+                                fillColor: AppColors.greenCardDark,
                                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
                                 enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
                                 focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
@@ -142,7 +251,7 @@ class _SignInScreenState extends State<SignInScreen> {
                         SizedBox(
                           width: double.infinity,
                           child: ElevatedButton(
-                            onPressed: () {},
+                            onPressed: isLoading ? null : _signIn,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.primary,
                               foregroundColor: AppColors.black,
@@ -150,7 +259,9 @@ class _SignInScreenState extends State<SignInScreen> {
                               padding: const EdgeInsets.symmetric(vertical: 16),
                               side: BorderSide.none,
                             ),
-                            child: Text("Продолжить", style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.w400)),
+                            child: isLoading
+                              ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.white))
+                              : Text('Войти', style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w500)),
                           ),
                         ),
                       ],
@@ -172,13 +283,13 @@ class _SignInScreenState extends State<SignInScreen> {
                     children: [
                       const TextSpan(text: "Войдя в свой аккаунт, вы соглашаетесь с нашей "),
                       TextSpan(
-                        text: "политикой конфиденциальности",
+                        text: "Политикой конфиденциальности",
                         style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w400),
                         recognizer: TapGestureRecognizer()..onTap = () {},
                       ),
                       const TextSpan(text: " и "),
                       TextSpan(
-                        text: "условиями использования",
+                        text: "Условиями использования",
                         style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w400),
                         recognizer: TapGestureRecognizer()..onTap = () {},
                       ),

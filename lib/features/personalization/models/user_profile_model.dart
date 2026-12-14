@@ -1,9 +1,11 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:lumi_home/core/enum/user_gender_type.dart';
 
 class UserProfileModel {
   final String id;
   final String authorName;
   final String? authorAvatar;
+  final UserGenderType? gender;
   final String bio;
   final int reputation;
   final int completedJournalsCount;
@@ -19,6 +21,7 @@ class UserProfileModel {
     required this.id,
     required this.authorName,
     this.authorAvatar,
+    this.gender,
     this.bio = '',
     this.reputation = 0,
     this.completedJournalsCount = 0,
@@ -31,13 +34,24 @@ class UserProfileModel {
     this.socialLinks = const {},
   });
 
-  factory UserProfileModel.fromFirestore(DocumentSnapshot<Map<String, dynamic>> document) {
-    final data = document.data() ?? {};
+  static UserGenderType? _parseGender(dynamic value) {
+    if (value == null) return null;
 
+    for (final gender in UserGenderType.values) {
+      if (gender.name == value.toString()) {
+        return gender;
+      }
+    }
+
+    return null;
+  }
+
+  factory UserProfileModel.fromMap(Map<String, dynamic> data, {required String id}) {
     return UserProfileModel(
-      id: document.id,
+      id: id,
       authorName: data['authorName']?.toString() ?? data['name']?.toString() ?? 'Пользователь',
       authorAvatar: data['authorAvatar']?.toString() ?? data['profilePicture']?.toString(),
+      gender: _parseGender(data['gender']),
       bio: data['bio']?.toString() ?? '',
       reputation: (data['reputation'] as num?)?.toInt() ?? 0,
       completedJournalsCount: (data['completedJournalsCount'] as num?)?.toInt() ?? 0,
@@ -49,5 +63,9 @@ class UserProfileModel {
       updatedAt: (data['updatedAt'] as Timestamp?)?.toDate(),
       socialLinks: Map<String, String>.from(data['socialLinks'] ?? {}),
     );
+  }
+
+  factory UserProfileModel.fromFirestore(DocumentSnapshot<Map<String, dynamic>> document,) {
+    return UserProfileModel.fromMap(document.data() ?? {}, id: document.id);
   }
 }

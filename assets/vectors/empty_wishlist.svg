@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="800"
+   height="800"
+   viewBox="0 0 800 800"
+   fill="none"
+   version="1.1"
+   id="svg5"
+   sodipodi:docname="empty_wishlist.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs5" />
+  <sodipodi:namedview
+     id="namedview5"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.13134766"
+     inkscape:cx="95.167286"
+     inkscape:cy="932.6394"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg5" />
+  <!-- Wishlist frame -->
+  <rect
+     x="93.112198"
+     y="58.080879"
+     width="534.65033"
+     height="675.34784"
+     rx="103.17814"
+     stroke="#8a9b91"
+     stroke-width="23.4496"
+     id="rect1" />
+  <!-- List lines -->
+  <path
+     d="M 186.9105,198.77834 H 290.08864"
+     stroke="#8a9b91"
+     stroke-width="23.4496"
+     stroke-linecap="round"
+     id="path1" />
+  <path
+     d="M 186.9105,583.3514 H 299.46847"
+     stroke="#8a9b91"
+     stroke-width="23.4496"
+     stroke-linecap="round"
+     id="path2" />
+  <!-- Heart -->
+  <path
+     d="m 355.74745,292.57665 c 0,-56.27899 65.65882,-84.41848 112.55797,-28.13949 46.89916,-56.27899 112.55797,-28.1395 112.55797,28.13949 0,75.03865 -112.55797,159.45712 -112.55797,159.45712 0,0 -112.55797,-84.41847 -112.55797,-159.45712 z"
+     fill="#75b88a"
+     fill-opacity="0.2"
+     stroke="#75b88a"
+     stroke-width="23.4496"
+     stroke-linejoin="round"
+     id="path3" />
+  <!-- Bottom list lines -->
+  <path
+     d="M 186.9105,658.39005 H 336.98779"
+     stroke="#8a9b91"
+     stroke-width="23.4496"
+     stroke-linecap="round"
+     id="path4" />
+  <!-- Favorite badge -->
+  <circle
+     cx="590.24335"
+     cy="602.11108"
+     r="121.9378"
+     fill="#243a30"
+     stroke="#75b88a"
+     stroke-width="23.4496"
+     id="circle4" />
+  <path
+     d="m 590.24322,667.76988 c 0,0 -65.65881,-46.89915 -65.65881,-84.41848 0,-37.51932 46.89915,-56.27898 65.65881,-18.75966 18.75966,-37.51932 65.65882,-18.75966 65.65882,18.75966 0,37.51933 -65.65882,84.41848 -65.65882,84.41848 z"
+     fill="#75b88a"
+     fill-opacity="0.85"
+     id="path5"
+     style="stroke-width:9.37983" />
+</svg>

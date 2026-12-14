@@ -38,7 +38,7 @@ class PlantCard extends StatelessWidget {
         highlightColor: context.isDarkMode ? AppColors.foregroundPrimaryDark : AppColors.grey,
         onTap: onTap,
         child: SizedBox(
-          height: 125,
+          height: 130,
           child: Row(
             children: [
               Padding(
@@ -62,21 +62,27 @@ class PlantCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
+                      Stack(
                         children: [
-                          Expanded(
-                            child: Text(plant.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w500)),
+                          Padding(
+                            padding: const EdgeInsets.only(right: 32),
+                            child: Text(plant.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500, height: 1.3)),
                           ),
-                          GestureDetector(
-                            onTap: () {
-                              PlantPopupMenu(
-                                onOpen: () {},
-                                onEdit: () {},
-                                onWater: () {},
-                                onDelete: () {},
-                              );
-                            },
-                            child: const Icon(Icons.more_horiz, size: 25),
+                          Positioned(
+                            top: -2,
+                            right: 0,
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () {
+                                PlantPopupMenu(
+                                  onOpen: () {},
+                                  onEdit: () {},
+                                  onWater: () {},
+                                  onDelete: () {},
+                                );
+                              },
+                              child: Icon(Icons.more_horiz, size: 25, color: AppColors.darkGrey),
+                            ),
                           ),
                         ],
                       ),
@@ -85,10 +91,11 @@ class PlantCard extends StatelessWidget {
                         plant.latinName,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(color: AppColors.darkGrey, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w400, fontStyle: FontStyle.italic),
+                        style: TextStyle(color: AppColors.darkGrey, fontSize: 15, fontWeight: FontWeight.w400, fontStyle: FontStyle.italic, height: 1.3),
                       ),
                       const Spacer(),
                       Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Expanded(
                             child: Text(
@@ -100,8 +107,8 @@ class PlantCard extends StatelessWidget {
                           ),
                           const SizedBox(width: 8),
                           Container(
-                            width: 34,
-                            height: 34,
+                            width: 30,
+                            height: 30,
                             decoration: BoxDecoration(
                               color: AppColors.green.withAlpha(30),
                               borderRadius: BorderRadius.circular(11),
@@ -113,8 +120,8 @@ class PlantCard extends StatelessWidget {
                           ),
                           const SizedBox(width: 8),
                           Container(
-                            width: 34,
-                            height: 34,
+                            width: 30,
+                            height: 30,
                             decoration: BoxDecoration(
                               color: isWatering ? AppColors.orange.withAlpha(30) : AppColors.green.withAlpha(30),
                               borderRadius: BorderRadius.circular(11),

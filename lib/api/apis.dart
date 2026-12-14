@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:lumi_home/core/services/personalizations/user_profile_firestore_service.dart';
+import 'package:lumi_home/features/personalization/models/user_profile_model.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -40,6 +42,8 @@ class APIs {
         log('Firebase user is null');
         return null;
       }
+
+      await syncUserProfiles(firebaseUser);
 
       return UserModel(id: firebaseUser.uid, email: firebaseUser.email ?? '', name: firebaseUser.displayName ?? '', profilePicture: firebaseUser.photoURL ?? '');
     } on GoogleSignInException catch (e, s) {
@@ -103,35 +107,74 @@ class APIs {
 
       final tokenData = json.decode(tokenResponse.body);
       final accessToken = tokenData['access_token'] as String?;
+      final idToken = tokenData['id_token'] as String?;
 
-      if (accessToken == null) return null;
+      if (accessToken == null || idToken == null) {
+        log('Google access token or ID token is null');
+        return null;
+      }
 
-      final userInfoResp = await http.get(Uri.parse('https://www.googleapis.com/oauth2/v3/userinfo'), headers: {'Authorization': 'Bearer $accessToken'});
+      final credential = GoogleAuthProvider.credential(accessToken: accessToken, idToken: idToken);
+      final userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
 
-      if (userInfoResp.statusCode != 200) return null;
+      final firebaseUser = userCredential.user;
 
-      final userData = json.decode(userInfoResp.body);
+      if (firebaseUser == null) {
+        log('Firebase user is null');
+        return null;
+      }
 
-      return UserModel(id: userData['sub'] ?? '', email: userData['email'] ?? '', name: userData['name'] ?? '', profilePicture: userData['picture'] ?? '');
+      await syncUserProfiles(firebaseUser);
+
+      return UserModel(id: firebaseUser.uid, email: firebaseUser.email ?? '', name: firebaseUser.displayName ?? '', profilePicture: firebaseUser.photoURL ?? '');
     } catch (e, s) {
       log('Google Sign-In Desktop Error: $e', stackTrace: s);
       return null;
     }
   }
 
-  /// ----------- Выход из Google-аккаунта -----------
-  static Future<void> signOutGoogle() async {
-    final GoogleSignIn googleSignIn = GoogleSignIn.instance;
+  /// ----------- Регистрация через Email -----------
+  static Future<UserCredential> signUpWithEmail({required String email, required String password}) async {
+    final auth = FirebaseAuth.instance;
 
-    await googleSignIn.signOut();
+    await auth.setLanguageCode('ru');
+
+    final credential = await auth.createUserWithEmailAndPassword(email: email.trim(), password: password);
+
+    final user = credential.user;
+
+    if (user != null) {
+      await syncUserProfiles(user);
+    }
+
+    return credential;
+  }
+
+  /// ----------- Вход через Email -----------
+  static Future<UserCredential> signInWithEmail({required String email, required String password}) async {
+    final auth = FirebaseAuth.instance;
+
+    await auth.setLanguageCode('ru');
+
+    return await auth.signInWithEmailAndPassword(email: email.trim(), password: password);
+  }
+
+  /// ----------- Выход из аккаунта -----------
+  static Future<void> signOut() async {
     await FirebaseAuth.instance.signOut();
-    await GoogleSignIn.instance.signOut();
+
+    try {
+      await GoogleSignIn.instance.signOut();
+    } catch (error) {
+      log('Google signOut error: $error');
+    }
   }
 
   /// ----------- Очистка кэша приложения -----------
   static Future<void> clearCache() async {
     try {
       final tempDir = await getTemporaryDirectory();
+
       if (tempDir.existsSync()) await _deleteDirectory(tempDir);
       PaintingBinding.instance.imageCache.clear();
       PaintingBinding.instance.imageCache.clearLiveImages();
@@ -151,5 +194,13 @@ class APIs {
         }
       }
     }
+  }
+
+  /// -----------  -----------
+  static Future<void> syncUserProfiles(User firebaseUser) async {
+    final profileService = UserProfileFirestoreService();
+    final profile = UserProfileModel(id: firebaseUser.uid, authorName: firebaseUser.displayName ?? 'Пользователь', authorAvatar: firebaseUser.photoURL);
+
+    await profileService.syncPublicProfile(profile);
   }
 }

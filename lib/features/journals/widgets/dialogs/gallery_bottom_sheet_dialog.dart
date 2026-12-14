@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_utils/src/extensions/context_extensions.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:lumi_home/features/journals/widgets/images/asset_thumbnail.dart';
 import 'package:lumi_home/features/utils/widgets/scrolls/no_glow_scroll_behavior.dart';
 import 'package:lumi_home/utils/constants/app_colors.dart';
@@ -68,6 +69,29 @@ class _GalleryBottomSheetDialogState extends State<GalleryBottomSheetDialog> {
   XFile? capturedFile;
 
   bool get singleSelection => widget.singleSelection;
+
+  String _getLocalizedAlbumName(AssetPathEntity album) {
+    final languageCode = Get.locale?.languageCode ?? 'en';
+    final albumName = album.name.toLowerCase();
+
+    const translations = {
+      'recent': {'ru': 'Недавние', 'en': 'Recent'},
+      'recents': {'ru': 'Недавние', 'en': 'Recents'},
+      'camera': {'ru': 'Камера', 'en': 'Camera'},
+      'screenshots': {'ru': 'Скриншоты', 'en': 'Screenshots'},
+      'download': {'ru': 'Загрузки', 'en': 'Download',},
+      'favorites': {'ru': 'Избранное', 'en': 'Favorites'},
+      'videos': {'ru': 'Видео', 'en': 'Videos'},
+    };
+
+    final albumTranslations = translations[albumName];
+
+    if (albumTranslations == null) {
+      return album.name;
+    }
+
+    return albumTranslations[languageCode] ?? albumTranslations['en'] ?? album.name;
+  }
 
   @override
   void initState() {
@@ -173,13 +197,13 @@ class _GalleryBottomSheetDialogState extends State<GalleryBottomSheetDialog> {
     final selectionLimit = widget.singleSelection ? 1 : AppKeys.maxSelection;
 
     return DraggableScrollableSheet(
-      initialChildSize: 0.85,
+      initialChildSize: 0.96,
       minChildSize: 0.5,
-      maxChildSize: 0.95,
+      maxChildSize: 0.96,
       expand: false,
       builder: (context, scrollController) {
         return Container(
-          decoration: BoxDecoration(color: AppColors.youngNight, borderRadius: const BorderRadius.vertical(top: Radius.circular(24))),
+          decoration: BoxDecoration(color: AppColors.bottomDialogGreenDark, borderRadius: const BorderRadius.vertical(top: Radius.circular(24))),
           child: Column(
             children: [
               const SizedBox(height: 12),
@@ -191,31 +215,44 @@ class _GalleryBottomSheetDialogState extends State<GalleryBottomSheetDialog> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('Добавить фотографии', style: TextStyle(color: context.isDarkMode ? AppColors.white : AppColors.black, fontSize: AppSizes.fontSizeLg, fontWeight: FontWeight.w600)),
-                    Text('$selectionCount/$selectionLimit', style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600)),
+                    Text('$selectionCount/$selectionLimit', style: TextStyle(color: AppColors.primary, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w600)),
                   ],
                 ),
               ),
               const SizedBox(height: 16),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: DropdownButtonHideUnderline(
-                  child: DropdownButton<AssetPathEntity>(
-                    value: currentAlbum,
-                    isExpanded: true,
-                    dropdownColor: AppColors.youngNight,
-                    icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 25, color: AppColors.primary),
-                    items: widget.albums.map((album) {
-                      return DropdownMenuItem(value: album, child: Text(album.name, style: TextStyle(color: context.isDarkMode ? AppColors.white : AppColors.black, fontWeight: FontWeight.w400)));
-                    }).toList(),
-                    onChanged: (album) {
-                      if (album == null) return;
+                child: Theme(
+                  data: Theme.of(context).copyWith(
+                    splashColor: AppColors.foregroundPrimaryDark,
+                    highlightColor: AppColors.foregroundPrimaryDark,
+                    hoverColor: AppColors.foregroundPrimaryDark,
+                  ),
+                  child: DropdownButtonHideUnderline(
+                    child: DropdownButton<AssetPathEntity>(
+                      value: currentAlbum,
+                      isExpanded: true,
+                      dropdownColor: AppColors.dialogGreenDark,
+                      icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 25, color: AppColors.primary),
+                      items: widget.albums.map((album) {
+                        return DropdownMenuItem(
+                          value: album,
+                          child: Text(
+                            _getLocalizedAlbumName(album),
+                            style: TextStyle(color: context.isDarkMode ? AppColors.white : AppColors.black, fontSize: 17, fontWeight: FontWeight.w400),
+                          ),
+                        );
+                      }).toList(),
+                      onChanged: (album) {
+                        if (album == null) return;
 
-                      setState(() {
-                        currentAlbum = album;
-                      });
+                        setState(() {
+                          currentAlbum = album;
+                        });
 
-                      _loadImages();
-                    },
+                        _loadImages();
+                      },
+                    ),
                   ),
                 ),
               ),
@@ -242,6 +279,7 @@ class _GalleryBottomSheetDialogState extends State<GalleryBottomSheetDialog> {
                           final isSelected = selectedImages.any((item) => item.id == image.id);
 
                           return GestureDetector(
+                            key: ValueKey(image.id),
                             onTap: () => _toggleImage(image),
                             child: Stack(
                               fit: StackFit.expand,
@@ -283,12 +321,12 @@ class _GalleryBottomSheetDialogState extends State<GalleryBottomSheetDialog> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.greenColorDark,
                         foregroundColor: AppColors.black,
-                        disabledBackgroundColor: AppColors.softNight,
-                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        disabledBackgroundColor: AppColors.dialogGreenDark,
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(35)),
                         side: BorderSide.none,
                       ),
-                      child: Text('Добавить ($selectionCount)', style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w600)),
+                      child: Text('Добавить ($selectionCount)', style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w500)),
                     ),
                   ),
                 ),
@@ -306,7 +344,6 @@ class _GalleryBottomSheetDialogState extends State<GalleryBottomSheetDialog> {
     return GestureDetector(
       onTap: _takePicture,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -314,11 +351,11 @@ class _GalleryBottomSheetDialogState extends State<GalleryBottomSheetDialog> {
               CameraPreview(controller)
             else
               Container(
-                color: AppColors.softNight,
+                color: AppColors.dividerGreenDark,
                 child: Center(child: SvgPicture.asset(AppVectors.camera, width: 30, height: 30, colorFilter: ColorFilter.mode(AppColors.iconGrey, BlendMode.srcIn))),
               ),
             Container(color: AppColors.black.withAlpha(65)),
-            const Center(child: Icon(Icons.camera_alt, color: AppColors.white, size: 32)),
+            const Center(child: Icon(Icons.camera_alt_outlined, size: 28, color: AppColors.white)),
           ],
         ),
       ),

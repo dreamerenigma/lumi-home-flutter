@@ -199,7 +199,7 @@ class _DiagnosisScreenState extends State<DiagnosisScreen> {
                           ),
                           const SizedBox(height: 25),
                           const LogoDivider(),
-                          const SizedBox(height: 80),
+                          const SizedBox(height: 88),
                         ],
                       ),
                     ),

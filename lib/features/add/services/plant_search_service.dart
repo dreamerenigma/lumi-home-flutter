@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:lumi_home/features/plants/constants/plant_aliases.dart';
 import 'package:lumi_home/features/plants/models/plant_model.dart';
 import 'package:lumi_home/features/plants/models/plant_botanical_info_model.dart';
 import 'package:lumi_home/utils/constants/app_links.dart';
@@ -16,19 +17,41 @@ class PlantSearchService {
       return [];
     }
 
-    final uri = Uri.parse('${AppLinks.gbifUrl}/species/search').replace(queryParameters: {'q': normalizedQuery, 'limit': limit.toString(), 'status': 'ACCEPTED'});
-    final response = await _client.get(uri, headers: {'Accept': 'application/json'}).timeout(const Duration(seconds: 15));
+    final searchQueries = PlantAliases.getSearchQueries(normalizedQuery);
+    final plants = <String, PlantModel>{};
 
-    if (response.statusCode != 200) {
-      throw Exception('Ошибка поиска растений: ${response.statusCode}');
+    for (final searchQuery in searchQueries) {
+      final uri = Uri.parse('${AppLinks.gbifUrl}/species/search').replace(
+        queryParameters: {
+          'q': searchQuery,
+          'limit': limit.toString(),
+          'status': 'ACCEPTED',
+        },
+      );
+
+      final response = await _client.get(uri, headers: {'Accept': 'application/json'}).timeout(const Duration(seconds: 15));
+
+      if (response.statusCode != 200) {
+        continue;
+      }
+
+      final Map<String, dynamic> data = jsonDecode(response.body) as Map<String, dynamic>;
+      final List<dynamic> results = data['results'] ?? [];
+
+      for (final json in results.whereType<Map<String, dynamic>>()) {
+        if (json['kingdom']?.toString().toLowerCase() != 'plantae') {
+          continue;
+        }
+
+        final plant = PlantModelMapper.fromGbifJson(json);
+
+        if (plant.id.isNotEmpty) {
+          plants.putIfAbsent(plant.id, () => plant);
+        }
+      }
     }
 
-    final Map<String, dynamic> data = jsonDecode(response.body) as Map<String, dynamic>;
-    final List<dynamic> results = data['results'] ?? [];
-
-    return results.whereType<Map<String, dynamic>>().where((json) {
-      return json['kingdom']?.toString().toLowerCase() == 'plantae';
-    }).map(PlantModelMapper.fromGbifJson).toList();
+    return plants.values.take(limit).toList();
   }
 
   void dispose() {

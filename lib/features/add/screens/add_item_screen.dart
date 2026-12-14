@@ -290,7 +290,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: SizedBox(
-              height: 45,
+              height: 48,
               child: TextSelectionTheme(
                 data: TextSelectionThemeData(
                   cursorColor: AppColors.primary,
@@ -305,8 +305,8 @@ class _AddItemScreenState extends State<AddItemScreen> {
                     hintStyle: TextStyle(color: context.isDarkMode ? AppColors.darkGrey : AppColors.grey, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
                     errorText: error,
                     filled: true,
-                    fillColor: AppColors.blackGrey,
-                    enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: AppColors.darkerGrey, width: 1.5)),
+                    fillColor: AppColors.circleGreenDark,
+                    enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: AppColors.dividerGreenDark, width: 1.5)),
                     focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: AppColors.primary, width: 1.5)),
                     contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     suffixIcon: controller.text.isNotEmpty
@@ -331,7 +331,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
           ),
           const SizedBox(height: 16),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 20),
             child: SizedBox(
               width: double.infinity,
               child: ElevatedButton(
@@ -345,14 +345,14 @@ class _AddItemScreenState extends State<AddItemScreen> {
                   log('Пользовательский бренд: $brandName');
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.softNight,
+                  backgroundColor: AppColors.dialogGreenDark,
                   foregroundColor: AppColors.steelGrey,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
                   side: BorderSide.none,
                   splashFactory: NoSplash.splashFactory,
                 ),
-                child: Text('Добавить Пользовательский', style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400)),
+                child: Text('Добавить пользовательский', style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400)),
               ),
             ),
           ),
@@ -365,7 +365,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
                 : ScrollConfiguration(
                     behavior: NoGlowScrollBehavior(),
                     child: SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -379,7 +379,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
                                   margin: const EdgeInsets.symmetric(vertical: 4),
                                   padding: const EdgeInsets.all(12),
                                   decoration: BoxDecoration(
-                                    color: context.isDarkMode ? AppColors.blackGrey : AppColors.lightGrey,
+                                    color: context.isDarkMode ? AppColors.greenCardDark : AppColors.lightGrey,
                                     borderRadius: BorderRadius.circular(12),
                                   ),
                                   child: Row(
@@ -399,7 +399,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
                               child: Container(
                                 margin: const EdgeInsets.symmetric(vertical: 4),
                                 padding: const EdgeInsets.all(12),
-                                decoration: BoxDecoration(color: context.isDarkMode ? AppColors.blackGrey : AppColors.lightGrey, borderRadius: BorderRadius.circular(12)),
+                                decoration: BoxDecoration(color: context.isDarkMode ? AppColors.greenCardDark : AppColors.lightGrey, borderRadius: BorderRadius.circular(12)),
                                 child: Row(
                                   children: [
                                     buildImage(brand.image),
@@ -415,7 +415,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
                               physics: const NeverScrollableScrollPhysics(),
                               padding: EdgeInsets.zero,
                               itemCount: filteredItems.length,
-                              separatorBuilder: (context, index) => CustomDivider(indent: 0, endIndent: 0, left: 0, right: 0, top: 5, bottom: 5, color: context.isDarkMode ? AppColors.softNight : AppColors.lightGrey),
+                              separatorBuilder: (context, index) => CustomDivider(indent: 0, endIndent: 0, left: 0, right: 0, top: 5, bottom: 5, color: context.isDarkMode ? AppColors.dividerGreenDark : AppColors.lightGrey),
                               itemBuilder: (context, index) {
                                 final item = filteredItems[index];
 
@@ -454,8 +454,8 @@ class _AddItemScreenState extends State<AddItemScreen> {
       ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          color: context.isDarkMode ? AppColors.youngNight : AppColors.white,
-          border: Border(top: BorderSide(color: context.isDarkMode ? AppColors.softNight : AppColors.lightGrey, width: 1)),
+          color: context.isDarkMode ? AppColors.circleGreenDark : AppColors.white,
+          border: Border(top: BorderSide(color: context.isDarkMode ? AppColors.dialogGreenDark : AppColors.lightGrey, width: 1)),
         ),
         padding: const EdgeInsets.only(left: 20, right: 12, top: 20, bottom: 20),
         child: SizedBox(
@@ -465,7 +465,8 @@ class _AddItemScreenState extends State<AddItemScreen> {
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.greenColorDark,
               foregroundColor: AppColors.black,
-              padding: const EdgeInsets.symmetric(vertical: 14),
+              disabledBackgroundColor: AppColors.disabledButtonDark,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
               side: BorderSide.none,
             ),
@@ -581,7 +582,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
               margin: const EdgeInsets.symmetric(vertical: 5),
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: selectedPlant?.id == plant.id ? AppColors.blackGrey : context.isDarkMode ? AppColors.blackGrey : AppColors.lightGrey,
+                color: selectedPlant?.id == plant.id ? AppColors.blackGrey : context.isDarkMode ? AppColors.greenCardDark : AppColors.lightGrey,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(

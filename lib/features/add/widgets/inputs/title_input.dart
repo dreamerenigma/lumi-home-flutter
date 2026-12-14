@@ -50,7 +50,7 @@ class TitleInputState extends State<TitleInput> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
-          height: 45,
+          height: 48,
           child: TextSelectionTheme(
             data: TextSelectionThemeData(
               cursorColor: AppColors.primary,
@@ -63,10 +63,11 @@ class TitleInputState extends State<TitleInput> {
                 validate(value);
               },
               textCapitalization: TextCapitalization.sentences,
+              style: TextStyle(color: context.isDarkMode ? AppColors.white : AppColors.black, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
               decoration: InputDecoration(
                 filled: true,
-                fillColor: AppColors.blackGrey,
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: isError ? AppColors.red : AppColors.darkerGrey, width: 1.5)),
+                fillColor: AppColors.circleGreenDark,
+                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: isError ? AppColors.red : AppColors.dividerGreenDark, width: 1.5)),
                 focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: isError ? AppColors.red : AppColors.primary, width: 1.5)),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 suffixIcon: widget.controller.text.isNotEmpty
@@ -86,7 +87,6 @@ class TitleInputState extends State<TitleInput> {
                     )
                   : null,
               ),
-              style: TextStyle(color: context.isDarkMode ? AppColors.white : AppColors.black, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
             ),
           ),
         ),

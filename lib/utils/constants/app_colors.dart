@@ -18,6 +18,9 @@ class AppColors {
   static const Color dividerGreenDark = Color(0xFF2E3E35);
   static const Color foregroundPrimary = Color(0xFF435A4E);
   static const Color foregroundPrimaryDark = Color(0xFF324338);
+  static const Color disabledButtonDark = Color(0xFF2A3931);
+  static const Color greenCardLight = Color(0xFFDCFFF1);
+  static const Color borderCard = Color(0xFFB8ECD6);
 
   // Error and validation colors
   static const Color error = Color(0xffFF5151);

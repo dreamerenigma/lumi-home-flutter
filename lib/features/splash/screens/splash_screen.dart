@@ -1,3 +1,5 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:lumi_home/features/authentication/screens/email_verification_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -38,7 +40,36 @@ class SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _checkUser() async {
+    final firebaseUser = FirebaseAuth.instance.currentUser;
+
+    if (firebaseUser == null) {
+      Get.find<UserController>().logout();
+      Get.offAllNamed(Routes.signIn);
+      return;
+    }
+
+    await firebaseUser.reload();
+
+    if (!mounted) return;
+
+    final currentUser = FirebaseAuth.instance.currentUser;
+
+    if (currentUser == null) {
+      Get.offAllNamed(Routes.signIn);
+      return;
+    }
+
+    final isEmailPasswordUser = currentUser.providerData.any((provider) => provider.providerId == EmailAuthProvider.PROVIDER_ID);
+
+    if (isEmailPasswordUser && !currentUser.emailVerified) {
+      Get.offAll(() => EmailVerificationScreen(email: currentUser.email ?? ''));
+      return;
+    }
+
     final user = await DBHelper.getUser();
+
+    if (!mounted) return;
+
     final userController = Get.find<UserController>();
 
     if (user != null) {
@@ -64,19 +95,17 @@ class SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context);
-
     return Scaffold(
       backgroundColor: context.isDarkMode ? AppColors.backgroundGreenDark : AppColors.grey.withAlpha((0.7 * 255).toInt()),
       body: Stack(
         children: [
-          if (isWebOrWindows) Center(child: Image.asset(AppImages.appLogo, width: mq.size.width * .15))
+          if (isWebOrWindows) Center(child: Image.asset(AppImages.appLogo, width: MediaQuery.of(context).size.width * .15))
           else
             Positioned(
-              top: mq.size.height * 0.35,
+              top: MediaQuery.of(context).size.height * 0.35,
               left: 0,
               right: 0,
-              child: Center(child: Image.asset(AppImages.appLogo, width: mq.size.width * .5)),
+              child: Center(child: Image.asset(AppImages.appLogo, width: MediaQuery.of(context).size.width * .5)),
             ),
           Align(
             alignment: Alignment.bottomCenter,

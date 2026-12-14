@@ -5,7 +5,10 @@ import '../../../../utils/constants/app_colors.dart';
 class CloseButtonCircle extends StatefulWidget {
   final VoidCallback onTap;
 
-  const CloseButtonCircle({super.key, required this.onTap});
+  const CloseButtonCircle({
+    super.key,
+    required this.onTap,
+  });
 
   @override
   State<CloseButtonCircle> createState() => _CloseButtonCircleState();
@@ -16,7 +19,7 @@ class _CloseButtonCircleState extends State<CloseButtonCircle> {
 
   @override
   Widget build(BuildContext context) {
-    Color backgroundColor = _isPressed ? (context.isDarkMode ? Colors.grey[700]! : Colors.grey[400]!) : (context.isDarkMode ? AppColors.backgroundGreenDark : AppColors.grey);
+    Color backgroundColor = _isPressed ? (context.isDarkMode ? AppColors.darkGrey : AppColors.grey) : (context.isDarkMode ? AppColors.backgroundGreenDark : AppColors.grey);
 
     return GestureDetector(
       onTap: widget.onTap,

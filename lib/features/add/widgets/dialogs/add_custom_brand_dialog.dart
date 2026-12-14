@@ -1,4 +1,5 @@
 import 'package:get/get_utils/src/extensions/context_extensions.dart';
+import 'package:lumi_home/features/personalization/widgets/buttons/close_button_circle.dart';
 import 'package:lumi_home/utils/constants/app_colors.dart';
 import 'package:lumi_home/utils/constants/app_sizes.dart';
 import 'package:material_ui/material_ui.dart';
@@ -48,25 +49,25 @@ class AddCustomBrandDialog extends StatefulWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      backgroundColor: context.isDarkMode ? AppColors.darkBackground : AppColors.white,
+      backgroundColor: context.isDarkMode ? AppColors.dialogGreenDark : AppColors.white,
       surfaceTintColor: AppColors.transparent,
+      shadowColor: AppColors.transparent,
+      elevation: 0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      insetPadding: const EdgeInsets.symmetric(horizontal: 25),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20),
       contentPadding: const EdgeInsets.symmetric(horizontal: 20),
       content: SizedBox(
         width: double.infinity,
         child: Stack(
+          clipBehavior: Clip.none,
           children: [
             Positioned(
-              top: 0,
-              right: -12,
-              child: IconButton(
-                onPressed: () {
+              top: 8,
+              right: -8,
+              child: CloseButtonCircle(
+                onTap: () {
                   Navigator.pop(context);
                 },
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(),
-                icon: Icon(Icons.close_rounded, size: 25, color: context.isDarkMode ? AppColors.iconGrey : AppColors.black),
               ),
             ),
             Padding(
@@ -92,13 +93,14 @@ class AddCustomBrandDialog extends StatefulWidget {
                         controller: nameController,
                         autofocus: true,
                         textCapitalization: TextCapitalization.words,
+                        style: TextStyle(color: context.isDarkMode ? AppColors.white : AppColors.black, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
                         decoration: InputDecoration(
                           hintText: 'Пользовательское название бренда',
                           hintStyle: TextStyle(color: context.isDarkMode ? AppColors.darkGrey : AppColors.grey, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
                           filled: true,
-                          fillColor: AppColors.blackGrey,
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-                          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: AppColors.darkerGrey, width: 1.2)),
+                          fillColor: AppColors.circleGreenDark,
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: AppColors.foregroundPrimaryDark, width: 1.5)),
                           focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: AppColors.primary, width: 1.5)),
                           suffixIcon: ValueListenableBuilder<TextEditingValue>(
                             valueListenable: nameController,
@@ -120,7 +122,6 @@ class AddCustomBrandDialog extends StatefulWidget {
                             },
                           ),
                         ),
-                        style: TextStyle(color: context.isDarkMode ? AppColors.white : AppColors.black, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w400),
                       ),
                     ),
                   ),
@@ -135,8 +136,8 @@ class AddCustomBrandDialog extends StatefulWidget {
                             Navigator.pop(context);
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.softNight,
-                            foregroundColor: AppColors.softNight,
+                            backgroundColor: AppColors.greenCardDark,
+                            foregroundColor: AppColors.foregroundPrimaryDark,
                             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                             elevation: 0,

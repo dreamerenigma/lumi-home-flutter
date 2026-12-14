@@ -1,29 +1,40 @@
 import 'dart:developer';
+import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_utils/src/extensions/context_extensions.dart';
 import 'package:lumi_home/common/widgets/animations/scale_on_tap.dart';
 import 'package:lumi_home/common/widgets/dividers/custom_divider.dart';
 import 'package:lumi_home/common/widgets/images/cutom_image.dart';
 import 'package:lumi_home/common/widgets/menus/app_popup_menu_button.dart';
 import 'package:lumi_home/core/enum/question_status_type.dart';
+import 'package:lumi_home/core/services/personalizations/follow_firestore_service.dart';
 import 'package:lumi_home/core/services/personalizations/question_firestore_service.dart';
 import 'package:lumi_home/core/services/personalizations/user_profile_firestore_service.dart';
+import 'package:lumi_home/features/chats/screens/chat_screen.dart';
 import 'package:lumi_home/features/journals/screens/journal_details_screen.dart';
+import 'package:lumi_home/features/journals/screens/journals_screen.dart';
+import 'package:lumi_home/features/journals/widgets/dialogs/gallery_bottom_sheet_dialog.dart';
 import 'package:lumi_home/features/personalization/models/question_model.dart';
 import 'package:lumi_home/features/personalization/models/user_profile_model.dart';
 import 'package:lumi_home/features/personalization/screens/profile/avatar_viewer_screen.dart';
+import 'package:lumi_home/features/personalization/screens/profile/edit_profile_screen.dart';
 import 'package:lumi_home/features/personalization/widgets/buttons/avatar_popup_menu_button.dart';
 import 'package:lumi_home/features/personalization/widgets/images/profile_avatar.dart';
 import 'package:lumi_home/features/plants/widgets/popups/items/app_popup_menu_item.dart';
 import 'package:lumi_home/features/utils/widgets/dividers/logo_divider.dart';
 import 'package:lumi_home/features/utils/widgets/scrolls/no_glow_scroll_behavior.dart';
+import 'package:lumi_home/providers/navigation_controller.dart';
 import 'package:lumi_home/utils/constants/app_images.dart';
 import 'package:lumi_home/utils/constants/app_vectors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lumi_home/utils/constants/app_colors.dart';
 import 'package:lumi_home/utils/constants/app_sizes.dart';
+import 'package:photo_manager/photo_manager.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class UserProfileScreen extends StatefulWidget {
@@ -41,10 +52,17 @@ class UserProfileScreen extends StatefulWidget {
 class _UserProfileScreenState extends State<UserProfileScreen> {
   late final UserProfileFirestoreService profileService;
   late final QuestionFirestoreService questionService;
+  late final FollowFirestoreService followService;
   late final Stream<UserProfileModel?> profileStream;
   late final Stream<List<QuestionModel>> questionsStream;
+  late final Stream<int> followersCountStream;
+  late final Stream<int> followingCountStream;
   late final Stream<QuerySnapshot<Map<String, dynamic>>> userJournalsStream;
+  late final Stream<bool> isFollowingStream;
   late final Stream<int> diariesCountStream;
+  File? _avatarFile;
+
+  bool get isMyProfile => FirebaseAuth.instance.currentUser?.uid == widget.userId;
 
   String _getUserInitials(String name) {
     final parts = name.trim().split(RegExp(r'\s+')).where((part) => part.isNotEmpty).toList();
@@ -101,12 +119,24 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
   @override
   void initState() {
     super.initState();
+    final currentUserId = FirebaseAuth.instance.currentUser?.uid;
+    final isMyProfile = currentUserId == widget.userId;
+
     profileService = UserProfileFirestoreService();
-    profileStream = profileService.getProfile(widget.userId);
-    diariesCountStream = profileService.getDiariesCount(widget.userId);
+    profileStream = isMyProfile ? profileService.getProfile(widget.userId) : profileService.getPublicProfile(widget.userId);
     questionService = QuestionFirestoreService();
+    followService = FollowFirestoreService();
+    diariesCountStream = profileService.getDiariesCount(widget.userId);
     questionsStream = questionService.getUserQuestions(widget.userId);
-    userJournalsStream = FirebaseFirestore.instance.collection('journals').where('authorId', isEqualTo: widget.userId).orderBy('createdAt', descending: true).snapshots();
+    isFollowingStream = followService.isFollowing(widget.userId);
+    followersCountStream = followService.getFollowersCount(widget.userId);
+    followingCountStream = followService.getFollowingCount(widget.userId);
+    userJournalsStream = FirebaseFirestore.instance
+      .collection('journals')
+      .where('authorId', isEqualTo: widget.userId)
+      .where('isPublic', isEqualTo: true)
+      .orderBy('createdAt', descending: true)
+      .snapshots();
   }
 
   Future<void> _openSocialLink(String url) async {
@@ -121,7 +151,43 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
     }
   }
 
-  void _pickAvatar() {}
+  Future<void> _onPickAvatar() async {
+    try {
+      final permission = await PhotoManager.requestPermissionExtend();
+
+      if (!permission.hasAccess) {
+        await PhotoManager.openSetting();
+        return;
+      }
+
+      final albums = await PhotoManager.getAssetPathList(type: RequestType.image, hasAll: true);
+
+      if (albums.isEmpty || !mounted) return;
+
+      final result = await showGalleryBottomSheetDialog(context, albums: albums, initialSelection: const [], singleSelection: true, enableCamera: true);
+
+      if (!mounted || result == null) return;
+
+      File? selectedFile;
+
+      if (result.capturedFile != null) {
+        selectedFile = File(result.capturedFile!.path);
+      }
+
+      else if (result.selectedImages.isNotEmpty) {
+        selectedFile = await result.selectedImages.first.file;
+      }
+
+      if (!mounted || selectedFile == null) return;
+
+      setState(() {
+        _avatarFile = selectedFile;
+      });
+    } catch (error, stackTrace) {
+      log('Avatar selection error: $error', stackTrace: stackTrace);
+      Get.snackbar('Ошибка', 'Не удалось выбрать фотографию');
+    }
+  }
 
   void _deleteAvatar() {}
 
@@ -151,23 +217,32 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
               AppPopupMenuItem(
                 text: 'Редактировать',
                 icon: const Icon(Icons.edit_outlined),
-                onTap: () {},
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => const EditProfileScreen()));
+                },
               ),
               AppPopupMenuItem(
                 text: 'Склонировать сетап',
                 icon: const Icon(Icons.copy_outlined),
-                onTap: () {},
+                onTap: () {
+                  Navigator.pop(context);
+                },
               ),
               AppPopupMenuItem(
                 text: 'Скрыть',
                 icon: const Icon(Icons.visibility_off_outlined),
-                onTap: () {},
+                onTap: () {
+                  Navigator.pop(context);
+                },
               ),
               AppPopupMenuItem(
                 text: 'Удалить',
                 icon: const Icon(Icons.delete_outline, size: 25, color: AppColors.buttonRed),
                 color: AppColors.buttonRed,
-                onTap: () {},
+                onTap: () {
+                  Navigator.pop(context);
+                },
               ),
             ],
           ),
@@ -246,7 +321,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             AvatarPopupMenuButton(
-              menuWidth: 200,
+              menuWidth: 190,
               menuColor: AppColors.dialogGreenDark,
               items: [
                 if (profile.authorAvatar != null && profile.authorAvatar!.isNotEmpty)
@@ -256,12 +331,14 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     onTap: () {
                       Navigator.push(context, MaterialPageRoute(builder: (_) => AvatarViewerScreen(imageUrl: profile.authorAvatar!)));
                     },
+                    interactive: false,
                   ),
                 if (isOwnProfile)
                   AppPopupMenuItem(
-                    text: 'Изменить фото',
+                    text: profile.authorAvatar != null && profile.authorAvatar!.isNotEmpty ? 'Изменить фото' : 'Добавить фото',
                     icon: const Icon(Icons.camera_alt_outlined),
-                    onTap: _pickAvatar,
+                    onTap: _onPickAvatar,
+                    interactive: false,
                   ),
                 if (isOwnProfile && profile.authorAvatar != null && profile.authorAvatar!.isNotEmpty)
                   AppPopupMenuItem(
@@ -269,6 +346,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     icon: const Icon(Icons.delete_outline, size: 25, color: AppColors.buttonRed),
                     color: AppColors.buttonRed,
                     onTap: _deleteAvatar,
+                    interactive: false,
                   ),
               ],
               child: ProfileAvatar(imageUrl: profile.authorAvatar, userName: profile.authorName),
@@ -317,37 +395,12 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
           const SizedBox(height: 20),
           Row(
             children: [
-              Expanded(
-                flex: 3,
-                child: ScaleOnTap(
-                  onTap: () {},
-                  child: SizedBox(
-                    height: 48,
-                    child: ElevatedButton(
-                      onPressed: () {},
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.greenColorDark,
-                        foregroundColor: AppColors.switcherPrimary,
-                        elevation: 0,
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(35)),
-                        side: BorderSide.none,
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(Icons.person_add_alt_1_outlined, size: 21, color: AppColors.white),
-                          const SizedBox(width: 8),
-                          Text('Подписаться', style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w600)),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+              _buildFollowButton(),
               const SizedBox(width: 10),
               ScaleOnTap(
-                onTap: () {},
+                onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => ChatScreen(userId: profile.id, userName: profile.authorName, userAvatar: profile.authorAvatar)));
+                },
                 child: SizedBox(
                   width: 66,
                   height: 48,
@@ -359,7 +412,9 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                       borderRadius: BorderRadius.circular(35),
                       splashColor: AppColors.transparent,
                       highlightColor: AppColors.transparent,
-                      onTap: () {},
+                      onTap: () {
+                        Navigator.push(context, MaterialPageRoute(builder: (context) => ChatScreen(userId: profile.id, userName: profile.authorName, userAvatar: profile.authorAvatar)));
+                      },
                       child: Center(
                         child: SvgPicture.asset(AppVectors.commentOutline, width: 21, height: 21, colorFilter: const ColorFilter.mode(AppColors.white,BlendMode.srcIn)),
                       ),
@@ -374,8 +429,65 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
     );
   }
 
+  Widget _buildFollowButton() {
+    if (isMyProfile) {
+      return const SizedBox.shrink();
+    }
+
+    return Expanded(
+      flex: 3,
+      child: StreamBuilder<bool>(
+        stream: isFollowingStream,
+        builder: (context, snapshot) {
+          final isFollowing = snapshot.data ?? false;
+          final isLoading = snapshot.connectionState == ConnectionState.waiting;
+
+          return SizedBox(
+            height: 48,
+            child: ElevatedButton(
+              onPressed: isLoading
+                ? null : () async {
+                try {
+                  if (isFollowing) {
+                    await followService.unfollowUser(widget.userId);
+                  } else {
+                    await followService.followUser(widget.userId);
+                  }
+                } catch (error) {
+                  if (!mounted) return;
+
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Не удалось изменить подписку')));
+                }
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: isFollowing ? AppColors.dialogGreenDark : AppColors.greenColorDark,
+                foregroundColor: AppColors.switcherPrimary,
+                disabledBackgroundColor: AppColors.greenColorDark,
+                elevation: 0,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(35)),
+                side: BorderSide.none,
+              ),
+              child: isLoading
+                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.white))
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(isFollowing ? Icons.check : Icons.person_add_alt_1_outlined, size: 21, color: AppColors.white),
+                      const SizedBox(width: 8),
+                      Text(isFollowing ? 'Вы подписаны' : 'Подписаться', style: TextStyle(color: AppColors.white, fontSize: AppSizes.fontSizeMd, fontWeight: FontWeight.w600)),
+                    ],
+                  ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   Widget _buildSocialLinks(Map<String, String> socialLinks) {
     const socialIcons = {
+      'lumiHome': AppVectors.link,
       'telegram': AppVectors.telegram,
       'instagram': AppVectors.instagram,
       'youtube': AppVectors.youtube,
@@ -384,21 +496,29 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
       'mail': AppVectors.mail,
     };
 
-    final availableLinks = socialLinks.entries.where((entry) {
-      return entry.value.trim().isNotEmpty && socialIcons.containsKey(entry.key);
-    }).toList();
+    final availableLinks = [
+      MapEntry('lumiHome', socialLinks['lumiHome']?.trim().isNotEmpty == true ? socialLinks['lumiHome']!.trim() : 'https://lumihome.app'),
+      ...socialLinks.entries.where((entry) {
+        return entry.key != 'lumiHome' && entry.value.trim().isNotEmpty && socialIcons.containsKey(entry.key);
+      }),
+    ];
 
     if (availableLinks.isEmpty) {
       return const SizedBox.shrink();
     }
 
     return Wrap(
-      spacing: 12,
+      spacing: 10,
       runSpacing: 8,
       children: availableLinks.map((entry) {
         return GestureDetector(
           onTap: () => _openSocialLink(entry.value),
-          child: SvgPicture.asset(socialIcons[entry.key]!, width: 21, height: 21, colorFilter: const ColorFilter.mode(AppColors.grey, BlendMode.srcIn)),
+          child: SvgPicture.asset(
+            socialIcons[entry.key]!,
+            width: entry.key == 'lumiHome' ? 23 : 25,
+            height: entry.key == 'lumiHome' ? 23 : 25,
+            colorFilter: entry.key == 'lumiHome' ? const ColorFilter.mode(AppColors.darkGrey, BlendMode.srcIn) : null,
+          ),
         );
       }).toList(),
     );
@@ -408,17 +528,33 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
     return StreamBuilder<int>(
       stream: diariesCountStream,
       initialData: profile.diariesCount,
-      builder: (context, snapshot) {
-        final diariesCount = snapshot.data ?? profile.diariesCount;
+      builder: (context, diariesSnapshot) {
+        final diariesCount = diariesSnapshot.data ?? profile.diariesCount;
 
-        return Row(
-          children: [
-            Expanded(child: _buildStatisticItem(count: diariesCount, title: 'Дневники')),
-            Expanded(child: _buildStatisticItem(count: profile.followersCount, title: 'Подписчики')),
-            Expanded(child: _buildStatisticItem(count: profile.followingCount, title: 'Подписки')),
-          ],
+        return StreamBuilder<int>(
+          stream: followService.getFollowersCount(widget.userId),
+          initialData: profile.followersCount,
+          builder: (context, followersSnapshot) {
+            final followersCount = followersSnapshot.data ?? profile.followersCount;
+
+            return StreamBuilder<int>(
+              stream: followService.getFollowingCount(widget.userId),
+              initialData: profile.followingCount,
+              builder: (context, followingSnapshot) {
+                final followingCount = followingSnapshot.data ?? profile.followingCount;
+
+                return Row(
+                  children: [
+                    Expanded(child: _buildStatisticItem(count: diariesCount, title: 'Дневники')),
+                    Expanded(child: _buildStatisticItem(count: followersCount, title: 'Подписчики')),
+                    Expanded(child: _buildStatisticItem(count: followingCount, title: 'Подписки')),
+                  ],
+                );
+              },
+            );
+          },
         );
-      }
+      },
     );
   }
 
@@ -530,7 +666,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
       stream: userJournalsStream,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
+          return const Center(child: CircularProgressIndicator(color: AppColors.greenColorDark, strokeWidth: 2));
         }
 
         if (snapshot.hasError) {
@@ -552,7 +688,9 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     borderRadius: BorderRadius.circular(30),
                     splashColor: context.isDarkMode ? AppColors.greenColor.withValues(alpha: 0.3) : AppColors.grey,
                     highlightColor: context.isDarkMode ? AppColors.greenColor.withValues(alpha: 0.3) : AppColors.grey,
-                    onTap: () {},
+                    onTap: () {
+                      Get.find<NavigationController>().openMyJournals();
+                    },
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       child: Text('Все дневники', style: TextStyle(color: AppColors.greenColor, fontSize: AppSizes.fontSizeSm, fontWeight: FontWeight.w500)),

@@ -1,3 +1,4 @@
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalMaterialLocalizations;
@@ -71,21 +72,23 @@ class _AppState extends State<App> {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      initialRoute: Routes.splash,
-      debugShowCheckedModeBanner: false,
-      themeMode: themesController.themeMode.value,
-      theme: AppTheme.getLightTheme(),
-      darkTheme: AppTheme.getDarkTheme(),
-      getPages: AppRoutes.pages,
-      locale: Locale(languageController.selectedLanguage.value),
-      localizationsDelegates: [const AppLocalizationDelegate(), ...GlobalMaterialLocalizations.delegates, GlobalWidgetsLocalizations.delegate],
-      supportedLocales: const [Locale('ru'), Locale('en'), Locale('es')],
-      navigatorKey: navigatorKey,
-      navigatorObservers: [RouteNotifierObserver(currentRouteNotifier), BackButtonObserver(backButtonNotifier)],
-      builder: (context, child) {
-        return isWindows ? MainWindow(currentRouteNotifier: currentRouteNotifier, child: child ?? const SizedBox()) : (child ?? const SizedBox());
-      },
-    );
+    return Obx(() {
+      return GetMaterialApp(
+        initialRoute: Routes.splash,
+        debugShowCheckedModeBanner: false,
+        themeMode: themesController.themeMode.value,
+        theme: AppTheme.getLightTheme(),
+        darkTheme: AppTheme.getDarkTheme(),
+        getPages: AppRoutes.pages,
+        locale: Locale(languageController.selectedLanguage.value),
+        localizationsDelegates: [const AppLocalizationDelegate(), ...GlobalMaterialLocalizations.delegates, GlobalWidgetsLocalizations.delegate],
+        supportedLocales: const [Locale('ru'), Locale('en'), Locale('es')],
+        navigatorKey: navigatorKey,
+        navigatorObservers: [routeNotifierObserver, backButtonObserver],
+        builder: (context, child) {
+          return isWindows ? MainWindow(currentRouteNotifier: currentRouteNotifier, child: child ?? const SizedBox()) : (child ?? const SizedBox());
+        },
+      );
+    });
   }
 }

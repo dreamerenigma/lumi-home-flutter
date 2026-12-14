@@ -11,6 +11,7 @@ import '../features/utils/screens/internet_aware_screen.dart';
 class NavigationController extends GetxController {
   final GlobalKey<NavigatorState> innerNavigatorKey = GlobalKey<NavigatorState>();
   final Rx<int> selectedIndex = 0.obs;
+  final RxInt journalsTabIndex = 0.obs;
   final cartItemCount = 2.obs;
   var isConnected = true.obs;
   int previousIndex = 0;
@@ -33,6 +34,11 @@ class NavigationController extends GetxController {
 
   void changeTabIndex(int index) {
     selectedIndex.value = index;
+  }
+
+  void openMyJournals() {
+    journalsTabIndex.value = 1;
+    selectedIndex.value = 1;
   }
 
   @override
